@@ -4,18 +4,18 @@
 
 Strongest in the systems layer of games: component-driven state machines for players and enemy AI, simulation and tick architecture, multiplayer netcode, and the profiling and optimisation work that keeps a scene inside its frame budget. Nine projects, seven built solo, most of them playable on itch.io with source on GitHub.
 
-Tools and workflow: Git and Git LFS, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider, Figma, Trello, technical documentation.
+Tools and workflow: Git and Git LFS, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider.
 
 Contact: oliverjn04@gmail.com
 
 ## Portfolio
 
-- [Home](https://oliverneal.dev/): the current role and the decisions behind how the studio's tech is run, four featured projects and five more, about, skills, a log of LinkedIn posts and contact
+- [Home](https://oliverneal.dev/): the current role and what was built at the studio, four featured projects and five more, about, skills, a log of LinkedIn posts and contact
 - [CV](https://oliverneal.dev/cv.html): full CV in HTML, with a PDF download at https://oliverneal.dev/Oliver_Neal_CV.pdf
 
 ## Current role
 
-- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, on the board, alongside the MA, and the author of most of the studio's code. Leads the technical side of Out of Water, an original IP: a two-player co-op 3D platformer collectathon in Unity 6, played in local splitscreen or online. Covers engineering (the character and enemy framework, online co-op alongside splitscreen, level design tools, UI and performance, on a layered codebase with automated tests), the build (git workflow, pull request review, a tagged playtest build every fortnight, repositories and access), technical planning for the vertical slice, and getting the artists and designers working confidently in Unity and git.
+- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time, on the board, alongside the MA, and the author of most of the studio's code. Leads the technical side of Out of Water, an original IP: a two-player co-op 3D platformer collectathon in Unity 6, played in local splitscreen or online. Covers engineering (the character and enemy framework, online co-op alongside splitscreen, level design tools, UI and performance, on a layered codebase with automated tests), the build (git workflow, pull request review, a tagged playtest build every fortnight, repositories and access), technical planning for the vertical slice, and getting the artists and designers working confidently in Unity and git.
 - Previously Gameplay Programmer (intern) at Shiverbug Studios, 13 July to 18 September 2026, ten weeks, hired for the character and enemy code and finishing as the studio's buildmaster. Built character and enemy gameplay code, the co-op moveset, performance work (quality tiers, LOD and culling, measured with a profiling tool built for the team), splitscreen device routing and cameras, a UI Toolkit front end, a decoupled FMOD audio layer, editor tooling for level designers, and water/caustic/bubble shaders in Shader Graph and custom URP HLSL.
 - Studio team page: https://shiverbugstudios.com/team/oliver-neal.html
 

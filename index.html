@@ -198,7 +198,7 @@
 
   <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-11-10d">
+  <link rel="stylesheet" href="styles.css?v=2026-12-01">
 </head>
 <body>
 
@@ -325,7 +325,7 @@
           <p class="kicker">Now</p>
           <h2>Leading the tech on Out of Water</h2>
           <p class="section-lead">
-            The studio is building a vertical slice of the game. I plan the technical side of it and run the build. One of the founders programs as well; the rest of the team are artists, designers and animators.
+            The studio is building a vertical slice of the game. I plan the technical side and run the build, and one of the founders programs as well.
           </p>
         </header>
 
@@ -361,7 +361,7 @@
           <ol class="role-path" aria-label="My roles at Shiverbug Studios, newest first">
             <li class="is-current">
               <a class="role-path-title" href="https://shiverbugstudios.com/team/oliver-neal.html" target="_blank" rel="noopener">Technical Director <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg><span class="visually-hidden">(my page on the studio's site)</span></a>
-              <span class="role-path-meta">Oct 2026 to now · board</span>
+              <span class="role-path-meta">Oct 2026 to now · full-time · board</span>
             </li>
             <li>
               <span class="role-path-title">Gameplay Programmer Intern</span>
@@ -382,143 +382,6 @@
             <li><b>The studio's website.</b> <a href="https://shiverbugstudios.com" target="_blank" rel="noopener">shiverbugstudios.com</a>, alongside the gameplay work.</li>
           </ul>
         </div>
-
-        <header class="decisions-head reveal">
-          <p class="kicker">How I run it</p>
-          <h3>Four decisions, and what each one costs</h3>
-          <p>
-            Most of the job is choosing, and every choice here gave something
-            up. These are the four that shape the project most.
-          </p>
-        </header>
-
-        <ol class="decisions">
-          <li class="decision reveal">
-            <div>
-              <p class="decision-topic">Online co-op</p>
-              <h4>Each player's machine owns their own character</h4>
-              <p class="decision-what">
-                Online play is client-host. Your machine runs your character exactly as it does in splitscreen, your partner's character is a puppet on your screen, and the host owns the world: enemies, puzzles, pickups and the save.
-              </p>
-            </div>
-            <dl>
-              <div>
-                <dt>Why</dt>
-                <dd>
-                  A platformer lives on input latency, and this way your own character never waits on the network. The state machines that already drive both heroes run untouched. Rollback was the alternative, and it needs a deterministic simulation, which this game does not have.
-                </dd>
-              </div>
-              <div>
-                <dt>Cost</dt>
-                <dd>
-                  The two players can disagree for one round trip. That only matters where the characters touch each other, so those moves need the most care.
-                </dd>
-              </div>
-              <div>
-                <dt>Tested</dt>
-                <dd>
-                  With two instances at a simulated 150 ms of lag, before it reaches a playtest. <strong>How it feels on a real connection is still to be proven.</strong>
-                </dd>
-              </div>
-            </dl>
-          </li>
-
-          <li class="decision reveal">
-            <div>
-              <p class="decision-topic">The pipeline</p>
-              <h4>Every change lands through a pull request</h4>
-              <p class="decision-what">
-                Everyone works on their own branch and opens a pull request into a shared integration branch. Each one goes through me or one of the founders. A small change is reviewed as a diff; a bigger one is opened in Unity and played before it merges.
-              </p>
-            </div>
-            <dl>
-              <div>
-                <dt>Why</dt>
-                <dd>
-                  A Unity merge can come back with no conflicts and still be wrong. Scenes, prefabs and materials do not merge as text, so no conflicts means the text lined up, not that the project still works.
-                </dd>
-              </div>
-              <div>
-                <dt>Cost</dt>
-                <dd>
-                  Finished work waits on a reviewer. <strong>And my own code is the gap:</strong> I merge my own pull requests, so it leans on the automated tests and the playtest build, not on a second reader.
-                </dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>
-                  <strong>A tagged playtest build every fortnight.</strong> Anyone who would rather not open a pull request pushes their branch and tells me, and I open it for them.
-                </dd>
-              </div>
-            </dl>
-          </li>
-
-          <li class="decision reveal">
-            <div>
-              <p class="decision-topic">Architecture</p>
-              <h4>Layers that only point one way</h4>
-              <p class="decision-what">
-                The code is split into core, game, online and UI layers. Each is its own assembly, so the compiler refuses a reference that points the wrong way. Logic that needs no engine sits at the bottom, where it can be unit tested.
-              </p>
-            </div>
-            <dl>
-              <div>
-                <dt>Why</dt>
-                <dd>
-                  Gameplay code named the online session in 1,022 places, by the count of the repo's own metrics tool, so a feature and its netcode could only ever change together.
-                </dd>
-              </div>
-              <div>
-                <dt>Cost</dt>
-                <dd>
-                  It is not finished. Inside the game layer the player, the enemies and the level tools still reference each other, and that is the next cut.
-                </dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>
-                  <strong>That count is now zero.</strong> Automated tests hold the feel of the moveset and the combat to recorded baselines.
-                </dd>
-              </div>
-            </dl>
-          </li>
-
-          <li class="decision reveal">
-            <div>
-              <p class="decision-topic">Performance</p>
-              <h4>Nothing is faster until it is measured</h4>
-              <p class="decision-what">
-                Performance work is compared branch against branch, on the same scene at the same quality tier, with a profiling tool I made for the team.
-              </p>
-            </div>
-            <dl>
-              <div>
-                <dt>Why</dt>
-                <dd>
-                  Splitscreen draws the world twice, so a change that looks free on one camera can cost double. A number settles the argument.
-                </dd>
-              </div>
-              <div>
-                <dt>Cost</dt>
-                <dd>
-                  It is slower. A change is not called faster until the same scene has been captured on both branches.
-                </dd>
-              </div>
-              <div>
-                <dt>Result</dt>
-                <dd>
-                  The latest pass took <strong>15 to 18% of the draw calls</strong> out of splitscreen on the lowest quality tier. What I do not have yet is a frame time for the whole game on the hardware we are aiming at. <strong>That benchmark is still to run.</strong>
-                </dd>
-              </div>
-              <div>
-                <dt>Reverted</dt>
-                <dd>
-                  Unity's GPU Resident Drawer, in August 2026. It went in and came back out three days later, because in a build it cost more than it saved.
-                </dd>
-              </div>
-            </dl>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -531,9 +394,8 @@
           <p class="kicker">Work</p>
           <h2>Selected work</h2>
           <p class="section-lead">
-            Four solo projects, each playable in the browser with the source
-            on GitHub. Every one has a breakdown that explains the decisions
-            as well as the systems.
+            Four solo projects, each playable in the browser, with the source
+            on GitHub and a breakdown of how it works.
           </p>
         </header>
 
@@ -760,10 +622,6 @@
               and the <strong>profiling and optimisation</strong> that lets a
               scene keep its frame budget once everything is running at once.
             </p>
-            <p>
-              What I have not done yet is ship a commercial game. Out of Water
-              is how I intend to fix that.
-            </p>
           </div>
 
           <ul class="paper reveal">
@@ -810,7 +668,7 @@
           </div>
           <div class="skills-row">
             <dt>Tools &amp; workflow</dt>
-            <dd>Git and <strong>Git LFS</strong>, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider, Figma, Trello, technical documentation</dd>
+            <dd>Git and <strong>Git LFS</strong>, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider</dd>
           </div>
         </dl>
       </div>
@@ -854,6 +712,46 @@
              data-author-headline="Technical Director at Shiverbug Studios · Unity (C#)"
              data-author-avatar="media/oliver-neal.webp"
              data-author-url="https://www.linkedin.com/in/oliverjackneal/">
+
+          <article class="post-card reveal">
+            <div class="post-media">
+              <img src="media/linkedin/game-republic-award.webp"
+                   alt="The Shiverbug Studios team holding the Inclusivity Award at the Game Republic Awards"
+                   data-caption="The Shiverbug Studios team with the Inclusivity Award, Game Republic Awards 2026"
+                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
+                   width="800" height="627" loading="lazy">
+              <img src="media/linkedin/gamebridge-animex.webp"
+                   alt="The Shiverbug Studios team around a screen showing Out of Water in splitscreen at GameBridge x Animex"
+                   data-caption="Showing Out of Water at GameBridge x Animex, Middlesbrough"
+                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
+                   width="1280" height="853" loading="lazy">
+              <img src="media/out-of-water/dock-duo.webp"
+                   alt="Out of Water: the seagull perched on the turtle's shell on a wooden dock"
+                   data-caption="Out of Water, our two-player co-op platformer"
+                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
+                   width="1600" height="900" loading="lazy">
+            </div>
+            <div class="post-body">
+              <p class="post-meta">
+                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                LinkedIn · <time datetime="2026-12-01">1 Dec 2026</time>
+              </p>
+              <p class="post-text">Shiverbug Studios won the Inclusivity Award at the Game Republic Awards last Thursday 🏆
+
+It rounded off a busy fortnight. We showed Out of Water, our two-player co-op platformer, at GameBridge x Animex in Middlesbrough, then at GaMaYo in Wakefield the week after. Two public showcases, which meant two builds put in front of the toughest playtesters there are: people who make games and people who play a lot of them 😅
+
+Watching people pair up as Koopa and Kiko is the best part of showing it. The whole game only works if the two of you need each other, and the only real test of that is two people who have never played it before. Playtesting with our own team can't give us that.
+
+We were shortlisted for the Industry Impact Award too. Didn't get that one, but we'll take one out of two 💪
+
+The Inclusivity Award is down to the whole team. Everyone here gets to turn up as themselves and do their best work, and that doesn't come from the top. It comes from how everyone treats each other.
+
+Thanks to Game Republic, GameBridge and Animex for having us, and to everyone who sat down for a go 🌊</p>
+              <a class="post-link" href="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/" target="_blank" rel="noopener">
+                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
+            </div>
+          </article>
 
           <article class="post-card reveal">
             <div class="post-media single">
@@ -1069,7 +967,7 @@ This has been a huge step forward for me as a games developer. It pushed me to b
           <p class="kicker">Contact</p>
           <h2>Get in touch</h2>
           <p class="section-lead">
-            Whether it's about my work, the studio or a project of your own, I'd be glad to hear from you. Out of Water and my MA are where my time goes right now, and I'm always happy to talk games.
+            Whether it's about my work, the studio or a project of your own, I'd be glad to hear from you.
           </p>
           <p class="contact-availability">
             Based in Middlesbrough in the UK.
@@ -1171,6 +1069,6 @@ This has been a huge step forward for me as a games developer. It pushed me to b
     </div>
   </footer>
 
-  <script src="main.js?v=2026-11-10d"></script>
+  <script src="main.js?v=2026-12-01"></script>
 </body>
 </html>

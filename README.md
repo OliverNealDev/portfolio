@@ -10,7 +10,7 @@ Static HTML, CSS and vanilla JavaScript. No framework, no build step, no depende
 
 | Page | Purpose |
 |---|---|
-| `index.html` | Home: the studio role and how its tech is run, selected work, about, log, contact |
+| `index.html` | Home: the studio role, selected work, about, log, contact |
 | `cv.html` | The CV. `Oliver_Neal_CV.pdf` is this page printed, so the two cannot drift apart |
 | `cyber-station.html` | Breakdown: Cyber Station, my ExpoTees 2026 award-winning final-year artefact |
 | `tile-turfer.html` | Breakdown: Tile Turfer |
