@@ -1,0 +1,648 @@
+/* oliverneal.dev
+   One white page, one typeface, one angle. Colour comes only from the games.
+
+   Every game is a square board turned 45 degrees and seen from 45 degrees above, so it is always
+   1 wide by 0.7071 tall and every long edge on the site runs at the same slope. */
+
+@font-face {
+  font-family: "Special Gothic";
+  src: url("fonts/special-gothic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+/* Arial, resized to the same width, so nothing moves when the typeface arrives. */
+@font-face {
+  font-family: "Special Gothic fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Helvetica Neue");
+  size-adjust: 94%;
+  ascent-override: 106.9%;
+  descent-override: 31.4%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --ink: #0d0d0e;
+  --soft: #4c4c50;
+  --line: #d9d9dd;
+  --m: clamp(20px, 2.25vw, 44px);
+  /* The unit the boards and the headline are drawn in: a hundredth of the width, or less on a short screen. */
+  --u: min(1vw, 1.62svh);
+  /* The headings' column. */
+  --side: calc(var(--u) * 28);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+html {
+  font-size: clamp(100%, .3rem + .68vw, 140%);
+  background: #fff;
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 24px;
+}
+body {
+  font: 400 1.125rem/1.5 "Special Gothic", "Special Gothic fallback", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* The boards run off the sides of the page, and the page never scrolls sideways. */
+main { overflow-x: clip; }
+@supports not (overflow-x: clip) { body { overflow-x: hidden; } }
+img, video { display: block; max-width: 100%; height: auto; }
+ul, ol, dl { padding: 0; list-style: none; }
+dd { margin: 0; }
+p, li, dd { text-wrap: pretty; overflow-wrap: break-word; }
+
+h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; }
+h1 { font-size: clamp(2.125rem, calc(var(--u) * 4.1), 5.5rem); letter-spacing: -.026em; line-height: 1.02; }
+h2 { font-size: clamp(1.75rem, 1.05rem + 1.75vw, 3rem); }
+h3 { font-size: 1.375rem; line-height: 1.2; letter-spacing: -.01em; }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+button {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em;
+}
+button:hover { text-decoration-thickness: 2px; }
+
+.soft { color: var(--soft); }
+/* For keyboards: it takes the header's place while it's focused, instead of covering part of it. */
+.skip { position: absolute; left: 0; right: 0; top: -120px; z-index: 9; background: #fff; padding: 26px var(--m); outline-offset: -8px; }
+.skip:focus { top: 0; }
+
+/* Words that are links, side by side. */
+.links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.links a, .links button { padding: 4px 0; }
+
+/* ---------- top of every page ---------- */
+.top {
+  view-transition-name: top;
+  position: absolute; inset: 0 0 auto; z-index: 3;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 20px var(--m); font-size: 1.0625rem;
+}
+.top a { text-decoration: none; padding: 6px 0; white-space: nowrap; }
+.top a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.top .who { font-weight: 600; white-space: nowrap; }
+.top .who span { font-weight: 400; color: var(--soft); margin-left: 14px; }
+.top .end { display: flex; align-items: baseline; gap: clamp(28px, 4vw, 64px); }
+.top nav { display: flex; gap: clamp(16px, 2vw, 30px); }
+.top .pause { padding: 6px 0; }
+.top [aria-current] { text-decoration: underline; text-decoration-thickness: 1px; }
+
+/* Stops and starts every film. In the header where there's room for it, under the first film on a phone. */
+.pause { color: var(--soft); font-size: 1rem; }
+.pause.low { display: none; }
+
+/* ---------- a board ---------- */
+.board {
+  --w: calc(var(--u) * 78);
+  --head: 0;           /* how far things on the board stand up past its back edges, in board widths */
+  --slab: .012;        /* the thickness of the board */
+  position: relative; display: block; flex: none;
+  width: var(--w);
+  aspect-ratio: 1 / calc(.7071 + var(--head) + var(--slab));
+  --a: calc(var(--head) / (.7071 + var(--head) + var(--slab)) * 100%);
+  --b: calc((.35355 + var(--head)) / (.7071 + var(--head) + var(--slab)) * 100%);
+  --c: calc((.35355 + var(--head) + var(--slab)) / (.7071 + var(--head) + var(--slab)) * 100%);
+  clip-path: polygon(50% 0, 100% calc(var(--b) - var(--a)), 100% var(--c), 50% 100%, 0 var(--c), 0 calc(var(--b) - var(--a)));
+}
+.board img, .board video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+/* The last frame of the page before, until this page's film has caught up with it. */
+:is(.board, .film) > .held { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
+.film { position: relative; overflow: hidden; }
+.film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film :is(img, video) { object-position: var(--at, 50%) 50%; }
+.film video, .board video { opacity: 0; }
+.film video.on, .board video.on { opacity: 1; }
+
+/* ---------- the opening: a statement, and the first board running off the right ---------- */
+.hero { position: relative; min-height: calc(var(--u) * 80); }
+.hero .board { --w: calc(var(--u) * 86); position: absolute; right: calc(var(--u) * -14); top: calc(var(--u) * (14.6 - 86 * var(--head))); }
+/* The game's words start where this block ends: level with the board's near corner, or lower if the text is large. */
+.hero .say { position: relative; z-index: 1; width: fit-content; min-height: min(var(--u) * 49, 100svh - 196px); padding: max(24px + var(--u) * 4.9, 4.5rem) var(--m) 24px; pointer-events: none; }
+/* On a game's own page its facts and links come straight after its name. */
+.hero:has(.facts) .say { min-height: 0; padding-bottom: 0; }
+.hero .say > * { pointer-events: auto; }
+.hero h1 { max-width: calc(var(--u) * 47); margin-bottom: calc(6px + var(--u) * .9); }
+.hero .say p { max-width: min(29em, calc(var(--u) * 40)); }
+.hero .say p + p { margin-top: .5em; }
+.hero .say .links { margin-top: calc(8px + var(--u) * .6); }
+.hero .tag { position: relative; z-index: 1; margin-left: var(--m); width: min(27em, calc(100vw - var(--u) * 63 - var(--m))); }
+.hero .facts { width: min(25em, calc(100vw - var(--u) * 65 - var(--m))); margin-top: 1.1em; }
+@media screen and (min-width: 56.25em) and (max-width: 75em) {
+  /* A narrow window: the board waits a little lower, clear of the words above its corner. */
+  .hero:has(.facts) { min-height: calc(var(--u) * 86); }
+  .hero:has(.facts) .board { top: calc(var(--u) * (20.6 - 86 * var(--head))); }
+}
+/* What the page explains, under its facts and beside the board's near corner. */
+.parts { position: relative; z-index: 1; display: grid; justify-items: start; align-content: start; gap: 2px; margin: calc(var(--u) * 5) 0 0 var(--m); width: min(24em, calc(var(--u) * 26)); color: var(--soft); }
+.parts a { padding: 3px 0; text-decoration-color: var(--line); }
+.parts a:hover { text-decoration-color: currentColor; }
+.job { display: none; }
+
+.tag h2 { margin-bottom: .32em; }
+.tag h2 a { text-decoration: none; }
+.tag h2 a:hover, .board:hover + .tag h2 a, .film:hover + .tag h2 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
+.tag p { color: var(--soft); }
+.tag .links { margin-top: .55em; }
+
+/* ---------- the job ---------- */
+.studio { display: grid; grid-template-columns: minmax(0, calc(var(--u) * 31)) minmax(0, 1fr); gap: calc(var(--u) * 5); padding: calc(var(--u) * 8) 0 0 var(--m); align-items: start; }
+.studio h2 { margin-bottom: .5em; }
+.studio p + p { margin-top: .85em; }
+.studio .links { margin-top: 1em; }
+.studio figcaption { margin-top: 12px; color: var(--soft); font-size: 1rem; }
+.studio img { width: 100%; }
+
+/* ---------- the other boards, left and right in turn, each free corner pointing at its own words ---------- */
+.table { position: relative; height: calc(var(--u) * 170); margin-top: calc(var(--u) * 11); }
+.table .game { position: absolute; inset: calc(var(--u) * var(--y)) 0 auto; height: 0; }
+.table .board { position: absolute; bottom: auto; top: calc(var(--w) * (-.35355 - var(--head))); }
+.table .tag { position: absolute; transform: translateY(-50%); width: min(23em, calc(100vw - var(--reach) - var(--u) * 3 - var(--m))); }
+.table .l .board { left: var(--off); }
+.table .r .board { right: var(--off); }
+.table .l .tag { left: calc(var(--reach) + var(--u) * 3); }
+.table .r .tag { right: calc(var(--reach) + var(--u) * 3); }
+.table .big { --w: calc(var(--u) * 78); --off: calc(var(--u) * -12); --reach: calc(var(--u) * 66); }
+.table .big .board { --w: calc(var(--u) * 78); }
+.table .small { --off: calc(var(--u) * 4); --reach: calc(var(--u) * 52); }
+.table .small .board { --w: calc(var(--u) * 48); }
+
+/* ---------- plain sections ---------- */
+.part { padding: calc(48px + var(--u) * 6) var(--m) 0; }
+.pair { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 0 calc(var(--u) * 5); }
+.measure { max-width: 35em; }
+
+.rows { border-top: 1px solid var(--line); margin-top: 1.5em; max-width: max(1600px, var(--side) + var(--u) * 15 + 38em); }
+.rows li { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr) minmax(0, 11em) auto; gap: 4px calc(var(--u) * 5); padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.rows .what { max-width: 34em; }
+.rows :is(.how, .when) { color: var(--soft); }
+.rows h3 { font-size: 1.375rem; }
+
+.about { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 0 calc(var(--u) * 5); align-items: start; }
+.about .face img { filter: grayscale(1); }   /* colour belongs to the games */
+.about h2 { margin-bottom: .5em; }
+.about .text p + p { margin-top: .85em; }
+.dates { margin-top: 1.75em; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 32px; }
+.dates dt { color: var(--soft); }
+.address { display: inline-block; font-size: clamp(1.5rem, calc(var(--u) * 4.1), 5.5rem); font-weight: 500; letter-spacing: -.026em; line-height: 1.1; text-decoration-thickness: 2px; }
+.address:hover { text-decoration-thickness: 4px; }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 32px; padding: calc(56px + var(--u) * 5) var(--m) 28px; color: var(--soft); font-size: 1rem; }
+
+/* ---------- a game's page ---------- */
+.name { font-size: clamp(2.5rem, calc(var(--u) * 6), 7.5rem); }
+.pitch { font-size: 1.375rem; line-height: 1.35; }
+.main-film { margin-top: calc(var(--u) * 5); }
+.main-film img { width: 100%; }
+.main-film .film, .main-film .film img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+figcaption { color: var(--soft); font-size: 1rem; margin-top: 12px; max-width: 40em; }
+.main-film figcaption { padding: 0 var(--m); max-width: 46em; }
+.film > picture > img { width: 100%; }
+
+/* A game without a board opens on its film instead, running off the right in the same place. */
+@media screen and (min-width: 56.25em) {
+  .hero.flat { display: grid; grid-template-columns: calc(var(--m) + var(--u) * 35) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: calc(var(--u) * 4); min-height: 0; }
+  .hero.flat > * { grid-column: 1; }
+  .hero.flat > figure { grid-area: 1 / 2 / span 3; margin-top: max(24px + var(--u) * 5.7, 5rem); }
+}
+
+.sec { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 20px calc(var(--u) * 5); padding: calc(56px + var(--u) * 6) var(--m) 0; }
+.sec > .body { min-width: 0; }
+.sec .body > p { max-width: 35em; }
+.sec .body > p + p { margin-top: .85em; }
+.sec figure { margin-top: 2em; }
+.sec .body > figure:first-child { margin-top: 0; }
+.body figure img { width: 100%; }
+/* Two players' screens, no larger than they were recorded. */
+.two .film { max-width: 1136px; }
+.two + .code { margin-top: 2.5em; }
+
+.code { min-width: 0; }
+.code figcaption { margin: 0 0 10px; }
+.code pre {
+  --tab: 4;
+  font: 400 .875rem/1.6 ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-variant-ligatures: none; tab-size: var(--tab); white-space: pre-wrap; overflow-wrap: anywhere;
+  padding: 18px 0; border: solid var(--line); border-width: 1px 0;
+}
+.code pre code { font: inherit; }
+/* A long line folds under itself, further in than it started. */
+.code pre span { display: block; padding-left: calc((var(--i) * var(--tab) + 4) * 1ch); text-indent: calc((var(--i) * var(--tab) + 4) * -1ch); }
+.code i { font-style: normal; color: #6b6b70; }
+
+/* The next board runs off the end of the page, so the page's last line sits beside it instead of under it. */
+.next { position: relative; margin-top: calc(72px + var(--u) * 7); height: calc(var(--u) * 53); overflow: hidden; }
+@media screen and (min-width: 56.25em) {
+  body:has(.next) { position: relative; }
+  main:has(> .next) + .foot { position: absolute; left: 0; bottom: 0; justify-content: flex-start; padding-top: 0; max-width: calc(var(--u) * 54); }
+  main:has(> .flat) + .foot { max-width: calc(100vw - var(--u) * 62); padding-right: 24px; }
+}
+/* A game without a board is as tall as its picture. */
+.next.flat { height: auto; }
+.next.flat .film { display: block; position: relative; margin-left: auto; }
+.next.flat .tag { top: 0; }
+.next .film { position: absolute; right: 0; bottom: 0; width: calc(var(--u) * 62); }
+.next .board { --w: calc(var(--u) * 86); position: absolute; right: calc(var(--u) * -14); top: 0; }
+.next .tag { position: absolute; left: var(--m); top: calc(var(--u) * 25); width: calc(100vw - var(--u) * 74 - var(--m)); z-index: 1; }
+
+/* ---------- posts, privacy, not found ---------- */
+.page { padding: max(64px + var(--u) * 5, 5.5rem) var(--m) 0; }
+.page > h1 { max-width: 16em; }
+.page > h1 + p { margin-top: 1em; max-width: 35em; }
+.post { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 12px calc(var(--u) * 5); padding-top: calc(56px + var(--u) * 5); }
+.post h2 { font-size: 1.375rem; line-height: 1.3; letter-spacing: -.01em; }
+.post .text { white-space: pre-line; max-width: 35em; }
+.post .links { margin-top: 1em; }
+.shots { display: flex; gap: 12px; margin-top: 1.5em; align-items: flex-start; max-width: 60em; }
+/* Side by side at one height, whatever their shapes: each takes a share of the row that matches its own width. */
+.shots img { flex: var(--shape) 1 0; min-width: 0; width: 100%; height: auto; max-width: calc(var(--shape) * var(--tall, 360px)); }
+.prose h2 { font-size: 1.375rem; margin: 2.2em 0 .5em; line-height: 1.25; }
+.prose p, .prose ul { max-width: 35em; }
+.prose p + p, .prose ul + p, .prose p + ul { margin-top: .85em; }
+.prose ul { list-style: disc; padding-left: 1.2em; }
+.prose p + div, .prose p + noscript > p { margin-top: .85em; }
+
+/* ---------- phones, small tablets, and any screen where the reader has asked for much larger text ---------- */
+@media screen and (max-width: 56.1875em) {
+  :root { --u: 1vw; }
+  body { font-size: 1.0625rem; }
+  .top { padding-top: 14px; font-size: 1rem; }
+  .top .who span { display: none; }
+  .hero { min-height: 0; }
+  .hero .say, .hero:has(.facts) .say { padding: calc(40px + 2.75rem) var(--m) 0; width: auto; min-height: 0; }
+  .hero h1, .hero .say p { max-width: 32em; }
+  h1 { font-size: clamp(2.125rem, 6.6vw, 3.25rem); }
+  .hero h1 { margin-bottom: 16px; }
+  .hero .say .links { margin-top: 12px; }
+  .links { gap: 0 22px; }
+  .links a, .links button { padding: 10px 8px; margin: 0 -8px; }
+  .top nav a { padding: 10px 8px; margin: 0 -8px; }
+  .top .who a { display: inline-block; padding: 10px 0; }
+  .job { display: block; }
+
+  /* A board is a little wider than the screen, so it runs off one side, and its words sit below its lowest point. */
+  .hero .board, .table .big .board, .table .small .board { --w: 118vw; position: relative; top: auto; right: auto; left: 0; }
+  .hero .board { margin-top: 28px; }
+  .table .l .board, .table .game.l .board { left: -18vw; }
+  .hero .tag, .table .tag { position: static; transform: none; width: auto; padding: 0 var(--m); margin: 24px 0 0; max-width: 34em; }
+  /* The page's bottom right corner beside the first board is empty, so the button goes there. */
+  .hero { display: flex; flex-direction: column; }
+  .top .pause { display: none; }
+  .pause.low:not([hidden]) { display: block; padding: 10px 0; }
+  .hero .pause { position: relative; order: 1; align-self: flex-end; margin: -42px var(--m) 0 0; }
+  .main-film .pause { margin-left: auto; }
+  .hero .tag { order: 2; }
+  /* On a game's own page, playing it comes before its board, and the facts and the list of sections after. */
+  .hero:has(.facts) .say { order: -2; }
+  .hero .facts { display: contents; }
+  .hero .facts > p { order: 2; padding: 0 var(--m); margin: 24px 0 0; max-width: 34em; }
+  .hero .facts > .links { order: -1; margin-top: 10px; }
+  .hero .parts { order: 3; width: auto; gap: 0; margin: 14px 0 0; padding: 0 var(--m); }
+  .parts a { padding: 9px 0; }
+  .table { height: auto; margin-top: 96px; }
+  .table .game { position: static; height: auto; }
+  .table .game + .game { margin-top: 96px; }
+
+  .studio { display: flex; flex-direction: column; gap: 28px; padding: 96px 0 0; }
+  .studio .words { order: 2; padding: 0 var(--m); }
+  .studio .words p { max-width: 35em; }
+  .studio figure { width: 100%; }
+  .studio figcaption { padding: 0 var(--m); }
+
+  .pair, .about, .sec, .post { grid-template-columns: minmax(0, 1fr); }
+  .part { padding-top: 88px; }
+  .pair h2 { margin-bottom: .5em; }
+  .rows li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; padding: 16px 0; }
+  .rows .what { grid-row: 2; grid-column: 1 / -1; }
+  .rows .how { grid-row: 3; grid-column: 1 / -1; }
+  .about .face { width: 62vw; max-width: 300px; margin-bottom: 28px; }
+  .dates { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .dates dt { margin-top: 12px; }
+  .address { font-size: clamp(1.375rem, 7.2vw, 3.25rem); }
+  .sec { padding-top: 72px; }
+  .code pre { --tab: 2; font-size: .8125rem; padding: 16px 0; }
+  .main-film { margin-top: 40px; }
+  /* Square on a phone, where a whole wide frame would be too small to follow. */
+  .main-film:not(.whole) .film, .main-film:not(.whole) .film img, .body figure:not(.two) > .film, .body figure:not(.two) > .film img { aspect-ratio: 1; object-fit: cover; }
+  .hero.flat > figure { margin-top: 28px; }
+  .hero.flat > figure figcaption { padding: 0 var(--m); }
+  .hero.flat .pause { margin-top: 6px; }
+  .next { height: auto; margin-top: 96px; display: flex; flex-direction: column; }
+  .next.flat { height: auto; }
+  .next .film { position: relative; width: 100%; }
+  .next .board { --w: 118vw; position: relative; right: auto; left: 0; }
+  .next .tag { position: static; width: auto; padding: 0 var(--m); margin-top: 24px; }
+  .shots img { height: auto; width: 100%; max-height: none; }
+  .page { padding-top: calc(44px + 2.75rem); }
+}
+
+@media screen and (max-width: 22em) {
+  .top { gap: 12px; font-size: .875rem; }
+  .top nav { gap: 10px; }
+}
+
+/* ---------- moving between pages: the board stays, the words change ---------- */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3, 0, .1, 1); }
+/* The words on the page being left go before the new ones come, so the two are never read through each other. */
+::view-transition-old(root) { animation: fade-out .1s both; }
+::view-transition-new(root) { animation: fade-in .2s ease-out .08s both; }
+/* A board on both pages never fades: the new page shows the very frame the old one stopped on, so one stands in for the other. */
+::view-transition-old(*), ::view-transition-new(*) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(top) { animation: fade-out .1s both; }
+/* Boards that are only on the page being left go first, out of the way of the one that moves. */
+::view-transition-old(*):only-child { animation: fade-out .12s both; }
+::view-transition-new(*):only-child { animation: fade-in .2s ease-out .06s both; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* On paper every film is its still, and the words take the full width. */
+@media print {
+  video, .held, .pause, .skip, .next, .parts, .top .end { display: none !important; }
+  .top { position: static; padding: 0 0 8mm; }
+  .cv .top, .cv .foot { display: none; }
+  main { overflow: visible; }
+  .hero, .hero.flat, .studio, .sec, .post, .about, .pair { display: block; min-height: 0; padding: 0 0 7mm; }
+  .hero .say, .hero:has(.facts) .say { min-height: 0; padding: 0; }
+  .hero .board, .table .game .board { position: relative; inset: auto; --w: 110mm; margin: 5mm 0; break-inside: avoid; }
+  .hero.flat > figure { margin: 5mm 0; }
+  .hero .tag, .hero .facts, .table .tag { position: static; transform: none; width: auto; margin: 0 0 6mm; }
+  .table, .table .game { position: static; height: auto; margin-top: 0; }
+  .main-film { margin: 0 0 7mm; }
+  .main-film figcaption, .foot { padding: 0; }
+  figure { break-inside: avoid; }
+  figure .film, .studio figure { max-width: 130mm; }
+  .about .face { width: 45mm; margin-bottom: 4mm; }
+  .part { padding: 6mm 0 0; }
+  .body figure picture img { max-width: 130mm !important; }
+  h2 { break-after: avoid; margin-bottom: .4em; }
+}
+
+/* ---------- the CV, on screen and as two printed pages ---------- */
+@media screen and (min-width: 56.25em) { .cv h1 { font-size: calc(var(--side) * .155); white-space: nowrap; } }
+.cv .lead { font-size: 1.375rem; line-height: 1.35; margin-top: .5em; max-width: 24em; }
+.cv-top { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 24px calc(var(--u) * 5); align-items: start; }
+.cv-links { line-height: 1.55; }
+.cv .page > .links { margin-top: 20px; }
+.cv .page > section { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 12px calc(var(--u) * 5); padding-top: calc(40px + var(--u) * 3); }
+.cv section h2 { font-size: 1.75rem; }
+.cv section h3 { font-size: 1.25rem; }
+.cv section p, .cv section ul { max-width: 40em; }
+.cv section > div > p + p { margin-top: .85em; }
+.cv article + article { margin-top: 1.75em; }
+.cv .when { color: var(--soft); }
+.cv article ul { list-style: disc; padding-left: 1.1em; margin-top: .5em; }
+.cv article li + li { margin-top: .35em; }
+.cv article > p:last-child { margin-top: .35em; }
+.cv .dates { margin-top: 0; }
+.skills { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 8px 32px; max-width: 48em; }
+.skills dt { color: var(--soft); }
+.cv .note { margin-top: calc(40px + var(--u) * 3); color: var(--soft); font-size: 1rem; }
+
+@media screen and (max-width: 56.1875em) {
+  .cv .page > section, .cv-top { grid-template-columns: minmax(0, 1fr); }
+  .cv .page > section { padding-top: 56px; }
+  .cv-links a { display: inline-block; padding: 8px 0; }
+  .skills { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .skills dt { margin-top: 12px; }
+}
+
+@media print {
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  html { font-size: 12.7px; }
+  body { font-size: 1rem; line-height: 1.42; }
+  a { text-decoration: none; }
+  .cv h3 a { text-decoration: underline; text-decoration-thickness: .5px; }
+  .skip, .screen { display: none !important; }
+  .cv .page { padding: 0; }
+  .cv h1 { font-size: 2.9rem; }
+  .cv .lead { font-size: 1.2rem; margin-top: .3em; max-width: none; }
+  .cv-top { display: flex; justify-content: space-between; }
+  .cv-links { font-size: 1rem; line-height: 1.4; columns: 1; }
+  .cv .page > section { grid-template-columns: 27mm minmax(0, 1fr); gap: 0 7mm; padding-top: 5.4mm; }
+  .cv section h2 { font-size: 1.2rem; line-height: 1.3; letter-spacing: 0; }
+  .cv section h3 { font-size: 1.12rem; line-height: 1.3; }
+  .cv section p, .cv section ul { max-width: none; }
+  .cv article, .cv section:has(.dates) { break-inside: avoid; }
+  .cv article + article { margin-top: 3.2mm; }
+  .cv article li + li { margin-top: .15em; }
+  .skills { break-inside: avoid; grid-template-columns: 38mm minmax(0, 1fr); gap: .15em 5mm; max-width: none; }
+  .cv .dates { grid-template-columns: 38mm minmax(0, 1fr); gap: .15em 5mm; }
+  .cv .note { margin-top: 5mm; font-size: .95rem; }
+}
+
+/* ==========================================================================
+   A quiet ground for each game, buttons, bands of footage, and the foot of every page.
+   ========================================================================== */
+@media screen {
+:root { --ground: #f3f3f5; --accent: #0d0d0e; --bar: 68px; }
+[data-g="cyber-station"] { --ground: #eeecf4; --accent: #930b97; }
+[data-g="minimalists"] { --ground: #e8edf3; --accent: #0f5ea8; }
+[data-g="wanted"] { --ground: #e8ece2; --accent: #2b6219; }
+[data-g="unicellular"] { --ground: #f2ece4; --accent: #a83c0c; }
+[data-g="tile-turfer"] { --ground: #e5eef4; --accent: #b3232a; }
+[data-g="tank-game"] { --ground: #f3ebe5; --accent: #96421c; }
+[data-g="pinnable"] { --ground: #ebecf1; --accent: #8a4b12; }
+[data-g="space-bar"] { --ground: #f3ece7; --accent: #9b1f1c; }
+[data-g="out-of-water"] { --ground: #e4f0f1; --accent: #0a6970; }
+html { scroll-padding-top: calc(var(--bar) + 16px); }
+.ground { background: var(--ground); }
+.meta { color: var(--soft); font-size: 1rem; }
+
+/* buttons */
+.btn { display: inline-block; background: var(--ink); color: #fff; border: 1.5px solid var(--ink); border-radius: 4px; padding: .5em 1.05em; text-decoration: none; font-weight: 500; line-height: 1.3; }
+.btn:hover { background: #38383c; border-color: #38383c; }
+.btn.line { background: none; color: inherit; border-color: currentColor; }
+.btn.line:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.go .btn + .btn { margin-left: -10px; }
+
+/* header: a bar of its own that stays */
+.top { position: sticky; inset: 0 0 auto; z-index: 6; height: var(--bar); padding: 0 var(--m); align-items: center; background: #fff; border-bottom: 1px solid var(--line); }
+.top nav { align-items: center; }
+.top nav .btn { padding: .38em .95em; }
+.top nav .btn:hover { text-decoration: none; }
+
+/* home: opening */
+.hero { min-height: max(calc(var(--u) * 50), min(100svh - var(--bar) - 104px, var(--u) * 58)); overflow: clip; display: flex; flex-direction: column; justify-content: space-between; }
+.hero .board { mix-blend-mode: multiply; --w: calc(var(--u) * 82); right: calc(var(--u) * -12); top: calc(var(--u) * (5 - 82 * var(--head))); }
+.hero .say { min-height: 0; padding-top: calc(var(--u) * 3.6); }
+.hero .say .go { margin-top: 1.3em; }
+.hero .tag { padding-bottom: calc(var(--u) * 2.6); }
+
+.strip { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); background: #fff; }
+.strip div { padding: 22px var(--m) 24px; border-left: 1px solid var(--line); }
+.strip div:first-child { border-left: 0; }
+.strip dt { font-weight: 600; font-size: 1.1875rem; line-height: 1.25; }
+.strip dd { color: var(--soft); font-size: 1rem; line-height: 1.4; margin-top: 4px; max-width: 24em; }
+
+/* four pictures in a row */
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.four .film { display: block; aspect-ratio: 16 / 9; }
+.four .film img { width: 100%; height: 100%; object-fit: cover; }
+.four figcaption { max-width: 30em; line-height: 1.45; }
+.four b { display: block; font-weight: 600; color: var(--ink); font-size: 1.125rem; }
+.four b a { text-decoration: none; }
+.four figure:hover b a { text-decoration: underline; }
+
+/* the job */
+.water { background: #101416; color: #fff; padding-bottom: calc(var(--u) * 5.5); }
+.water .lead { display: block; }
+.water .lead .film, .water .lead img { width: 100%; aspect-ratio: 2.1; object-fit: cover; }
+.water .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u) * 5); padding: calc(var(--u) * 4) var(--m); align-items: start; }
+.water h2 { font-size: clamp(2.25rem, calc(var(--u) * 5), 6rem); margin: .1em 0 .45em; }
+.water h2 a { text-decoration: none; }
+.water h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.water .words { max-width: 36em; padding-top: 1.6em; }
+.water .words p + p { margin-top: .85em; }
+.water .meta, .water figcaption { color: #b4bcbf; }
+.water .four { padding: 0 var(--m); }
+.water .four b { color: #fff; }
+.water .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.water .btn:hover { background: #d7dcde; border-color: #d7dcde; }
+.water :focus-visible { outline-color: #fff; }
+
+/* a game each: its board, its words, and a moment of it being played */
+.band { position: relative; overflow: clip; display: grid; align-items: center; padding: calc(var(--u) * 5) var(--m); }
+.band.l { grid-template-columns: calc(var(--u) * 60 - var(--m)) minmax(0, 1fr); }
+.band.r { grid-template-columns: minmax(0, 1fr) calc(var(--u) * 60 - var(--m)); }
+.band.l .board { --w: calc(var(--u) * 68); margin-left: calc(var(--u) * -11 - var(--m)); }
+.band.r .board { --w: calc(var(--u) * 68); grid-area: 1 / 2; margin-left: calc(var(--u) * 5); }
+.band.r .tag { grid-area: 1 / 1; }
+.band .tag { max-width: 40em; }
+.band .tag h2 { font-size: clamp(2rem, calc(var(--u) * 3.9), 4.75rem); margin: .1em 0 .3em; }
+.band .tag .go { margin-top: 1.1em; color: var(--ink); }
+.band .tag .film { margin-top: calc(var(--u) * 2.4); aspect-ratio: 16 / 9; }
+.band .tag .film img { width: 100%; }
+.halves { display: grid; grid-template-columns: 1fr 1fr; }
+.band.half { display: block; padding-top: calc(var(--u) * 4); }
+.half .board { --w: calc(var(--u) * 44); margin: 0 auto calc(var(--u) * 3); }
+
+.wrap { padding: calc(var(--u) * 5.5) var(--m) 0; }
+.wrap > h2 { margin-bottom: .8em; }
+.me { display: grid; grid-template-columns: 1fr 1.35fr 1.35fr; gap: calc(var(--u) * 4); align-items: start; padding-bottom: calc(var(--u) * 6); }
+.me .face img { filter: grayscale(1); width: 100%; }
+.me h2 { margin-bottom: .5em; }
+.me .text p + p { margin-top: .85em; }
+.me .text .go { margin-top: 1.4em; }
+.post-now img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 14px; }
+.post-now .links { margin-top: .5em; }
+
+/* foot: the same on every page */
+.foot { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr; gap: 36px calc(var(--u) * 4); padding: calc(var(--u) * 5) var(--m) 28px; background: #101416; color: #fff; font-size: 1rem; }
+.foot h2 { font-size: 1.375rem; margin-bottom: .5em; }
+.foot h3 { font-size: 1rem; font-weight: 600; margin-bottom: .6em; }
+.foot li a { display: inline-block; padding: 3px 0; color: #c6cdd0; text-decoration: none; }
+.foot li a:hover { color: #fff; text-decoration: underline; }
+.foot .address { font-size: clamp(1.5rem, calc(var(--u) * 3), 3.5rem); }
+.foot .end { grid-column: 1 / -1; border-top: 1px solid #343b3e; padding-top: 18px; color: #a9b1b4; display: flex; gap: 24px; }
+.foot :focus-visible { outline-color: #fff; }
+main:has(> .next) + .foot { position: static; max-width: none; padding: calc(var(--u) * 5) var(--m) 28px; }
+
+/* a game's own page */
+::view-transition { background: var(--ground); }
+[data-g] main > .hero { background: var(--ground); }
+.hero:has(.facts) { min-height: calc(var(--u) * 56); }
+.hero.flat, .hero.flat:has(.facts) { min-height: 0; padding-bottom: calc(var(--u) * 5); }
+.hero:has(.facts) .say { flex: none; }
+.hero:has(.facts):not(.flat) { justify-content: flex-start; }
+.hero.flat > figure { margin-top: calc(var(--u) * 4.4); }
+.hero .parts { margin-top: calc(var(--u) * 2.6); }
+.parts a { text-decoration-color: color-mix(in srgb, var(--soft) 40%, transparent); }
+.facts .links { gap: 10px; margin-top: 1.1em; }
+.facts .links a { color: var(--ink); border: 1.5px solid var(--ink); border-radius: 4px; padding: .45em .95em; font-weight: 500; text-decoration: none; line-height: 1.3; }
+.facts .links a:first-child { background: var(--ink); color: #fff; }
+.facts .links a:hover { background: #38383c; border-color: #38383c; color: #fff; }
+.hero + .main-film { margin-top: 0; }
+.two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 2em; }
+.two-up figure { margin: 0; }
+.body .film, .body .film img { width: 100%; }
+@media screen and (min-width: 56.25em) { .body figure:not(.two) > .film { aspect-ratio: 16 / 9; } }
+.code pre { background: var(--ground); border: 0; border-radius: 4px; padding: 22px 26px; }
+.code b { font-weight: 600; color: var(--accent); }
+/* the last section of a game's page is what I'd change: it gets the game's ground too, and runs into what's next */
+.sec:nth-last-of-type(2) { background: var(--ground); margin-top: calc(var(--u) * 7); padding-top: calc(var(--u) * 5.5); padding-bottom: calc(var(--u) * 6); }
+.next { margin-top: 0; padding-top: calc(var(--u) * 5); height: calc(var(--u) * 53); border-top: 6px solid #fff; }
+.next .board { top: calc(var(--u) * 4); mix-blend-mode: multiply; }
+.next.flat { height: auto; padding: 0; }
+.next.flat .film { width: calc(var(--u) * 62); }
+.next.flat .tag { top: calc(var(--u) * 5); }
+html:not([data-g]) .foot { margin-top: calc(var(--u) * 6); }
+#top:has(#studio) .foot { margin-top: 0; }
+
+@media screen and (max-width: 75em) and (min-width: 56.25em) {
+  .top .who span { display: none; }
+}
+@media screen and (max-width: 30em), screen and (min-width: 56.25em) and (max-width: 75em) {
+  .hero .say > .go { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; }
+  .hero .say > .go > .btn + a:not(.btn) { grid-column: 1; }
+}
+@media screen and (max-width: 56.1875em) {
+  :root { --bar: 60px; }
+  .top { padding: 0 var(--m); }
+  .top .roomy { display: none; }
+  .top nav { gap: 14px; }
+  .top nav .btn { padding: .42em .8em; margin: 0; }
+  .hero, .hero:has(.facts), .hero.flat:has(.facts) { min-height: 0; padding-bottom: 40px; }
+  .hero.flat > .film, .hero.flat > figure { margin-top: 28px; }
+  .hero .say, .hero:has(.facts) .say { padding-top: 34px; }
+  .hero .board { --w: 118vw; right: auto; top: auto; }
+  .hero .tag { padding-bottom: 0; }
+  .go { gap: 12px 18px; }
+  .go > a:not(.btn) { padding: 8px 0; }
+  .strip { grid-template-columns: 1fr 1fr; }
+  .strip div { padding: 18px var(--m); border-left: 0; }
+  .strip div:nth-child(even) { border-left: 1px solid var(--line); }
+  .strip div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .water { padding-bottom: 56px; }
+  .water .lead, .water .lead img { aspect-ratio: 16 / 10; }
+  .water .intro { grid-template-columns: 1fr; gap: 24px; padding: 36px var(--m) 40px; }
+  .water .words { padding-top: 0; }
+  .four { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .band, .band.l, .band.r { display: flex; flex-direction: column; align-items: stretch; padding: 40px 0 56px; }
+  .band .board, .band.l .board, .band.r .board, .half .board { --w: 118vw; margin: 0 0 24px; }
+  .band.l .board { margin-left: -18vw; }
+  .half .board { --w: 92vw; margin-left: 4vw; }
+  .band .tag { width: auto; max-width: none; padding: 0 var(--m); }
+  .band .tag .film { width: auto; max-width: none; margin: 28px calc(var(--m) * -1) 0; }
+  .halves { grid-template-columns: 1fr; }
+  .wrap { padding-top: 56px; }
+  .me { grid-template-columns: 1fr; gap: 32px; padding-bottom: 64px; }
+  .me .face { max-width: 60vw; }
+  .facts .links a { margin: 0; padding: .55em 1em; }
+  .hero .facts > .links { margin-top: 18px; }
+  .two-up { grid-template-columns: 1fr; }
+  .body figure.wide > .film, .body figure.wide > .film img { aspect-ratio: 16 / 9; }
+  .code pre { padding: 16px; margin: 0 calc(var(--m) * -1); border-radius: 0; }
+  .sec:nth-last-of-type(2) { margin-top: 64px; padding: 48px var(--m) 56px; }
+  .next, .next.flat { height: auto; margin-top: 0; padding: 40px 0 44px; }
+  .next.flat .film { width: 100%; }
+  .foot { grid-template-columns: 1fr 1fr; padding: 48px var(--m) 28px; }
+  .foot .mail { grid-column: 1 / -1; }
+  .foot .address { font-size: clamp(1.375rem, 7vw, 3rem); }
+  .foot li a { padding: 7px 0; }
+}
+@media screen and (max-width: 22em) { .hero:not(.flat) .pause { margin-top: -14px; } .top nav { gap: 10px; } .top nav .btn { padding: .4em .6em; } }
+}
+
+@media print {
+  .top nav, .go, .foot > :not(.mail) { display: none; }
+  .strip, .water, .band, .half, .four, .wrap, .me, .foot { display: block; padding: 0 0 6mm; margin: 0; }
+  .strip div, .four > * { margin: 0 0 3mm; }
+  .band .board, .half .board { position: relative; inset: auto; --w: 90mm; margin: 0 0 4mm; }
+  .water .film, .four .film, .band .film, .two-up figure { display: block; max-width: 90mm; margin: 0 0 3mm; break-inside: avoid; }
+  .film img, .me img { max-width: 100%; height: auto; }
+  .me .face { max-width: 45mm; }
+}

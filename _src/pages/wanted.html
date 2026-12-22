@@ -1,0 +1,69 @@
+title: Wanted, how it works, by Oliver Neal
+description: How Wanted works: one detection meter that cover slows to a quarter, torches that show who’s chasing you, and a police force that arrives by road.
+og: wanted
+data: wanted
+---
+<section class="hero">
+<div class="say">
+<h1 class="name">Wanted</h1>
+<p class="pitch">Hide from a police force that keeps growing, for as long as you can.</p>
+</div>
+{{board wanted first}}
+<div class="tag facts">
+<p>Made alone in Unity 6 in one week, for the Tyne to Game jam in May 2025.</p>
+<p class="links">{{links wanted}}</p>
+</div>
+</section>
+
+<figure class="main-film">
+{{film wanted/hunt | The player in Wanted running between trees from officers whose torches have turned red}}
+<figcaption>You’re the one without a torch, orange until a red light finds you. Red torches belong to officers who are chasing. The purple cherries are what you sprint on.</figcaption>
+</figure>
+
+<section class="sec">
+<h2>Cover makes you four times slower to spot</h2>
+<div class="body">
+<p>The whole police force shares one detection meter. One officer who can see you in the open fills it in a second, and two fill it in half that. Under a tree it takes four times as long.</p>
+<p>When the meter is full, the nearest tenth of the officers, rounded up, are sent to where you are. That’s one officer at the start, and three once all twenty-four are out. It only begins to drain after three seconds with nobody seeing you, and then takes ten more to empty.</p>
+{{code Wanted Assets/Scripts/Controllers/policeOfficerController.cs | Filling the meter, in the open and under cover, from}}
+if (pc.foliageUnder.Count == 0)
+{
+    lawEnforcementManager.ChangeDetectionPercentage(1 * Time.deltaTime);
+}
+else
+{
+    lawEnforcementManager.ChangeDetectionPercentage(0.25f * Time.deltaTime);
+}
+{{end}}
+</div>
+</section>
+
+<section class="sec">
+<h2>Torches show who’s chasing</h2>
+<div class="body">
+<p>There’s no alert icon. A green torch belongs to an officer who isn’t after you. A red one, twice as bright, belongs to an officer who’s chasing.</p>
+<p>An officer is always patrolling, chasing or searching. Seeing you starts a chase. Losing you starts a search, which goes to the last place you were seen, tries one more spot, then goes back to patrol.</p>
+<figure>
+{{pic wanted/spotted | Wanted with the interface on: a full detection meter and officers with red torches closing in}}
+<figcaption>The meter is full (the blue bar) and a radar is counting down (the green one). The small red light is a mine that gives you away.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>The force arrives by road</h2>
+<div class="body">
+<p>Two patrol cars turn up in the first few seconds and another every half minute, six in all. Each one parks and lets out four officers, who never leave. Helicopters start passing over after half a minute. After a full minute an officer can set up a radar, which will find you wherever you’re hiding unless you reach it first and switch it off.</p>
+<p>The forest is different every time: 250 trees, placed at random and kept clear of the road. Shadows from every tree and every light would be too many, so trees more than 15 units from the player don’t cast any.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>The two numbers that decide whether the game is fair, 1 and 0.25, are typed straight into the officer’s script. They should have names, in one place.</p>
+<p>Once the meter is full, every officer who can see you sorts the whole force by distance, on every physics step. The answer hardly changes from one step to the next. Working it out a few times a second, in one place, would do.</p>
+</div>
+</section>
+
+{{next unicellular}}

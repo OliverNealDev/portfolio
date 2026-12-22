@@ -1,1085 +1,155 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="cyber-station">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Oliver Neal · Technical Director, Shiverbug Studios · Unity (C#)</title>
-  <meta name="description" content="Oliver Neal, Technical Director at Shiverbug Studios, leading the technical side of Out of Water. Unity (C#) systems programmer and ExpoTees 2026 award winner.">
-  <link rel="canonical" href="https://oliverneal.dev/">
-  <meta name="author" content="Oliver Neal">
-  <!-- max-image-preview:large opts the project screenshots into full-size
-       thumbnails in Google results and Discover; the default is a postage
-       stamp. max-snippet:-1 lifts the text-snippet length cap. -->
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-
-  <!-- Open Graph / social previews -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Oliver Neal · Technical Director, Shiverbug Studios · Unity (C#)">
-  <meta property="og:description" content="Technical Director at Shiverbug Studios, leading the technical side of Out of Water. Unity systems, state-machine enemy AI and performance work across nine projects. First Class Games Development graduate.">
-  <meta property="og:url" content="https://oliverneal.dev/">
-  <meta property="og:image" content="https://oliverneal.dev/og/home.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Oliver Neal, Technical Director at Shiverbug Studios, beside a screenshot of Cyber Station">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Oliver Neal · Technical Director, Shiverbug Studios · Unity (C#)">
-  <meta name="twitter:description" content="Technical Director at Shiverbug Studios, leading the technical side of Out of Water. Unity systems, state-machine enemy AI and performance work across nine projects. First Class Games Development graduate.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/home.jpg">
-  <meta name="twitter:image:alt" content="Oliver Neal, Technical Director at Shiverbug Studios, beside a screenshot of Cyber Station">
-
-  <!--
-    One @graph for the whole site, with stable @ids. Every other page
-    references #person and #website rather than restating them, so search
-    engines resolve one Oliver Neal across the whole site instead of an
-    unconnected copy on each page.
-  -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://oliverneal.dev/#website",
-        "url": "https://oliverneal.dev/",
-        "name": "oliverneal.dev",
-        "description": "Portfolio of Oliver Neal, a games developer specialising in Unity and C#.",
-        "inLanguage": "en-GB",
-        "publisher": { "@id": "https://oliverneal.dev/#person" }
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://oliverneal.dev/#webpage",
-        "url": "https://oliverneal.dev/",
-        "name": "Oliver Neal · Technical Director, Shiverbug Studios · Unity (C#)",
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/#person" },
-        "mainEntity": { "@id": "https://oliverneal.dev/#person" },
-        "primaryImageOfPage": "https://oliverneal.dev/og/home.jpg",
-        "inLanguage": "en-GB"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://oliverneal.dev/#person",
-        "name": "Oliver Neal",
-        "givenName": "Oliver",
-        "familyName": "Neal",
-        "url": "https://oliverneal.dev/",
-        "mainEntityOfPage": { "@id": "https://oliverneal.dev/#webpage" },
-        "image": "https://oliverneal.dev/media/oliver-neal-full.webp",
-        "email": "mailto:oliverjn04@gmail.com",
-        "jobTitle": "Technical Director",
-        "description": "Technical Director at Shiverbug Studios and games developer specialising in Unity and C#, working in the systems layer: state machines driving characters and enemy AI, simulation architecture, multiplayer netcode, and the profiling and optimisation that keeps a scene inside its frame budget.",
-        "nationality": { "@type": "Country", "name": "United Kingdom" },
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Shiverbug Studios",
-          "url": "https://shiverbugstudios.com/",
-          "sameAs": "https://www.linkedin.com/company/shiverbug-studios"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Middlesbrough",
-          "addressRegion": "North East England",
-          "addressCountry": "GB"
-        },
-        "alumniOf": [
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "Teesside University",
-            "url": "https://www.tees.ac.uk/"
-          },
-          {
-            "@type": "CollegeOrUniversity",
-            "name": "Newcastle College University Centre",
-            "url": "https://ncuc.ac.uk/"
-          },
-          {
-            "@type": "EducationalOrganization",
-            "name": "Newcastle College",
-            "url": "https://www.ncl-coll.ac.uk/"
-          }
-        ],
-        "hasCredential": [
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Bachelor's degree",
-            "name": "BSc (Hons) Games Development, First Class Honours",
-            "educationalLevel": "Level 6",
-            "dateCreated": "2026-07",
-            "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Teesside University" }
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Foundation degree",
-            "name": "FdSc Games Technologies, 2:1",
-            "educationalLevel": "Level 5",
-            "dateCreated": "2025-07",
-            "recognizedBy": { "@type": "CollegeOrUniversity", "name": "Newcastle College University Centre" }
-          },
-          {
-            "@type": "EducationalOccupationalCredential",
-            "credentialCategory": "Diploma",
-            "name": "BTEC Level 3 National Foundation Diploma in Creative Digital Media Production, Distinction",
-            "educationalLevel": "Level 3",
-            "recognizedBy": { "@type": "EducationalOrganization", "name": "Newcastle College" }
-          }
-        ],
-        "award": "Best Games Programming and Development Artefact, ExpoTees 2026",
-        "knowsLanguage": { "@type": "Language", "name": "English", "alternateName": "en" },
-        "knowsAbout": [
-          "Unity",
-          "Unity 6",
-          "C#",
-          "Unreal Engine 5",
-          "Gameplay programming",
-          "Game AI",
-          "Finite state machines",
-          "Multiplayer netcode",
-          "Game performance optimisation",
-          "Shader Graph",
-          "HLSL",
-          "UI Toolkit",
-          "FMOD"
-        ],
-        "sameAs": [
-          "https://github.com/OliverNealDev",
-          "https://www.linkedin.com/in/oliverjackneal/",
-          "https://olivernealdev.itch.io",
-          "https://x.com/OliverNealDev",
-          "https://www.youtube.com/@OliverNealDev",
-          "https://bsky.app/profile/olivernealdev.bsky.social",
-          "https://www.instagram.com/oliverneal04/",
-          "https://shiverbugstudios.com/team/oliver-neal.html"
-        ]
-      },
-      {
-        "@type": "ItemList",
-        "@id": "https://oliverneal.dev/#projects",
-        "name": "Project breakdowns by Oliver Neal",
-        "description": "Technical write-ups of how each game works.",
-        "numberOfItems": 8,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "url": "https://oliverneal.dev/cyber-station.html", "name": "Cyber Station" },
-          { "@type": "ListItem", "position": 2, "url": "https://oliverneal.dev/minimalists.html", "name": "Minimalists" },
-          { "@type": "ListItem", "position": 3, "url": "https://oliverneal.dev/wanted.html", "name": "Wanted" },
-          { "@type": "ListItem", "position": 4, "url": "https://oliverneal.dev/unicellular.html", "name": "Unicellular" },
-          { "@type": "ListItem", "position": 5, "url": "https://oliverneal.dev/tile-turfer.html", "name": "Tile Turfer" },
-          { "@type": "ListItem", "position": 6, "url": "https://oliverneal.dev/space-bar.html", "name": "Space Bar Simulator" },
-          { "@type": "ListItem", "position": 7, "url": "https://oliverneal.dev/tank-game.html", "name": "3D Netcode Tank Game" },
-          { "@type": "ListItem", "position": 8, "url": "https://oliverneal.dev/pinnable.html", "name": "Pinnable" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <!-- Apply the saved / preferred theme before first paint to avoid a flash -->
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver Neal, Unity and C# programmer, Technical Director at Shiverbug Studios</title>
+<meta name="description" content="Unity and C# programmer leading the tech at Shiverbug Studios. Crowd simulations, enemy AI and player characters, with games you can play and source you can read.">
+<link rel="canonical" href="https://oliverneal.dev/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Oliver Neal, Unity and C# programmer, Technical Director at Shiverbug Studios">
+<meta property="og:description" content="Unity and C# programmer leading the tech at Shiverbug Studios. Crowd simulations, enemy AI and player characters, with games you can play and source you can read.">
+<meta property="og:url" content="https://oliverneal.dev/">
+<meta property="og:image" content="https://oliverneal.dev/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://oliverneal.dev/#website","url":"https://oliverneal.dev/","name":"Oliver Neal","description":"The portfolio of Oliver Neal, a Unity and C# programmer.","inLanguage":"en-GB","publisher":{"@id":"https://oliverneal.dev/#person"},"alternateName":"oliverneal.dev"},{"@type":"ProfilePage","@id":"https://oliverneal.dev/#webpage","url":"https://oliverneal.dev/","name":"Oliver Neal, Unity and C# programmer","isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/#person"},"mainEntity":{"@id":"https://oliverneal.dev/#person"},"primaryImageOfPage":"https://oliverneal.dev/og/home.jpg","inLanguage":"en-GB","dateModified":"2026-12-22"},{"@type":"Person","@id":"https://oliverneal.dev/#person","name":"Oliver Neal","givenName":"Oliver","familyName":"Neal","url":"https://oliverneal.dev/","mainEntityOfPage":{"@id":"https://oliverneal.dev/#webpage"},"image":"https://oliverneal.dev/media/oliver-neal-1200.jpg","email":"mailto:oliverjn04@gmail.com","jobTitle":"Technical Director","description":"Unity and C# programmer and Technical Director at Shiverbug Studios, writing crowd simulations, enemy AI and player characters.","nationality":{"@type":"Country","name":"United Kingdom"},"worksFor":{"@type":"Organization","name":"Shiverbug Studios","url":"https://shiverbugstudios.com/","sameAs":"https://www.linkedin.com/company/shiverbug-studios"},"address":{"@type":"PostalAddress","addressLocality":"Middlesbrough","addressRegion":"North East England","addressCountry":"GB"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Teesside University","url":"https://www.tees.ac.uk/"},{"@type":"CollegeOrUniversity","name":"Newcastle College University Centre","url":"https://ncuc.ac.uk/"},{"@type":"EducationalOrganization","name":"Newcastle College","url":"https://www.ncl-coll.ac.uk/"}],"hasCredential":[{"@type":"EducationalOccupationalCredential","credentialCategory":"Bachelor's degree","name":"BSc (Hons) Games Development, First Class Honours","educationalLevel":"Level 6","dateCreated":"2026-07","recognizedBy":{"@type":"CollegeOrUniversity","name":"Teesside University"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"Foundation degree","name":"FdSc Games Technologies, 2:1","educationalLevel":"Level 5","dateCreated":"2025-07","recognizedBy":{"@type":"CollegeOrUniversity","name":"Newcastle College University Centre"}},{"@type":"EducationalOccupationalCredential","credentialCategory":"Diploma","name":"BTEC Level 3 National Foundation Diploma in Creative Digital Media Production, Distinction","educationalLevel":"Level 3","recognizedBy":{"@type":"EducationalOrganization","name":"Newcastle College"}}],"award":"Best Games Programming and Development Artefact, ExpoTees 2026","knowsLanguage":{"@type":"Language","name":"English","alternateName":"en"},"knowsAbout":["Unity","Unity 6","C#","Unreal Engine 5","Gameplay programming","Game AI","Finite state machines","Multiplayer netcode","Game performance optimisation","Shader Graph","HLSL","UI Toolkit","FMOD"],"sameAs":["https://github.com/OliverNealDev","https://www.linkedin.com/in/oliverjackneal/","https://olivernealdev.itch.io","https://x.com/OliverNealDev","https://www.youtube.com/@OliverNealDev","https://bsky.app/profile/olivernealdev.bsky.social","https://www.instagram.com/oliverneal04/","https://shiverbugstudios.com/team/oliver-neal.html"]},{"@type":"ItemList","@id":"https://oliverneal.dev/#projects","name":"Games by Oliver Neal","description":"How each game works.","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://oliverneal.dev/cyber-station.html","name":"Cyber Station"},{"@type":"ListItem","position":2,"url":"https://oliverneal.dev/minimalists.html","name":"Minimalists"},{"@type":"ListItem","position":3,"url":"https://oliverneal.dev/wanted.html","name":"Wanted"},{"@type":"ListItem","position":4,"url":"https://oliverneal.dev/unicellular.html","name":"Unicellular"},{"@type":"ListItem","position":5,"url":"https://oliverneal.dev/tile-turfer.html","name":"Tile Turfer"},{"@type":"ListItem","position":6,"url":"https://oliverneal.dev/space-bar.html","name":"Space Bar Simulator"},{"@type":"ListItem","position":7,"url":"https://oliverneal.dev/tank-game.html","name":"3D Netcode Tank Game"},{"@type":"ListItem","position":8,"url":"https://oliverneal.dev/pinnable.html","name":"Pinnable"}]}]}</script>
 </head>
-<body>
-
-  <!-- Inline SVG icon sprite (referenced via <use href="#i-...">) -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></symbol>
-    <symbol id="i-itch" viewBox="0 0 24 24"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.443-.59-.122.222-.29.412-.472.59a2.788 2.788 0 0 1-1.947.795c-.093 0-.19-.025-.267-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.175.052-.268.052a2.788 2.788 0 0 1-1.947-.795c-.182-.178-.35-.368-.472-.59-.124.22-.26.412-.442.59a2.787 2.787 0 0 1-1.951.795c-.756 0-1.447-.305-1.947-.795a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.795h-.16a2.787 2.787 0 0 1-1.95-.795 2.74 2.74 0 0 1-.464-.602zm-2.004 2.608v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.563.026 1.124.05 1.124-.008v-1.22l1.4.055c-.384-.698-2.524-2.662-2.524-2.662z"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></g></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10"/><path d="M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10"/><path d="M12 14v4"/><path d="M8 18h8v2H8z"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
-
-  <a class="skip-link" href="#top">Skip to content</a>
-
-  <!-- ===================== HEADER ===================== -->
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="#top">oliverneal<span>.dev</span></a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="#studio">Studio</a>
-        <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#log">Log</a>
-        <a class="nav-link" href="#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" tabindex="-1">
-
-    <!-- ===================== 1 · HERO ===================== -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-top">
-          <h1>Oliver Neal</h1>
-          <p class="hero-role">Technical Director · Shiverbug Studios</p>
-        </div>
-
-        <div class="portrait">
-          <img src="media/oliver-neal.webp" alt="Portrait of Oliver Neal" width="600" height="600" fetchpriority="high"
-               data-full="media/oliver-neal-full.webp" data-caption="Oliver Neal · ExpoTees 2026">
-        </div>
-
-        <div class="hero-rest">
-          <p class="hero-pitch">
-            I'm a Unity and C# programmer leading the tech on <strong>Out of Water</strong>, a co-op 3D platformer for two. The team is over a dozen people in Middlesbrough, and I write most of the code. My own work is the systems layer: the characters, the co-op
-            underneath them, the tools the team builds with, and the profiling
-            that shows what is slow.
-          </p>
-
-          <!-- Facts to check, set as three quiet lines rather than badges. -->
-          <ul class="hero-creds">
-            <li><strong>First Class</strong> BSc Games Development, Teesside University, 2026</li>
-            <li><strong>Best Games Programming and Development Artefact</strong>, ExpoTees 2026</li>
-            <li>Nine projects before the studio, seven of them solo</li>
-          </ul>
-
-          <div class="hero-ctas">
-            <a class="btn btn-primary" href="#work">
-              See the work
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-            <a class="btn btn-outline" href="cv.html">
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-doc"/></svg>
-              Read the CV
-            </a>
-            <a class="btn btn-ghost" href="Oliver_Neal_CV.pdf" download>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-download"/></svg>
-              PDF
-            </a>
-          </div>
-
-          <div class="social-row">
-            <a class="icon-btn" href="https://github.com/OliverNealDev" target="_blank" rel="noopener" aria-label="GitHub: OliverNealDev">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            </a>
-            <a class="icon-btn" href="https://www.linkedin.com/in/oliverjackneal/" target="_blank" rel="noopener" aria-label="LinkedIn: Oliver Neal">
-              <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-            </a>
-            <a class="icon-btn" href="https://olivernealdev.itch.io" target="_blank" rel="noopener" aria-label="itch.io: olivernealdev">
-              <svg class="icon" aria-hidden="true"><use href="#i-itch"/></svg>
-            </a>
-            <a class="icon-btn" href="https://x.com/OliverNealDev" target="_blank" rel="noopener" aria-label="X: @OliverNealDev">
-              <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
-            </a>
-            <a class="icon-btn" href="https://www.youtube.com/@OliverNealDev" target="_blank" rel="noopener" aria-label="YouTube: @OliverNealDev">
-              <svg class="icon" aria-hidden="true"><use href="#i-youtube"/></svg>
-            </a>
-            <a class="icon-btn" href="mailto:oliverjn04@gmail.com" aria-label="Email oliverjn04@gmail.com">
-              <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 2 · STUDIO ===================== -->
-    <section class="section" id="studio">
-      <span class="anchor-alias" id="shiverbug"></span>
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Now</p>
-          <h2>Leading the tech on Out of Water</h2>
-          <p class="section-lead">
-            The studio is building a vertical slice of the game. I plan the technical side and run the build, and one of the founders programs as well.
-          </p>
-        </header>
-
-        <!-- The game first. Studio screenshots need the studio's OK, and this
-             is the cleared one, so everything under it is text. -->
-        <div class="oow-hero reveal">
-          <img src="media/out-of-water/dock-duo.webp"
-               alt="Out of Water in game screenshot: the seagull perched on the turtle's shell on a wooden dock, with a sandy beach, palm trees, ruins and turquoise water behind them"
-               data-caption="Out of Water · the pair on the dock"
-               width="1600" height="900" loading="lazy">
-          <div class="oow-hero-text">
-            <p class="oow-status">
-              <span class="now-dot" aria-hidden="true"></span>
-              In development · Unity 6
-            </p>
-            <h3 class="oow-title">Out of Water</h3>
-            <p class="oow-pitch">
-              A turtle and a seagull, in splitscreen or online.
-            </p>
-          </div>
-        </div>
-        <p class="oow-credit">The shot is the team's art. My side is the tech underneath it.</p>
-
-        <div class="oow-role">
-          <a class="oow-studio" href="https://shiverbugstudios.com" target="_blank" rel="noopener">
-            <img class="oow-studio-logo dark" src="media/logos/shiverbug-dark.webp" alt="" width="264" height="262" loading="lazy">
-            <img class="oow-studio-logo light" src="media/logos/shiverbug-light.webp" alt="" width="264" height="262" loading="lazy">
-            <span>
-              <strong>Shiverbug Studios</strong>
-              <span class="oow-studio-sub">Middlesbrough, UK</span>
-            </span>
-          </a>
-          <ol class="role-path" aria-label="My roles at Shiverbug Studios, newest first">
-            <li class="is-current">
-              <a class="role-path-title" href="https://shiverbugstudios.com/team/oliver-neal.html" target="_blank" rel="noopener">Technical Director <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg><span class="visually-hidden">(my page on the studio's site)</span></a>
-              <span class="role-path-meta">Oct 2026 to now · full-time · board</span>
-            </li>
-            <li>
-              <span class="role-path-title">Gameplay Programmer Intern</span>
-              <span class="role-path-meta">Jul to Sep 2026 · 10 weeks</span>
-            </li>
-          </ol>
-        </div>
-
-        <div class="built reveal">
-          <h3>As Technical Director</h3>
-          <p>What I lead and own now.</p>
-          <ul>
-            <li><b>Online co-op.</b> Client-host, alongside splitscreen, so your own character never waits on the network.</li>
-            <li><b>The build.</b> Every change lands through a pull request, with a tagged playtest build every fortnight.</li>
-            <li><b>Architecture.</b> Core, game, online and UI layers, which took gameplay's references to the online session from 1,022 to none.</li>
-            <li><b>Performance.</b> The latest pass took 15 to 18% of the draw calls out of splitscreen on the lowest quality tier, measured branch against branch.</li>
-          </ul>
-        </div>
-
-        <div class="built reveal">
-          <h3>What I built first</h3>
-          <p>Ten weeks as the intern, hired for the character and enemy code.</p>
-          <ul>
-            <li><b>Characters and enemies.</b> Both heroes and every enemy, rebuilt from single-file controllers onto component-driven state machines, with the co-op moves on top.</li>
-            <li><b>Splitscreen and front end.</b> Per-player devices, cameras and character swapping, then the HUD, character select, pause, save slots and a controls tutorial in UI Toolkit.</li>
-            <li><b>Performance.</b> Quality tiers, LOD and culling across the levels.</li>
-            <li><b>Audio and water.</b> A decoupled FMOD layer the audio team plugs into, and the water shaders.</li>
-            <li><b>Level tools.</b> A prop palette, spline walkways, and a prober that runs the characters' own jump maths to show the designers what they can reach.</li>
-            <li><b>The studio's website.</b> <a href="https://shiverbugstudios.com" target="_blank" rel="noopener">shiverbugstudios.com</a>, alongside the gameplay work.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 3 · WORK ===================== -->
-    <section class="section" id="work">
-      <span class="anchor-alias" id="projects"></span>
-      <span class="anchor-alias" id="breakdowns"></span>
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Work</p>
-          <h2>Selected work</h2>
-          <p class="section-lead">
-            Four solo projects, each playable in the browser, with the source
-            on GitHub and a breakdown of how it works.
-          </p>
-        </header>
-
-        <!--
-          To add a featured project: copy one <article class="feature">.
-          The picture links to the breakdown. data-video is optional: main.js
-          plays it on hover, or when the card scrolls into view on touch.
-        -->
-        <div class="features">
-
-          <article class="feature reveal">
-            <a class="feature-media" tabindex="-1" href="cyber-station.html"
-               data-video="media/hover/cyber-station.webm"
-               aria-label="Cyber Station breakdown">
-              <img src="media/cyber-station/late-game-zoomed-out-gameplay-screenshot.webp"
-                   alt="Cyber Station late game: cyan trains stretched along the platforms of a large neon station while crowds of passengers move through the concourse"
-                   width="1400" height="784" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="feature-meta">Apr 2026 · Unity 3D · Solo</p>
-              <h3><a href="cyber-station.html">Cyber Station</a></h3>
-              <p>
-                A neon station management game about building a transport hub
-                that can take the pressure. 86 scripts and around 17,000
-                lines, on my own.
-              </p>
-              <p class="feature-point">
-                Hundreds of passengers run off one fixed 10 Hz tick, and each
-                picks a facility by lowest estimated total delay: queue wait
-                plus real NavMesh walk time, both in seconds.
-              </p>
-              <figure class="award">
-                <img src="media/expotees/award.webp"
-                     alt="Oliver Neal collecting the Best Games Programming and Development Artefact award at ExpoTees 2026"
-                     data-full="media/expotees/award-full.webp"
-                     data-caption="Best Games Programming and Development Artefact · ExpoTees 2026"
-                     width="480" height="600" loading="lazy">
-                <figcaption>
-                  <b>Best Games Programming and Development Artefact</b>
-                  ExpoTees 2026, Teesside University. Scored 90 out of 100.
-                </figcaption>
-              </figure>
-              <div class="feature-links">
-                <a class="feature-cta" href="cyber-station.html">
-                  Read the breakdown <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </a>
-                <a href="https://olivernealdev.itch.io/cyber-station" target="_blank" rel="noopener">
-                  Play <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-                </a>
-                <a href="https://github.com/OliverNealDev/CyberStation" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature reveal">
-            <a class="feature-media" tabindex="-1" href="minimalists.html"
-               data-video="media/hover/minimalists.webm"
-               aria-label="Minimalists breakdown">
-              <img src="media/minimalists/1v1-poster.webp"
-                   alt="Minimalists: a stripped back 3D RTS map with blue and magenta bases, turrets and unit counts over each structure"
-                   width="1040" height="582" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="feature-meta">Aug 2025 · Unity 3D · Solo</p>
-              <h3><a href="minimalists.html">Minimalists</a></h3>
-              <p>
-                A node conquest RTS pared back to its essentials: capture
-                structures, commit forces by percentage, and win anything from
-                a duel to a four way free for all.
-              </p>
-              <p class="feature-point">
-                Six enemy AI personalities. One scores every source and target pair by distance and garrison, then sizes the attack to the target's garrison plus a margin, not a fixed share.
-              </p>
-              <div class="feature-links">
-                <a class="feature-cta" href="minimalists.html">
-                  Read the breakdown <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </a>
-                <a href="https://olivernealdev.itch.io/minimalists" target="_blank" rel="noopener">
-                  Play <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-                </a>
-                <a href="https://github.com/OliverNealDev/Minimalists" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature reveal">
-            <a class="feature-media" tabindex="-1" href="wanted.html"
-               data-video="media/hover/wanted.webm"
-               aria-label="Wanted breakdown">
-              <img src="media/wanted/wanted-poster.webp"
-                   alt="Wanted: the player glowing red under red flashlight beams as police officers close in through the trees"
-                   width="1280" height="720" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="feature-meta">May 2025 · Unity 6 · Solo · Game jam</p>
-              <h3><a href="wanted.html">Wanted</a></h3>
-              <p>
-                A top-down stealth survival game with no win state, only a
-                clock. The police arrive car by car and never leave.
-              </p>
-              <p class="feature-point">
-                One detection meter fills four times slower under cover, and a
-                confirmed sighting redirects only the closest 10% of officers,
-                so the response scales with the force.
-              </p>
-              <div class="feature-links">
-                <a class="feature-cta" href="wanted.html">
-                  Read the breakdown <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </a>
-                <a href="https://olivernealdev.itch.io/wanted" target="_blank" rel="noopener">
-                  Play <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-                </a>
-                <a href="https://github.com/OliverNealDev/Wanted" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <article class="feature reveal">
-            <a class="feature-media" tabindex="-1" href="unicellular.html"
-               data-video="media/hover/unicellular.webm"
-               aria-label="Unicellular breakdown">
-              <img src="media/unicellular/10k-entities-poster.webp"
-                   alt="Unicellular: thousands of glowing single celled organisms drifting across a dark field, running at 92 FPS"
-                   width="1280" height="720" loading="lazy">
-            </a>
-            <div class="feature-body">
-              <p class="feature-meta">Feb 2025 · Unity · Solo</p>
-              <h3><a href="unicellular.html">Unicellular</a></h3>
-              <p>
-                An idle simulation that rewards the player for pushing the
-                entity count up, so every cell has to stay cheap to simulate.
-              </p>
-              <p class="feature-point">
-                Stress-tested at 10,000 cells, with a multi-rate tick and the
-                proximity checks time-sliced across frames: still around 90 FPS
-                in the editor, on a Ryzen 7 7800X3D and RTX 4070.
-              </p>
-              <div class="feature-links">
-                <a class="feature-cta" href="unicellular.html">
-                  Read the breakdown <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-                </a>
-                <a href="https://olivernealdev.itch.io/unicellular" target="_blank" rel="noopener">
-                  Play <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-                </a>
-                <a href="https://github.com/OliverNealDev/Unicellular" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Source
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <span class="anchor-alias" id="team"></span>
-        <h3 class="more-head">More work</h3>
-        <ul class="work-list reveal">
-          <li>
-            <a href="tile-turfer.html">
-              <h4>Tile Turfer</h4>
-              <p>A turf-war shooter where one territory percentage drives difficulty, fire rate and enemy AI at once, across procedurally generated caves.</p>
-              <span class="work-meta">Jan 2026 · Unity 2D · Solo</span>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="space-bar.html">
-              <h4>Space Bar Simulator</h4>
-              <p>A first-person bar sim built by a team of ten. I owned the player controller, the interaction system and the camera-blended stations.</p>
-              <span class="work-meta">Jan 2026 · Unreal Engine 5 · Team of 10</span>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="tank-game.html">
-              <h4>3D Netcode Tank Game</h4>
-              <p>A multiplayer prototype on Netcode for GameObjects: Relay sessions, and a 64-ray hitscan resolved on the server.</p>
-              <span class="work-meta">Feb 2025 · Unity 6 · Solo</span>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="pinnable.html">
-              <h4>Pinnable</h4>
-              <p>An arcade catch game with a spawn director that scales each hazard's weight with your score.</p>
-              <span class="work-meta">Mar 2024 · Unity 2D · Solo</span>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://jurgenwithwings.itch.io/candycorporate" target="_blank" rel="noopener">
-              <h4>Candy Corporate</h4>
-              <p>A top-down extraction game made with a small team. I did the level design, tile creation and pixel art integration.</p>
-              <span class="work-meta">Apr 2024 · Unity 2D · Team · itch.io</span>
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===================== 4 · ABOUT ===================== -->
-    <section class="section" id="about">
-      <span class="anchor-alias" id="education"></span>
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">About</p>
-          <h2>Background</h2>
-        </header>
-
-        <div class="about-grid">
-          <div class="about-copy reveal">
-            <p>
-              I've been making games in <strong>Unity and C#</strong> since
-              2018, and building them consistently since 2023.
-            </p>
-            <p>
-              The part of games I enjoy most is the systems layer:
-              <strong>state machines driving characters and enemy AI</strong>,
-              and the <strong>profiling and optimisation</strong> that lets a
-              scene keep its frame budget once everything is running at once.
-            </p>
-          </div>
-
-          <ul class="paper reveal">
-            <li>
-              <span class="paper-k">Studying</span>
-              <span class="paper-v">MA Games Design (with Advanced Practice)</span>
-              <span class="paper-n">Teesside University · 2026 to 2028, alongside the studio</span>
-            </li>
-            <li>
-              <span class="paper-k">Degree</span>
-              <span class="paper-v">BSc (Hons) Games Development, First Class</span>
-              <span class="paper-n">Teesside University · July 2026 · 80% overall</span>
-            </li>
-            <li>
-              <span class="paper-k">Before that</span>
-              <span class="paper-v">FdSc Games Technologies, 2:1</span>
-              <span class="paper-n">Newcastle College University Centre · July 2025 · the full list is on the <a href="cv.html">CV</a></span>
-            </li>
-          </ul>
-        </div>
-
-        <span class="anchor-alias" id="skills"></span>
-        <h3 class="subhead">What I work with</h3>
-        <dl class="skills-list reveal">
-          <div class="skills-row">
-            <dt>Languages &amp; engines</dt>
-            <dd><strong>C#</strong>, <strong>Unity 6 (2D / 3D)</strong>, Shader Graph, HLSL, Unreal Engine 5</dd>
-          </div>
-          <div class="skills-row">
-            <dt>Gameplay &amp; AI</dt>
-            <dd>Gameplay programming, systems design, <strong>finite &amp; hierarchical state machines</strong>, AI navigation, <strong>local co-op &amp; splitscreen</strong>, Unity Input System</dd>
-          </div>
-          <div class="skills-row">
-            <dt>Performance</dt>
-            <dd><strong>Profiling and frame analysis</strong>, <strong>time-sliced &amp; multi-rate simulation</strong>, LOD and culling, quality tiers, runtime NavMesh baking</dd>
-          </div>
-          <div class="skills-row">
-            <dt>Multiplayer &amp; services</dt>
-            <dd>Netcode for GameObjects, Unity Authentication, Relay, Cloud Save</dd>
-          </div>
-          <div class="skills-row">
-            <dt>Audio, UI &amp; presentation</dt>
-            <dd><strong>FMOD</strong>, <strong>UI Toolkit</strong>, Unity UI, Cinemachine, particle VFX</dd>
-          </div>
-          <div class="skills-row">
-            <dt>Tools &amp; workflow</dt>
-            <dd>Git and <strong>Git LFS</strong>, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <!-- ===================== 5 · LOG ===================== -->
-    <section class="section" id="log">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Log</p>
-          <h2>Latest from LinkedIn</h2>
-          <p class="section-lead">
-            Studio and project news, as I post it. Newest first.
-          </p>
-        </header>
-
-        <!--
-          Native representations of the LinkedIn posts, newest first — the
-          real embeds bring cookie banners and a clashing white card, so the
-          text and media live here and every card links out to the original.
-          Clicking a card opens the post viewer in main.js: the full message,
-          every image and a link to the original, laid out the way LinkedIn
-          lays out a post, with arrows to walk the whole log. The "Read on
-          LinkedIn" link inside the card still goes straight to the post.
-
-          The viewer reads everything off the card markup, and the author
-          strip comes off the data-author-* attributes below, so nothing here
-          is duplicated anywhere else.
-
-          One row shows, whatever that is at the current width, and the rest
-          hide behind the toggle — main.js reads the column count back off the
-          grid, so there is no per-card class to maintain here. Posts hidden
-          by the toggle are still reachable inside the viewer.
-          To add a post: copy one .post-card to the TOP of the grid and swap in
-          the post URL, date, text (drop the trailing portfolio link and
-          hashtags) and media. The post text is clamped by CSS on the card; the
-          full message stays in the markup and the viewer shows all of it.
-        -->
-        <div class="post-grid" id="post-grid"
-             data-author-name="Oliver Neal"
-             data-author-headline="Technical Director at Shiverbug Studios · Unity (C#)"
-             data-author-avatar="media/oliver-neal.webp"
-             data-author-url="https://www.linkedin.com/in/oliverjackneal/">
-
-          <article class="post-card reveal">
-            <div class="post-media">
-              <img src="media/linkedin/game-republic-award.webp"
-                   alt="The Shiverbug Studios team holding the Inclusivity Award at the Game Republic Awards"
-                   data-caption="The Shiverbug Studios team with the Inclusivity Award, Game Republic Awards 2026"
-                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
-                   width="800" height="627" loading="lazy">
-              <img src="media/linkedin/gamebridge-animex.webp"
-                   alt="The Shiverbug Studios team around a screen showing Out of Water in splitscreen at GameBridge x Animex"
-                   data-caption="Showing Out of Water at GameBridge x Animex, Middlesbrough"
-                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
-                   width="1280" height="853" loading="lazy">
-              <img src="media/out-of-water/dock-duo.webp"
-                   alt="Out of Water: the seagull perched on the turtle's shell on a wooden dock"
-                   data-caption="Out of Water, our two-player co-op platformer"
-                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/"
-                   width="1600" height="900" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-12-01">1 Dec 2026</time>
-              </p>
-              <p class="post-text">Shiverbug Studios won the Inclusivity Award at the Game Republic Awards last Thursday 🏆
-
-It rounded off a busy fortnight. We showed Out of Water, our two-player co-op platformer, at GameBridge x Animex in Middlesbrough, then at GaMaYo in Wakefield the week after. Two public showcases, which meant two builds put in front of the toughest playtesters there are: people who make games and people who play a lot of them 😅
-
-Watching people pair up as Koopa and Kiko is the best part of showing it. The whole game only works if the two of you need each other, and the only real test of that is two people who have never played it before. Playtesting with our own team can't give us that.
-
-We were shortlisted for the Industry Impact Award too. Didn't get that one, but we'll take one out of two 💪
-
-The Inclusivity Award is down to the whole team. Everyone here gets to turn up as themselves and do their best work, and that doesn't come from the top. It comes from how everyone treats each other.
-
-Thanks to Game Republic, GameBridge and Animex for having us, and to everyone who sat down for a go 🌊</p>
-              <a class="post-link" href="https://www.linkedin.com/posts/oliverjackneal_gamedev-indiedev-gamesindustry-ugcPost-7533321551623024641-uJzC/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media single">
-              <img src="media/out-of-water/dock-duo.webp"
-                   alt="Out of Water: the seagull perched on the turtle's shell on a wooden dock, with a beach, palm trees and ruins behind them"
-                   data-caption="Out of Water, the game I now lead the technical side of. The art is all the team's work."
-                   data-link="https://www.linkedin.com/posts/oliverjackneal_gamedev-unity-indiedev-share-7513908531654184961-syQL/"
-                   width="1600" height="900" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-10-08">8 Oct 2026</time>
-              </p>
-              <p class="post-text">Some news: I've joined the board at Shiverbug Studios as Technical Director! 🌊
-
-I walked in on 13 July as a gameplay programming intern, hired to write the character and enemy code for Out of Water. Week one was Develop:Brighton. Over the ten weeks I also got the opportunity to look after the build: the git workflow, pull request reviews and a tagged playtest build every fortnight.
-
-The new role covers the technical side of Out of Water, the plan for the vertical slice we're building, and making sure our artists and designers can work in Unity and git without waiting on me. Out of Water is our original IP, a two-player co-op 3D platformer, and the aim is still to bring family gaming night back to the sofa.
-
-That screenshot is all the team's work. We've got a brilliant group of artists and designers, and getting to build this game with them is the best part of the job.
-
-I'm doing it alongside my MA in Games Design at Teesside. Thanks to Lewis Mennim and Ryan Hughes for trusting me with this role ❤️</p>
-              <a class="post-link" href="https://www.linkedin.com/posts/oliverjackneal_gamedev-unity-indiedev-share-7513908531654184961-syQL/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media">
-              <img src="media/linkedin/develop-brighton-1.webp"
-                   alt="Four members of the Shiverbug Studios team on Brighton seafront during Develop:Brighton"
-                   data-caption="With the Shiverbug Studios team on Brighton seafront during Develop:Brighton 2026"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7484872304053854208/"
-                   width="800" height="600" loading="lazy">
-              <img src="media/linkedin/develop-brighton-2.webp"
-                   alt="Oliver Neal wearing a Develop:Brighton attendee badge on Brighton seafront"
-                   data-caption="Badged up on the seafront at Develop:Brighton 2026"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7484872304053854208/"
-                   width="800" height="1000" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-07-20">20 Jul 2026</time>
-              </p>
-              <p class="post-text">First week done as a Gameplay Programmer Intern at Shiverbug Studios, most of it spent at Develop:Brighton with the team. 😎
-
-Spent a day on the expo floor seeing what studios and tools teams are actually building, and the rest of the time talking to people: grads, programmers, designers, studio leads. Came away with a much better sense of the industry I've just joined.
-
-Getting to spend the week with the Shiverbug team was the best part of it. Conversations by the seaside and hanging out in the evenings playing Jackbox were really fun! 😊
-
-Thanks to everyone who stopped to chat. I really loved meeting you all!</p>
-              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7484872304053854208/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media">
-              <img src="media/linkedin/first-day-oow.webp"
-                   alt="Out of Water: the seagull and turtle by a crate in a beach level"
-                   data-caption="Out of Water, the Shiverbug Studios project I joined as a Gameplay Programmer Intern"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7482335532149260288/"
-                   width="800" height="800" loading="lazy">
-              <img src="media/linkedin/first-day-shiverbug.webp"
-                   alt="Shiverbug Studios skull-and-moth logo on a black background"
-                   data-caption="Shiverbug Studios"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7482335532149260288/"
-                   width="800" height="800" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-07-13">13 Jul 2026</time>
-              </p>
-              <p class="post-text">Today is my first day as a Gameplay Programmer Intern at Shiverbug Studios! 🎉
-
-After graduating from Teesside University with a First in BSc (Hons) Games Development, I'm excited to take my first step into the industry. I'm looking forward to contributing to the team, learning from experienced designers and developers, and putting everything from Cyber Station and my other Unity projects into practice in a studio environment!
-
-To hit the ground running, I'll also be at Develop:Brighton this week (14–16 July)! If you're heading down too, feel free to come say hi, I'm happy to meet anyone and everyone in the games industry!
-
-Busy week ahead 😅</p>
-              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7482335532149260288/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media">
-              <img src="media/logos/ncuc.webp"
-                   alt="Newcastle College University Centre logo"
-                   data-caption="Newcastle College University Centre, where I earned my FdSc in Games Technologies"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7475684875111616513/"
-                   width="800" height="800" loading="lazy">
-              <img src="media/logos/teesside.webp"
-                   alt="Teesside University logo"
-                   data-caption="Teesside University, where I graduated with First Class Honours"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7475684875111616513/"
-                   width="800" height="800" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-06-25">25 Jun 2026</time>
-              </p>
-              <p class="post-text">I'm thrilled to share that I've graduated from Teesside University with a First-Class Honours degree in BSc (Hons) Games Development. 🎓
-
-This one means a lot. I started my journey at Newcastle College University Centre, where I earned a 2:1 in my FdSc Games Technologies, then took the leap of transferring to Teesside for the final year of the BSc. Stepping into a new university and a higher level all at once was a little jarring, and finishing with a First is the result I'd hoped for when I made that decision.
-
-A highlight of the year was my final year project, Cyber Station, a futuristic station-management game built in Unity (C#), using AI navigation and dynamic finite state machines to handle complex passenger needs. It scored 90, and went on to win Best Games Programming and Development Artefact at ExpoTees. Seeing it recognised to that extent made all the late nights worth it 😅
-
-Huge thanks to the lecturers and friends at both Newcastle College and Teesside who were there along the way!
-
-Onwards to what's next... 👀</p>
-              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7475684875111616513/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media">
-              <img src="media/linkedin/expotees-award.webp"
-                   alt="Oliver Neal receiving the Best Games Programming and Development Artefact award at ExpoTees 2026"
-                   data-caption="Collecting Best Games Programming and Development Artefact at ExpoTees 2026"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7460372733651107840/"
-                   width="1134" height="1418" loading="lazy">
-              <img src="media/linkedin/expotees-cyber-station.webp"
-                   alt="Cyber Station: neon platforms, trains and passengers from an isometric view"
-                   data-caption="Cyber Station, the final year project that won the award"
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7460372733651107840/"
-                   width="800" height="449" loading="lazy">
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-05-13">13 May 2026</time>
-              </p>
-              <p class="post-text">I'm proud to share that Cyber Station won Best Artefact for Games Programming &amp; Development at ExpoTees 2026! 🚆🏆
-
-Cyber Station is my final year project: a 3D construction and management simulation made in Unity, where players design, expand, and operate a futuristic train station.
-
-This project has been a huge step forward for me as a games developer. It challenged me to bring together passenger AI, finite state machines, train scheduling, grid-based construction, staff coordination, station ratings, progression, economy balancing, and save/load systems into one connected simulation.
-
-Winning this award means a lot, especially after the amount of time spent trying to make the station feel alive: passengers moving through the space, facilities being used, trains arriving, staff responding to problems, and multiple systems feeding into each other.
-
-A huge thank you to Neil H. for organising the event, and to everyone at Teesside University who supported, gave feedback, tested the project, or stopped by to talk about Cyber Station.</p>
-              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7460372733651107840/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-
-          <article class="post-card reveal">
-            <div class="post-media single">
-              <img src="media/cyber-station/late-game-zoomed-in-gameplay-screenshot.webp"
-                   alt="Cyber Station late game: crowds of passengers moving through a neon concourse"
-                   data-caption="Cyber Station in the late game. The post has the full one-minute demo."
-                   data-link="https://www.linkedin.com/feed/update/urn:li:activity:7458228242450329600/"
-                   data-link-text="Watch the demo on LinkedIn"
-                   width="1200" height="675" loading="lazy">
-              <span class="post-flag">
-                <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
-                1-minute demo
-              </span>
-            </div>
-            <div class="post-body">
-              <p class="post-meta">
-                <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-                LinkedIn · <time datetime="2026-05-07">7 May 2026</time>
-              </p>
-              <p class="post-text">I'm excited to share that I've finished my final year project: Cyber Station! 🚆
-
-Cyber Station is a 3D construction and management simulation made in Unity, where the player designs, expands, and operates a growing futuristic train station.
-
-The project became a really rewarding systems-design challenge, bringing together passenger AI, facility interactions, train scheduling, a grid-based build system, station ratings, decoration coverage, progression, and save/load functionality.
-
-For the one-minute demo, I wanted to show the station as a living simulation: passengers moving through the station, trains arriving, facilities being used, and the management systems feeding into each other.
-
-This has been a huge step forward for me as a games developer. It pushed me to build more scalable Unity systems, work with finite state machine AI, use ScriptableObjects for data-driven content, and structure a larger codebase around managers, controllers, coordinators, and reusable components.</p>
-              <a class="post-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7458228242450329600/" target="_blank" rel="noopener">
-                Read on LinkedIn <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="show-more-wrap">
-          <button class="btn btn-outline" type="button"
-                  data-show-more="post-grid" aria-controls="post-grid" aria-expanded="false"
-                  data-more="Show {n} older posts" data-less="Show fewer">
-            Show older posts
-          </button>
-        </div>
-
-        <div class="log-cta reveal">
-          <a class="btn btn-outline" href="https://www.linkedin.com/in/oliverjackneal/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
-            Follow on LinkedIn
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 6 · CONTACT ===================== -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <header class="section-head reveal">
-          <p class="kicker">Contact</p>
-          <h2>Get in touch</h2>
-          <p class="section-lead">
-            Whether it's about my work, the studio or a project of your own, I'd be glad to hear from you.
-          </p>
-          <p class="contact-availability">
-            Based in Middlesbrough in the UK.
-          </p>
-        </header>
-
-        <!--
-          Posts to Formspree. Without JavaScript this submits normally and
-          Formspree renders its own thank you page; main.js upgrades it to
-          submit in place and report Formspree's own validation errors.
-        -->
-        <form class="contact-form reveal"
-              action="https://formspree.io/f/mbdnndwl" method="POST">
-          <h3 class="contact-form-title">Send me a message</h3>
-
-          <p class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" required>
-          </p>
-          <p class="field">
-            <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" required>
-          </p>
-          <p class="field field-wide">
-            <label for="cf-message">Message</label>
-            <textarea id="cf-message" name="message" rows="5" required></textarea>
-          </p>
-
-          <input type="hidden" name="_subject" value="Enquiry from oliverneal.dev">
-          <!-- Spam trap: a real person never fills this in, bots usually do. -->
-          <p class="hp"><label>Leave this field empty
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-
-          <div class="form-actions">
-            <button class="btn btn-primary" type="submit">
-              Send message
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </button>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-
-        <!-- The form is the main path, so the mailto is framed as the
-             alternative for anyone who would rather use their own client. -->
-        <p class="contact-privacy reveal">
-          Your name, email and message go to my inbox so I can reply, and
-          nowhere else. <a href="privacy.html">Privacy policy</a>.
-        </p>
-
-        <p class="contact-email reveal">
-          Rather use your own email client?
-          <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a>
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a class="brand" href="#top">oliverneal<span>.dev</span></a>
-          <p class="footer-blurb">
-            Technical Director at Shiverbug Studios. Games developer working
-            in Unity and C#.
-          </p>
-        </div>
-        <div>
-          <h4>Site</h4>
-          <ul>
-            <li><a href="#studio">Studio</a></li>
-            <li><a href="#work">Work</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#log">Log</a></li>
-            <li><a href="#contact">Contact</a></li>
-            <li><a href="cv.html">CV</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>Elsewhere</h4>
-          <ul>
-            <li><a href="https://shiverbugstudios.com" target="_blank" rel="noopener">Shiverbug Studios</a></li>
-            <li><a href="https://github.com/OliverNealDev" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/oliverjackneal/" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="https://olivernealdev.itch.io" target="_blank" rel="noopener">itch.io</a></li>
-            <li><a href="https://x.com/OliverNealDev" target="_blank" rel="noopener">X</a></li>
-            <li><a href="https://www.youtube.com/@OliverNealDev" target="_blank" rel="noopener">YouTube</a></li>
-            <li><a href="https://bsky.app/profile/olivernealdev.bsky.social" target="_blank" rel="noopener">Bluesky</a></li>
-            <li><a href="mailto:oliverjn04@gmail.com">Email</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="#top">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero ground" data-g="cyber-station">
+<div class="say">
+<h1>I’m Oliver Neal, a Unity and C# programmer leading the tech at Shiverbug Studios.</h1>
+<p>I write crowd simulations, enemy AI and player characters.</p>
+<p class="go"><a class="btn" href="#work">See the games</a><a class="btn line" href="cv.html">CV</a><a href="https://github.com/OliverNealDev">GitHub</a><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></p>
+</div>
+<a class="board" href="cyber-station.html" tabindex="-1" aria-hidden="true" data-game="cyber-station" data-film="media/boards/cyber-station" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0.03;view-transition-name:cyber-station"><picture><source type="image/avif" srcset="media/boards/cyber-station-960.avif 960w, media/boards/cyber-station-1600.avif 1600w, media/boards/cyber-station-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/cyber-station-1600.jpg" alt="" width="1600" height="1199" fetchpriority="high"></picture></a>
+<div class="tag">
+<h2><a href="cyber-station.html" data-game="cyber-station">Cyber Station</a></h2>
+<p>A railway station you build and run. When passengers want a ticket or some food, they add up the queue and the walk and go wherever is quickest.</p>
+<p class="links"><a href="cyber-station.html" data-game="cyber-station" aria-label="How it works: Cyber Station">How it works</a><a href="https://olivernealdev.itch.io/cyber-station" aria-label="Play Cyber Station">Play</a><a href="https://github.com/OliverNealDev/CyberStation" aria-label="Source of Cyber Station">Source</a></p>
+</div>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
+
+<dl class="strip">
+<div><dt>Technical Director</dt><dd>Shiverbug Studios, since October 2026</dd></div>
+<div><dt>First Class degree</dt><dd>BSc (Hons) Games Development, Teesside University</dd></div>
+<div><dt>ExpoTees 2026 award</dt><dd>Best Games Programming and Development Artefact, for Cyber Station</dd></div>
+<div><dt>Nine games</dt><dd>Seven made alone. Most play in your browser, with their source on GitHub.</dd></div>
+</dl>
+
+<section class="water" id="studio">
+<a class="film lead" href="out-of-water.html" tabindex="-1" aria-hidden="true" data-game="out-of-water" data-film="media/out-of-water/surf" data-av1="960 1600 1920" data-mp4="960 1600" style="view-transition-name:out-of-water"><picture><source type="image/avif" srcset="media/out-of-water/surf-640.avif 640w, media/out-of-water/surf-1280.avif 1280w, media/out-of-water/surf-1920.avif 1920w" sizes="100vw"><img src="media/out-of-water/surf-1280.jpg" alt="" width="1280" height="720" style="max-width:1920px" loading="lazy" decoding="async"></picture></a>
+<div class="intro">
+<div>
+<p class="meta">At Shiverbug Studios, in development</p>
+<h2><a href="out-of-water.html" data-game="out-of-water">Out of Water</a></h2>
+<p class="go"><a class="btn" href="out-of-water.html" data-game="out-of-water">My part of it</a><a href="https://shiverbugstudios.com/">Shiverbug Studios</a></p>
+</div>
+<div class="words">
+<p>A two-player co-op 3D platformer in Unity 6. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where he can’t.</p>
+<p>We’re a team of over a dozen. I write most of the code, alongside one of the founders, and put out a playtest build every fortnight. I joined as an intern in July 2026 and became Technical Director in October.</p>
+</div>
+</div>
+<div class="four">
+<figure><div class="film" data-film="media/out-of-water/reef" data-av1="640 960 1600" data-mp4="640 960 1600"><picture><source type="image/avif" srcset="media/out-of-water/reef-640.avif 640w, media/out-of-water/reef-1280.avif 1280w, media/out-of-water/reef-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/out-of-water/reef-1280.jpg" alt="The turtle swimming over a coral reef" width="1280" height="720" loading="lazy" decoding="async"></picture></div><figcaption><b>Characters</b> Both playable characters, rebuilt as state machines.</figcaption></figure>
+<figure><div class="film" data-film="media/out-of-water/glide" data-av1="640 960 1600" data-mp4="640 960 1600"><picture><source type="image/avif" srcset="media/out-of-water/glide-640.avif 640w, media/out-of-water/glide-1280.avif 1280w, media/out-of-water/glide-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/out-of-water/glide-1280.jpg" alt="The seagull gliding with the turtle hanging below" width="1280" height="720" loading="lazy" decoding="async"></picture></div><figcaption><b>Co-op moves</b> Riding, launching and gliding, built on top of those states.</figcaption></figure>
+<figure><div class="film" data-film="media/out-of-water/split" data-av1="640 960 1600 1920" data-mp4="640 960 1600"><picture><source type="image/avif" srcset="media/out-of-water/split-640.avif 640w, media/out-of-water/split-1280.avif 1280w, media/out-of-water/split-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/out-of-water/split-1280.jpg" alt="Two players on one screen, crossing bamboo platforms by a waterfall" width="1280" height="720" loading="lazy" decoding="async"></picture></div><figcaption><b>Splitscreen</b> A device and a camera for each player, and swapping characters. Online play is in testing.</figcaption></figure>
+<figure><div class="film" data-film="media/out-of-water/fight" data-av1="640 960 1600" data-mp4="640 960 1600"><picture><source type="image/avif" srcset="media/out-of-water/fight-640.avif 640w, media/out-of-water/fight-1280.avif 1280w, media/out-of-water/fight-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/out-of-water/fight-1280.jpg" alt="The turtle and the seagull fighting crabs on a beach" width="1280" height="720" loading="lazy" decoding="async"></picture></div><figcaption><b>Enemies and combat</b> State machines again, with the moves and combat under automated tests.</figcaption></figure>
+</div>
+</section>
+
+<div id="work">
+<section class="band ground l" data-g="minimalists">
+<a class="board" href="minimalists.html" tabindex="-1" aria-hidden="true" data-game="minimalists" data-film="media/boards/minimalists" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:minimalists"><picture><source type="image/avif" srcset="media/boards/minimalists-960.avif 960w, media/boards/minimalists-1600.avif 1600w, media/boards/minimalists-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/minimalists-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag">
+<p class="meta">Unity, made alone, August 2025</p>
+<h2><a href="minimalists.html" data-game="minimalists">Minimalists</a></h2>
+<p>A strategy game about taking buildings. You decide how many units to send and where. On the four-way map, your three opponents each play differently.</p>
+<p class="go"><a class="btn" href="minimalists.html" data-game="minimalists" aria-label="How it works: Minimalists">How it works</a><a class="btn line" href="https://olivernealdev.itch.io/minimalists" aria-label="Play Minimalists">Play</a><a href="https://github.com/OliverNealDev/Minimalists" aria-label="Source of Minimalists">Source</a></p>
+<div class="film" data-film="media/minimalists/fight" data-av1="640 1280" data-mp4="640 1280"><picture><source type="image/avif" srcset="media/minimalists/fight-640.avif 640w, media/minimalists/fight-1280.avif 1280w" sizes="(max-width: 899px) 178vw, 32vw"><img src="media/minimalists/fight-1280.jpg" alt="Close up, blue takes a building from orange and then loses it again" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+</div>
+</section>
+
+<section class="band ground r" data-g="wanted">
+<a class="board" href="wanted.html" tabindex="-1" aria-hidden="true" data-game="wanted" data-film="media/boards/wanted" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:wanted"><picture><source type="image/avif" srcset="media/boards/wanted-960.avif 960w, media/boards/wanted-1600.avif 1600w, media/boards/wanted-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/wanted-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag">
+<p class="meta">Unity 6, made alone in a week, May 2025</p>
+<h2><a href="wanted.html" data-game="wanted">Wanted</a></h2>
+<p>Hide in a forest at night while a growing police force searches for you. Made for the Tyne to Game jam.</p>
+<p class="go"><a class="btn" href="wanted.html" data-game="wanted" aria-label="How it works: Wanted">How it works</a><a class="btn line" href="https://olivernealdev.itch.io/wanted" aria-label="Play Wanted">Play</a><a href="https://github.com/OliverNealDev/Wanted" aria-label="Source of Wanted">Source</a></p>
+<div class="film" data-film="media/wanted/hunt" data-av1="960 1600 2560" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/wanted/hunt-640.avif 640w, media/wanted/hunt-1280.avif 1280w, media/wanted/hunt-1920.avif 1920w, media/wanted/hunt-2560.avif 2560w" sizes="(max-width: 899px) 178vw, 32vw"><img src="media/wanted/hunt-1280.jpg" alt="The player running between trees from officers with red torches" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+</div>
+</section>
+
+<div class="halves">
+<section class="band ground half" data-g="unicellular">
+<a class="board" href="unicellular.html" tabindex="-1" aria-hidden="true" data-game="unicellular" data-film="media/boards/unicellular" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:unicellular"><picture><source type="image/avif" srcset="media/boards/unicellular-960.avif 960w, media/boards/unicellular-1600.avif 1600w, media/boards/unicellular-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/unicellular-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag">
+<p class="meta">Unity, made alone, February 2025</p>
+<h2><a href="unicellular.html" data-game="unicellular">Unicellular</a></h2>
+<p>An idle game about a growing colony of cells. I stress-tested it with ten thousand of them, all feeding, fighting and breeding at once.</p>
+<p class="go"><a class="btn" href="unicellular.html" data-game="unicellular" aria-label="How it works: Unicellular">How it works</a><a class="btn line" href="https://olivernealdev.itch.io/unicellular" aria-label="Play Unicellular">Play</a><a href="https://github.com/OliverNealDev/Unicellular" aria-label="Source of Unicellular">Source</a></p>
+</div>
+</section>
+<section class="band ground half" data-g="tile-turfer">
+<a class="board" href="tile-turfer.html" tabindex="-1" aria-hidden="true" data-game="tile-turfer" data-film="media/boards/tile-turfer" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:tile-turfer"><picture><source type="image/avif" srcset="media/boards/tile-turfer-960.avif 960w, media/boards/tile-turfer-1600.avif 1600w, media/boards/tile-turfer-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/tile-turfer-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag">
+<p class="meta">Unity 6, made alone, January 2026</p>
+<h2><a href="tile-turfer.html" data-game="tile-turfer">Tile Turfer</a></h2>
+<p>A shooter about painting the floor, made for a university module. The more of it you hold, the faster both sides shoot.</p>
+<p class="go"><a class="btn" href="tile-turfer.html" data-game="tile-turfer" aria-label="How it works: Tile Turfer">How it works</a><a class="btn line" href="https://olivernealdev.itch.io/tile-turfer" aria-label="Play Tile Turfer">Play</a><a href="https://github.com/OliverNealDev/TileTurfer" aria-label="Source of Tile Turfer">Source</a></p>
+</div>
+</section>
+</div>
+</div>
+
+<section class="wrap" id="more">
+<h2>More games</h2>
+<div class="four">
+<figure><a class="film" href="tank-game.html" tabindex="-1" aria-hidden="true" data-game="tank-game" data-film="media/tank-game/driving" data-av1="960 1568" data-mp4="960 1568"><picture><source type="image/avif" srcset="media/tank-game/driving-640.avif 640w, media/tank-game/driving-1280.avif 1280w, media/tank-game/driving-1568.avif 1568w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/tank-game/driving-1280.jpg" alt="" width="1280" height="720" style="max-width:1568px" loading="lazy" decoding="async"></picture></a><figcaption><b><a href="tank-game.html">3D Netcode Tank Game</a></b> Online tank battles, made to learn networking. Unity, made alone, 2025.</figcaption></figure>
+<figure><a class="film" href="space-bar.html" tabindex="-1" aria-hidden="true" data-game="space-bar"><picture><source type="image/avif" srcset="media/space-bar/diner-640.avif 640w, media/space-bar/diner-1200.avif 1200w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/space-bar/diner-1200.jpg" alt="" width="1200" height="462" style="max-width:1200px" loading="lazy" decoding="async"></picture></a><figcaption><b><a href="space-bar.html">Space Bar Simulator</a></b> A diner on an asteroid. I built the player and the interaction system. Unreal, team of ten, 2026.</figcaption></figure>
+<figure><a class="film" href="pinnable.html" tabindex="-1" aria-hidden="true" data-game="pinnable" data-film="media/pinnable/play" data-av1="960 1920" data-mp4="960 1920"><picture><source type="image/avif" srcset="media/pinnable/play-640.avif 640w, media/pinnable/play-1280.avif 1280w, media/pinnable/play-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/pinnable/play-1280.jpg" alt="" width="1280" height="720" style="max-width:1920px" loading="lazy" decoding="async"></picture></a><figcaption><b><a href="pinnable.html">Pinnable</a></b> Catch the marbles, dodge the pins. Unity, made alone, 2024.</figcaption></figure>
+<figure><a class="film" href="https://jurgenwithwings.itch.io/candycorporate" tabindex="-1" aria-hidden="true"><picture><source type="image/avif" srcset="media/candy-corporate/basement-640.avif 640w, media/candy-corporate/basement-1280.avif 1280w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/candy-corporate/basement-1280.jpg" alt="" width="1280" height="720" style="max-width:1280px" loading="lazy" decoding="async"></picture></a><figcaption><b><a href="https://jurgenwithwings.itch.io/candycorporate">Candy Corporate</a></b> An extraction game, on itch.io. I designed the levels and put the pixel art in. Unity, small team, 2024.</figcaption></figure>
+</div>
+</section>
+
+<section class="wrap me" id="about">
+<div class="face"><picture><source type="image/avif" srcset="media/oliver-neal-640.avif 640w, media/oliver-neal-1200.avif 1200w" sizes="(max-width: 899px) 100vw, 25vw"><img src="media/oliver-neal-1200.jpg" alt="Oliver Neal" width="1200" height="1200" loading="lazy" decoding="async"></picture></div>
+<div class="text">
+<h2>About me</h2>
+<p>I’ve been making games in Unity since 2018, and steadily since 2023. The parts I enjoy most are the state machines behind characters and enemies, and profiling a busy scene until it runs inside its frame budget.</p>
+<p>I live in Middlesbrough and I’m studying for a Master’s alongside the studio.</p>
+<p class="go"><a class="btn line" href="cv.html">Read my CV</a></p>
+</div>
+<div class="post-now" id="log">
+<img src="media/linkedin/gamebridge-animex.webp" alt="The Shiverbug Studios team around a screen showing Out of Water in splitscreen at GameBridge x Animex" width="1280" height="853" loading="lazy" decoding="async">
+<p class="meta"><time datetime="2026-12-01">1 December 2026</time></p>
+<p>Shiverbug Studios won the Inclusivity Award at the Game Republic Awards last Thursday 🏆</p>
+<p class="links"><a href="posts.html#2026-12-01">Read the rest</a><a href="posts.html">All posts</a></p>
+</div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

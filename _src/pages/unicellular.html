@@ -1,0 +1,69 @@
+title: Unicellular, how it works, by Oliver Neal
+description: How Unicellular keeps ten thousand cells moving: one manager that decides for all of them, and a search for neighbours done 150 cells at a time.
+og: unicellular
+data: unicellular
+---
+<section class="hero">
+<div class="say">
+<h1 class="name">Unicellular</h1>
+<p class="pitch">An idle game about a growing colony, stress-tested with ten thousand cells.</p>
+</div>
+{{board unicellular first}}
+<div class="tag facts">
+<p>Made alone in Unity and released in February 2025.</p>
+<p class="links">{{links unicellular}}</p>
+</div>
+</section>
+
+<figure class="main-film whole">
+{{film unicellular/colony | The whole colony in Unicellular, thousands of specks of colour each holding their own ground, and then a few of them close enough to see their faces | 100vw}}
+<figcaption>Between nine and ten thousand cells, with the game’s population limits raised for the test, and then a handful of them up close.</figcaption>
+</figure>
+
+<section class="sec">
+<h2>Ten thousand cells, one loop</h2>
+<div class="body">
+<p>The game rewards you for having more cells, so each one has to be cheap. One manager works through all of them, instead of every cell running its own update.</p>
+<p>Not everything needs doing at the same speed. Each cell acts on its decision twenty times a second. Breeding and levelling up are checked every two seconds. The expensive question, what’s near me, is asked for 150 cells at a time, picking up where it left off, so ten thousand cells take a little over a second to get round.</p>
+<p>In the ten-thousand test the counter reads around 90 frames a second. That was in the Unity editor, on a Ryzen 7 7800X3D and an RTX 4070.</p>
+{{code Unicellular Assets/Scripts/Managers/UnicellManager/EntityManager.cs | Taking the next 150 cells, from}}
+int endIndex = Mathf.Min(currentIndex + ProximityBatchSize, unicellList.Count);
+
+for (int i = currentIndex; i < endIndex; i++)
+{
+    Unicell unicell = unicellList[i];
+
+    // ...
+
+    DecideUnicellState(unicell);
+}
+
+// Updates current index
+currentIndex = endIndex;
+
+// ... and back to the start at the end of the list
+{{end}}
+</div>
+</section>
+
+<section class="sec">
+<h2>What each cell does</h2>
+<div class="body">
+<p>A cell is only ever doing one of a few things: resting, looking for food, fighting or breeding. If something is in range it fights. If it’s hurt it rests. Otherwise it goes looking for food. Breeding runs on a timer of its own, and only while its colour is below the number you’ve bought.</p>
+<figure>
+{{film unicellular/close | A few cells close up, meeting and fighting | (max-width: 899px) 178vw, 64vw}}
+<figcaption>Up close. A cell fights anything in reach except its parent and its own young.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>I’d build it on Unity’s Entity Component System. Most of what’s above works around the cost of ten thousand separate game objects. The search for neighbours would go first, because it’s the part I already had to ration. It leans on Unity’s 2D physics today, and there it would need a grid of its own.</p>
+<p>Until then there’s a smaller fix. The search makes a new array for every cell it looks around, and it could reuse one.</p>
+<p>Running away is written but switched off, so a cell with a neighbour in range always fights. I’d bring it back.</p>
+</div>
+</section>
+
+{{next tile-turfer}}

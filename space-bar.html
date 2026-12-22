@@ -1,420 +1,88 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="space-bar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Space Bar Simulator · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Space Bar Simulator works: a UE5 first-person bar sim by a team of ten. Oliver Neal built the player controller, interaction system and UI terminal.">
-  <link rel="canonical" href="https://oliverneal.dev/space-bar.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Space Bar Simulator · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="A retro futurist bar simulator in Unreal Engine 5, built by a team of ten. I owned the player controller, interaction architecture and interactive stations.">
-  <meta property="og:url" content="https://oliverneal.dev/space-bar.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/space-bar.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Space Bar Simulator: a retro futurist diner interior with checkerboard floors, red booths and neon strips">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Space Bar Simulator · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="A retro futurist bar simulator in Unreal Engine 5, built by a team of ten. I owned the player controller, interaction architecture and interactive stations.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/space-bar.jpg">
-
-  <!--
-    Team project, so the game takes "contributor" rather than "author": ten
-    people built it, one of them wrote this page. The article's author is
-    still #person, because the write-up genuinely is solo.
-  -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/space-bar.html#article",
-        "url": "https://oliverneal.dev/space-bar.html",
-        "headline": "Space Bar Simulator · Project Breakdown",
-        "description": "An Unreal Engine 5 first-person bar simulator built by a team of ten. Oliver Neal's contribution: the player controller on Enhanced Input, a component-based interaction system behind a Blueprint interface, camera-blended interactive stations and the UI computer terminal.",
-        "image": "https://oliverneal.dev/og/space-bar.jpg",
-        "datePublished": "2026-07-10",
-        "dateModified": "2026-08-02",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/space-bar.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/space-bar.html#breadcrumb" },
-        "keywords": ["Unreal Engine 5", "Blueprints", "Enhanced Input", "Interaction system", "UI", "Team project"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/space-bar.html#game",
-        "name": "Space Bar Simulator",
-        "description": "A retro futurist first-person bar simulator set on its own asteroid, a 1950s diner drifting through space. Built in Unreal Engine 5 by a team of ten for Beta Arcade, Teesside University's studio simulation module.",
-        "url": "https://oliverneal.dev/space-bar.html",
-        "image": "https://oliverneal.dev/og/space-bar.jpg",
-        "contributor": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2026-01",
-        "genre": ["Simulation", "First-person"],
-        "gamePlatform": "PC",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/space-bar.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Space Bar Simulator" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Bar Simulator, my part of it, by Oliver Neal</title>
+<meta name="description" content="A diner on an asteroid, made by a team of ten in Unreal Engine 5. I built the player, the interaction system every prop uses, and the stations that borrow the camera.">
+<link rel="canonical" href="https://oliverneal.dev/space-bar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Space Bar Simulator, my part of it, by Oliver Neal">
+<meta property="og:description" content="A diner on an asteroid, made by a team of ten in Unreal Engine 5. I built the player, the interaction system every prop uses, and the stations that borrow the camera.">
+<meta property="og:url" content="https://oliverneal.dev/space-bar.html">
+<meta property="og:image" content="https://oliverneal.dev/og/space-bar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/space-bar.html#article","url":"https://oliverneal.dev/space-bar.html","headline":"Space Bar Simulator: the parts I built","description":"A diner on an asteroid, made by a team of ten in Unreal Engine 5. I built the player, the interaction system every prop uses, and the stations that borrow the camera.","image":"https://oliverneal.dev/og/space-bar.jpg","datePublished":"2026-07-10","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/space-bar.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/space-bar.html#breadcrumb"},"keywords":["Unreal Engine 5","Blueprints","Enhanced Input","Interaction system","UI","Team project"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/space-bar.html#game","name":"Space Bar Simulator","description":"A first-person bar simulator in a 1950s diner on an asteroid, made by a team of ten.","url":"https://oliverneal.dev/space-bar.html","image":"https://oliverneal.dev/og/space-bar.jpg","contributor":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2026-01","genre":["Simulation","First-person"],"gamePlatform":"PC","applicationCategory":"GameApplication","inLanguage":"en"},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/space-bar.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Space Bar Simulator"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero flat">
+<div class="say">
+<h1 class="name">Space Bar Simulator</h1>
+<p class="pitch">A 1950s diner on an asteroid, serving aliens against the clock.</p>
+</div>
+<figure>
+<div class="film" style="view-transition-name:space-bar"><picture><source type="image/avif" srcset="media/space-bar/diner-640.avif 640w, media/space-bar/diner-1200.avif 1200w" sizes="(max-width: 899px) 100vw, 60vw"><img src="media/space-bar/diner-1200.jpg" alt="The diner in Space Bar Simulator: a checkerboard floor, red stools and a long bar under neon strips" width="1200" height="462" fetchpriority="high"></picture></div>
+<figcaption>The diner is the work of the team’s artists and designers. This page covers the parts I built.</figcaption>
+</figure>
+<div class="tag facts">
+<p>Made by a team of ten in Unreal Engine 5 for a studio module at Teesside, finished in January 2026. I was a gameplay programmer: I built the player, the interaction system and the stations. The source belongs to the team and is private.</p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#one-question-for-every-prop">One question for every prop</a><a href="#stations-borrow-the-camera">Stations borrow the camera</a><a href="#what-id-change">What I’d change</a></nav>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></g></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<section class="sec" id="one-question-for-every-prop">
+<h2>One question for every prop</h2>
+<div class="body">
+<p>At first the player’s code knew about every kind of object it could use, and on a team of ten that meant everyone editing the same Blueprint. I replaced it with one question. A line from the camera finds what you’re looking at, and asks it whether it can be used. If it can, the object does the rest itself.</p>
+<p>After that anyone could add a beer tap or a tray without touching the player’s Blueprint. I taught the rest of the team how to use it, so designers and artists could build on it without waiting for me.</p>
+</div>
+</section>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="stations-borrow-the-camera">
+<h2>Stations borrow the camera</h2>
+<div class="body">
+<p>The beer taps and the computer pull you in close. The station remembers your view, gives you a cursor, takes away your movement and glides the camera to its own. Leaving undoes it all.</p>
+<figure>
+<picture><source type="image/avif" srcset="media/space-bar/station-640.avif 640w, media/space-bar/station-1066.avif 1066w" sizes="(max-width: 899px) 100vw, 66vw"><img src="media/space-bar/station-1066.jpg" alt="An Unreal Blueprint graph blending the player’s view to a station’s camera" width="1066" height="440" style="max-width:1066px" loading="lazy" decoding="async"></picture>
+<figcaption>Entering a station: cursor on, input swapped, camera blended across.</figcaption>
+</figure>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>All of this is Blueprint, and git can’t merge two people’s changes to one graph. The interaction system belongs in C++, with Blueprints for what each prop does.</p>
+<p>The player’s controller looks up the character again on every movement input. Once, at the start, would be enough.</p>
+</div>
+</section>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Team project</p>
-        <h1>Space Bar Simulator</h1>
-        <p class="cs-meta">Jan 2026 · Unreal Engine 5 · Blueprints · Team of 10</p>
-        <p class="cs-lead">
-          A retro futurist bar simulator set on its own asteroid: a 1950s diner
-          drifting through space, where you serve alien customers against the
-          clock. Built by a team of ten for Beta Arcade, Teesside's studio
-          simulation module. I was a gameplay programmer on the team, and this
-          page covers the systems I owned: the player controller, the
-          interaction architecture and the interactive stations.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-outline" href="mailto:oliverjn04@gmail.com?subject=Space%20Bar%20Simulator%20source">
-            <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-            Source on request
-          </a>
-          <span class="cs-actions-note">The repository belongs to the team and is private.</span>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <img src="media/space-bar/space-2.webp"
-               alt="Space Bar Simulator: behind the bar, three beer taps in the foreground of a retro futurist diner with checkerboard floors, red booths and neon strips"
-               width="1200" height="514">
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Input</span><span class="fact-v">Enhanced Input</span></li>
-          <li><span class="fact-k">Built over</span><span class="fact-v">One semester</span></li>
-          <li><span class="fact-k">Stations</span><span class="fact-v">Camera-blended</span></li>
-          <li><span class="fact-k">Interactables</span><span class="fact-v">1 shared interface</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>Serving aliens against the clock</h2>
-          <p>
-            Space Bar Simulator is a first-person bar sim: customers sit down,
-            orders come in, and you pour drinks, load trays and keep the diner
-            running while the day timer counts down. It was built across a full
-            semester by a ten-person team of designers, artists and developers,
-            working in <strong>Unreal Engine 5</strong> with Git feature branches
-            and a shared project tracker.
-          </p>
-          <p>
-            I worked on the gameplay core: the <strong>player controller and
-            character movement</strong>, the <strong>interaction system</strong>
-            every prop plugs into, the <strong>camera-blended stations</strong>
-            like the beer taps, and the <strong>UI computer terminal</strong>
-            used for upgrades. My role was closest to a technical designer's:
-            I built the systems, then taught them to the team so designers and
-            artists could work with them on their own.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/space-bar/space-5.webp"
-               alt="Space Bar Simulator gameplay: carrying a tray in first person while collecting Space Beer bottles from a fridge, with table orders and the day timer on the HUD"
-               width="1200" height="618" loading="lazy">
-          <figcaption>Working an order: tray in hand, table requests on the left, the day clock ticking.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ PLAYER CONTROLLER ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Input</p>
-          <h2>Player controller on Enhanced Input</h2>
-          <p>
-            The controller is built on UE5's <strong>Enhanced Input System</strong>.
-            On BeginPlay it applies the mapping context that switches the bindings
-            on, then routes every action (move, look, interact, drop) through to
-            the character class.
-          </p>
-          <p>
-            The split between the two blueprints is deliberate: the controller only captures and routes input,
-            while the character owns the actual movement logic, converting inputs
-            into world-space movement along its own forward and right vectors so
-            movement always follows where the player is facing.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/space-bar/movement-bindings.webp"
-               alt="Unreal Engine blueprint graph: Enhanced Input actions for MoveForward and MoveRight cast to the player character and call its movement functions"
-               width="1054" height="608" loading="lazy">
-          <figcaption>Input actions route through the controller and cast to the character's movement functions.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ INTERACTION ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Interaction</p>
-          <h2>One interface for every interactable</h2>
-          <p>
-            Interaction lives in a dedicated <strong>actor component</strong> on
-            the character, so the system bolts on without rewriting the player.
-            When the interact key is pressed, a <strong>line trace</strong> fires
-            from the first-person camera along the look direction, so the
-            interaction lands exactly where the player is aiming.
-          </p>
-          <p>
-            Early on, the player cast to each object type it wanted to interact
-            with. That kind of tight coupling was already making the graphs
-            messy, and in a ten person project it would have meant constant
-            merge conflicts. I replaced it with
-            <strong>BPI_Interactable</strong>, a Blueprint interface with a
-            single <strong>Interact()</strong> function. The trace just checks
-            whether the hit actor implements the interface, and the object
-            handles the rest itself.
-          </p>
-          <p>
-            This meant the rest of the team could add interactable props like
-            beer taps, computers and trays without ever touching the player
-            character. Once the system was in, I also taught the team how to
-            use it so everyone could build against it.
-          </p>
-        </div>
-        <div class="media-pair">
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/line-trace-positions.webp"
-                 alt="Unreal Engine blueprint graph: calculating line trace start and end positions from the first-person camera's world location, rotation and forward vector"
-                 width="776" height="280" loading="lazy">
-            <figcaption>The trace runs from the camera along the aim direction.</figcaption>
-          </figure>
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/interactable-validity.webp"
-                 alt="Unreal Engine blueprint graph: validating the line trace hit actor by checking it implements the BPI_Interactable interface before processing"
-                 width="737" height="438" loading="lazy">
-            <figcaption>Hit validation: the only question asked is whether the actor implements BPI_Interactable.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STATION SYSTEM ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Stations</p>
-          <h2>Stations that borrow the camera</h2>
-          <p>
-            Some interactables, like the beer taps and the computer, zoom the
-            player in for a closer interaction. The station system handles that
-            context switch: it <strong>caches the player's current view</strong>
-            as the return target, locks movement and look input, then uses
-            <strong>Set View Target with Blend</strong> to interpolate the camera
-            smoothly onto the station's fixed camera and shows the mouse cursor
-            for UI interaction.
-          </p>
-          <p>
-            Exiting reverses the process: the camera blends back to the stored
-            view target, the cursor is hidden, and input is only restored once
-            the blend has begun. Early versions let players walk around while
-            the camera was fixed on a beer tap. That bug is why the order above matters.
-          </p>
-        </div>
-        <div class="media-pair">
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/beer-tap-viewport.webp"
-                 alt="Unreal Engine viewport: the blue blockout beer tap actor with the fixed station camera positioned to frame it during interaction"
-                 width="988" height="446" loading="lazy">
-            <figcaption>A station actor: the beer tap with its fixed interaction camera.</figcaption>
-          </figure>
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/camera-blend.webp"
-                 alt="Unreal Engine blueprint graph: showing the mouse cursor, setting input mode to game and UI, and calling Set View Target with Blend toward the station actor"
-                 width="1066" height="440" loading="lazy">
-            <figcaption>Entering a station: cursor on, input mode swapped, camera blended to the station.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ UI TERMINAL ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">UI</p>
-          <h2>The computer terminal</h2>
-          <p>
-            The in-game computer is a station with a full menu system on it,
-            used to buy upgrades between shifts. Rather than creating widgets
-            every time the screen opens, the menus, sub-menus and HUD references
-            are all <strong>created once on BeginPlay and cached</strong>, then
-            shown and hidden with visibility toggles. Opening the computer is
-            just a visibility swap, so nothing gets recreated or leaked.
-          </p>
-          <p>
-            Navigation works the same way: "Go For Upgrades" hides the main menu
-            container and reveals the upgrades menu, and the back button calls
-            straight into the station system's exit flow, blending the camera
-            back to first person and restoring the gameplay HUD.
-          </p>
-        </div>
-        <div class="media-pair">
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/pc-menu-caching.webp"
-                 alt="Unreal Engine blueprint graph: creating the PC menu widget on BeginPlay, adding it to the viewport hidden, and caching references to the HUD and upgrade menus"
-                 width="1400" height="318" loading="lazy">
-            <figcaption>Widgets built once on BeginPlay, hidden by default, references cached.</figcaption>
-          </figure>
-          <figure class="media-figure reveal">
-            <img src="media/space-bar/space-7.webp"
-                 alt="Space Bar Simulator: wide view of the diner with checkerboard floor and rows of tables, with the caption Upgrade as you go"
-                 width="1200" height="564" loading="lazy">
-            <figcaption>Upgrades bought at the terminal feed back into the diner itself.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HINDSIGHT ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            Two things, and the first is in the graph near the top of this
-            page. The controller casts to the player character every time a
-            movement input fires. It works, and a reference cached once when
-            the pawn is possessed would do the same job without the cast.
-          </p>
-          <p>
-            The second is that all of this is Blueprint. Git stores a graph as
-            a binary file, so two people could never work on the same one and
-            no change could be read as a diff. Feature branches kept that from
-            hurting on a team of ten. The interaction component is the piece I
-            would write in C++, and leave Blueprints for what each prop does
-            when it is used.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="tile-turfer.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Tile Turfer
-      </a>
-      <a href="tank-game.html">
-        Next: 3D Netcode Tank Game
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next flat ground" data-g="pinnable">
+<a class="film" href="pinnable.html" tabindex="-1" aria-hidden="true" data-game="pinnable" data-film="media/pinnable/play" data-av1="960 1920" data-mp4="960 1920" style="view-transition-name:pinnable"><picture><source type="image/avif" srcset="media/pinnable/play-640.avif 640w, media/pinnable/play-1280.avif 1280w, media/pinnable/play-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 62vw"><img src="media/pinnable/play-1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="pinnable.html" data-game="pinnable">Pinnable</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal <button type="button" data-motion hidden>Pause motion</button></p></footer>
 </body>
 </html>

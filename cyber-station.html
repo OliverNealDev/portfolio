@@ -1,863 +1,148 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="cyber-station">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Cyber Station · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Cyber Station works: fixed-tick passenger simulation, staff AI and a six-factor rating system. Built solo in Unity 3D; ExpoTees 2026 award winner.">
-  <link rel="canonical" href="https://oliverneal.dev/cyber-station.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Cyber Station · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="Placement, passenger flow and a six factor station rating system in a neon station management game built solo in Unity 3D.">
-  <meta property="og:url" content="https://oliverneal.dev/cyber-station.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/cyber-station.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cyber Station late game: cyan trains stretched along the platforms of a large neon station">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Cyber Station · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="Placement, passenger flow and a six factor station rating system in a neon station management game built solo in Unity 3D.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/cyber-station.jpg">
-
-  <!--
-    Two entities, deliberately separate: the TechArticle is this write-up,
-    the VideoGame is the thing it writes about. Both hang off #person on the
-    home page, so the games and the breakdowns resolve to one author.
-  -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/cyber-station.html#article",
-        "url": "https://oliverneal.dev/cyber-station.html",
-        "headline": "Cyber Station · Project Breakdown",
-        "description": "How Cyber Station works: placement and construction, a central fixed-tick passenger simulation that routes by lowest estimated total delay, runtime NavMesh baking, coordinated staff AI, and a six factor station rating system.",
-        "image": "https://oliverneal.dev/og/cyber-station.jpg",
-        "datePublished": "2026-05-07",
-        "dateModified": "2026-08-08",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/cyber-station.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/cyber-station.html#breadcrumb" },
-        "keywords": ["Unity", "C#", "Game AI", "Pathfinding", "Simulation", "Management game"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/cyber-station.html#game",
-        "name": "Cyber Station",
-        "description": "A neon station management game where placement, passenger flow, ratings and progression all feed into each other. Passenger AI, train scheduling, staff, economy and save systems run together in one simulation.",
-        "url": "https://olivernealdev.itch.io/cyber-station",
-        "image": "https://oliverneal.dev/og/cyber-station.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2026-04",
-        "genre": ["Management simulation", "Simulation"],
-        "gamePlatform": ["PC", "Web browser"],
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "award": "Best Games Programming and Development Artefact, ExpoTees 2026",
-        "codeRepository": "https://github.com/OliverNealDev/CyberStation",
-        "sameAs": [
-          "https://olivernealdev.itch.io/cyber-station",
-          "https://github.com/OliverNealDev/CyberStation"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/cyber-station.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Cyber Station" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Station, how it works, by Oliver Neal</title>
+<meta name="description" content="How Cyber Station works: passengers who add up the queue and the walk in seconds, a map that’s only rebuilt when the floor grows, and ratings that make a good station harder to run.">
+<link rel="canonical" href="https://oliverneal.dev/cyber-station.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Cyber Station, how it works, by Oliver Neal">
+<meta property="og:description" content="How Cyber Station works: passengers who add up the queue and the walk in seconds, a map that’s only rebuilt when the floor grows, and ratings that make a good station harder to run.">
+<meta property="og:url" content="https://oliverneal.dev/cyber-station.html">
+<meta property="og:image" content="https://oliverneal.dev/og/cyber-station.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/cyber-station.html#article","url":"https://oliverneal.dev/cyber-station.html","headline":"How Cyber Station works","description":"How Cyber Station works: passengers who add up the queue and the walk in seconds, a map that’s only rebuilt when the floor grows, and ratings that make a good station harder to run.","image":"https://oliverneal.dev/og/cyber-station.jpg","datePublished":"2026-05-07","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/cyber-station.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/cyber-station.html#breadcrumb"},"keywords":["Unity","C#","Game AI","Pathfinding","Simulation","Management game"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/cyber-station.html#game","name":"Cyber Station","description":"A railway station you design and run, with hundreds of passengers who each add up the queue and the walk before they choose.","url":"https://olivernealdev.itch.io/cyber-station","image":"https://oliverneal.dev/og/cyber-station.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2026-04","genre":["Management simulation","Simulation"],"gamePlatform":["PC","Web browser"],"applicationCategory":"GameApplication","inLanguage":"en","award":"Best Games Programming and Development Artefact, ExpoTees 2026","codeRepository":"https://github.com/OliverNealDev/CyberStation","sameAs":["https://olivernealdev.itch.io/cyber-station","https://github.com/OliverNealDev/CyberStation"]},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/cyber-station.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Cyber Station"}]}]}</script>
 </head>
-<body>
-
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10"/><path d="M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10"/><path d="M12 14v4"/><path d="M8 18h8v2H8z"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
-
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Final year project</p>
-        <h1>Cyber Station</h1>
-        <p class="cs-meta">Apr 2026 · Unity 3D · C# · Released on itch.io</p>
-        <p class="award-badge">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-trophy"/></svg>
-          Best Games Programming and Development Artefact · ExpoTees 2026
-        </p>
-        <p class="cs-lead">
-          A neon station management game about building a transport hub that can
-          take the pressure: placement, passenger flow, ratings and progression
-          all pulling against each other. I built it solo as the artefact for my
-          final-year project at Teesside University.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://olivernealdev.itch.io/cyber-station" target="_blank" rel="noopener">
-            Play on itch.io
-            <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
-          <a class="btn btn-outline" href="https://github.com/OliverNealDev/CyberStation" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <video controls preload="none" poster="media/cyber-station/late-game-zoomed-out-gameplay-screenshot.webp"
-                 width="1920" height="1080"
-                 aria-label="Cyber Station gameplay video: a minute of building, passenger flow and trains arriving in a late game station">
-            <source src="media/cyber-station/gameplay.mp4" type="video/mp4">
-          </video>
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Scale</span><span class="fact-v">86 scripts · ~17k lines</span></li>
-          <li><span class="fact-k">Logic tick</span><span class="fact-v">Fixed 10 Hz</span></li>
-          <li><span class="fact-k">Ratings</span><span class="fact-v">6 live factors</span></li>
-          <li><span class="fact-k">Grade</span><span class="fact-v">90 / 100</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>One station, four systems in tension</h2>
-          <p>
-            In Cyber Station you design and operate a growing neon transport hub:
-            lay out the concourse, keep crowds of passengers moving, and keep your
-            star rating high enough to unlock the next tier. The game is built
-            around four systems that constantly push against each other:
-            <strong>placement</strong>, <strong>passenger flow</strong>,
-            <strong>station ratings</strong> and <strong>progression</strong>.
-            Every layout decision changes how passengers path through the space,
-            which changes the ratings, which gates what you can build next.
-          </p>
-          <p>
-            Around that core sit the supporting systems that make it a complete
-            game: train scheduling, staff coordination, an economy to balance,
-            and saving and loading so a station survives between sessions.
-          </p>
-          <p>
-            Everything in the station is placed by the player, from ticket
-            machines, barriers and platforms to staff and decoration, and each
-            item carries a cost and a stat effect. Decoration is not only
-            cosmetic: each piece has a <strong>decoration strength</strong> that
-            feeds the station's Decoration rating, so beautification is an
-            economic decision like everything else.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/cyber-station/build-menu.webp"
-               alt="Cyber Station build menu: a Trainline Globe decoration selected, showing its price, decoration strength and a rotate preview hint, above a scrollable item catalogue"
-               width="1200" height="670" loading="lazy">
-          <figcaption>The build catalogue: every item shows its cost and stat effect, with a rotating preview before placing.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-
-    <!-- ============ PASSENGER FLOW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Passengers</p>
-          <h2>Passengers choose by time, in seconds</h2>
-          <p>
-            Passengers are autonomous agents. They enter the station, navigate to
-            ticket machines, queue, pass barriers and reach their platform in time
-            for the next train, hundreds of them at once. Their routing reacts to
-            the layout the player builds: a badly placed barrier or an undersized
-            bank of ticket machines shows up immediately as bunching crowds and
-            growing queues.
-          </p>
-          <p>
-            No passenger runs its own per-frame update. The whole
-            crowd is driven from a single manager on a <strong>fixed 10&nbsp;Hz
-            logic tick</strong>. Each passenger runs a two-level state machine:
-            a master state for where it is in its journey
-            (<code>InStation</code>, <code>OnPlatform</code>, <code>OnTrain</code>)
-            and a sub-state for what it is doing there
-            (<code>Idle</code>, <code>MovingToTarget</code>,
-            <code>InteractingWithSomething</code>). Splitting it that way means
-            "walking somewhere" is written once and reused, instead of once per
-            place a passenger can be walking.
-          </p>
-          <p>
-            When a passenger needs a facility it does not simply walk to the nearest
-            one. It picks the option with the <strong>lowest estimated total
-            delay</strong>, and the useful part is that both halves of that estimate
-            are in the same unit. The queue wait is already seconds; the walk is
-            turned into seconds by measuring the <strong>real NavMesh path</strong>,
-            corner to corner, and dividing by that passenger's own speed. Adding
-            them is then meaningful, where adding a distance to a queue length would
-            not be, and it is why a nearer machine with six people at it correctly
-            loses to a further one standing empty.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/CyberStation/blob/HEAD/Assets/Scripts/Managers/PassengerManager.cs" target="_blank" rel="noopener">Assets/Scripts/Managers/PassengerManager.cs</a>
-              <span class="code-note">choosing a facility, and the walk estimate underneath it</span>
-            </figcaption>
-<pre><code>private StationFacility GetMostAccessibleFacility(List&lt;StationFacility&gt; facilities, Passenger passenger, float maxWaitTime, out float bestWait)
-{
-    bestWait = Mathf.Infinity;
-    // ... null and empty guards ...
-    StationFacility bestFacility = null;
-
-    for (int i = 0; i &lt; facilities.Count; i++)
-    {
-        StationFacility facility = facilities[i];
-        if (facility == null || !facility.CanAcceptPerson(passenger))
-        {
-            continue;
-        }
-
-        float estimatedWait = facility.GetEstimatedQueueWaitTime();
-        float estimatedWalkTime = EstimateWalkTimeToService(passenger, facility);
-        float totalEstimatedDelay = estimatedWait + estimatedWalkTime;
-
-        // Cross-platform facilities should stay viable; delay only affects ordering.
-        if (totalEstimatedDelay &lt; bestWait)
-        {
-            bestWait = totalEstimatedDelay;
-            bestFacility = facility;
-        }
-    }
-
-    return bestFacility;
-}
-
-private float EstimateWalkTimeToService(Passenger passenger, QueuableObject target)
-{
-    // ... resolve a reachable point on the mesh near the target ...
-    float routeDistance = EstimateRouteDistance(passenger.transform.position, routeDestination);
-    float walkSpeed = GetEstimatedWalkSpeed(passenger);
-    return routeDistance / walkSpeed;
-}
-
-private float EstimateRouteDistance(Vector3 startPosition, Vector3 destination)
-{
-    if (facilityRoutePath != null &amp;&amp;
-        NavMesh.CalculatePath(startPosition, destination, NavMesh.AllAreas, facilityRoutePath) &amp;&amp;
-        facilityRoutePath.status == NavMeshPathStatus.PathComplete)
-    {
-        return GetPathLength(facilityRoutePath);
-    }
-
-    // No complete path: fall back to flat distance so the facility is ranked
-    // last rather than dropped.
-    Vector3 flatOffset = destination - startPosition;
-    flatOffset.y = 0f;
-    return flatOffset.magnitude;
-}</code></pre>
-          </figure>
-
-          <p>
-            Two details in there are deliberate. <code>facilityRoutePath</code> is a
-            single <code>NavMeshPath</code> reused for every query, because this runs for every passenger that wants
-            something and allocating per candidate would hand the garbage collector
-            a steady drip of work. And when no complete path exists the estimate
-            falls back to flat distance rather than infinity, so an unreachable
-            facility sorts last instead of vanishing, which is what stops a
-            passenger freezing when the player walls something off mid-journey.
-          </p>
-        </div>
-        <div class="media-pair">
-          <figure class="media-figure reveal">
-            <img src="media/cyber-station/late-game-gameplay-screenshot.webp"
-                 alt="Cyber Station: a packed tier 8 concourse with crowds of passengers pathing between shops, ticket machines and platforms"
-                 width="1400" height="788" loading="lazy">
-            <figcaption>A maxed out tier 8 station: agents pathing between entrances, machines and platforms.</figcaption>
-          </figure>
-          <figure class="media-figure reveal">
-            <img src="media/cyber-station/late-game-zoomed-in-gameplay-screenshot.webp"
-                 alt="Cyber Station up close: passengers queueing at neon yellow, cyan and pink platforms and ticket machines"
-                 width="1400" height="782" loading="lazy">
-            <figcaption>Up close, every passenger is queueing, boarding or heading somewhere specific.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ NAVMESH ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Navigation</p>
-          <h2>Paying for the bake only when the floor changes</h2>
-          <p>
-            A management game where the player rearranges the world is a problem for
-            navigation, and the obvious answer, rebaking the mesh whenever anything
-            is placed, is the wrong one: <code>BuildNavMesh()</code> is a
-            <strong>synchronous full rebuild on the main thread</strong>, so doing it
-            per placement would hitch the game every time you put down a bin.
-          </p>
-          <p>
-            So there are two mechanisms, split by what actually changed. Placing a
-            ticket machine or a barrier does not change the walkable floor, it just
-            puts something on it, so those 22 buildable prefabs each carry a
-            <strong><code>NavMeshObstacle</code></strong> and carve the existing mesh
-            at runtime without a rebake. The mesh is only genuinely rebuilt when the floor
-            itself grows, which is when the player buys a station expansion, so the
-            cost lands on a deliberate, occasional, already-celebratory action
-            instead of on every click.
-          </p>
-          <p>
-            The awkward part is what is standing on the floor at that moment.
-            Passengers and dropped litter are colliders too, and a bake would treat
-            a waiting crowd as permanent architecture, carving people-shaped holes
-            into the mesh they are about to walk on. So they are switched off for the
-            duration and switched back after. The <code>try</code>/<code>finally</code>
-            is the bit I would defend in review: if the bake ever throws, the station
-            still gets its passengers back rather than being left with a scene full
-            of invisible, collider-less people.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/CyberStation/blob/HEAD/Assets/Scripts/NavMeshManager.cs" target="_blank" rel="noopener">Assets/Scripts/NavMeshManager.cs</a>
-              <span class="code-note">hide, bake, and restore whatever happens</span>
-            </figcaption>
-<pre><code>public void BuildNavMesh()
-{
-    if (_navMeshManager != null)
-    {
-        List&lt;ColliderState&gt; litterColliders = DisableLitterCollidersForBake();
-        List&lt;ColliderState&gt; characterColliders = DisablePersonCollidersForBake();
-        List&lt;RendererState&gt; characterRenderers = DisablePersonRenderersForBake();
-
-        try
-        {
-            _navMeshManager.BuildNavMesh();
-        }
-        finally
-        {
-            RestoreRendererStates(characterRenderers);
-            RestoreColliderStates(characterColliders);
-            RestoreColliderStates(litterColliders);
-        }
-    }
-    else
-    {
-        Debug.LogError("Cannot build NavMesh because NavMeshSurface component is missing.");
-    }
-}</code></pre>
-          </figure>
-
-          <p>
-            Each helper records the <em>previous</em> enabled state and restores only that, so anything that was already
-            disabled for its own reasons, a passenger mid-despawn, litter queued for
-            cleanup, stays disabled. Restoring to <code>true</code> would have been
-            one line shorter and would have quietly resurrected objects the rest of
-            the game had finished with.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ RATINGS ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Ratings</p>
-          <h2>Six ratings that feed back into the crowd</h2>
-          <p>
-            The whole station is graded live. An overall star rating is derived
-            from six separate ratings (<strong>Cleanliness, Crowdedness, Queue
-            Lengths, Service, Decoration and Choice</strong>) alongside a
-            passenger throughput percentage. Each one watches a different
-            behaviour: Crowdedness, for example, measures how tightly packed
-            passengers get, so a station can be profitable and still bleed
-            stars because people are bunching at a pinch point.
-          </p>
-          <p class="note">
-            Two of those were renamed for the UI after the code was written, so
-            the excerpt below reads slightly differently: <code>queueTimes</code>
-            is Queue Lengths and <code>passengerNeeds</code> is Service.
-          </p>
-          <p>
-            This is the system that ties the game together, and it closes a loop:
-            the six ratings are smoothed and rolled into an overall score, and that
-            score <strong>feeds back into how many passengers spawn</strong>. A
-            better station pulls in bigger crowds, which puts more pressure on the
-            very layout that earned the rating in the first place.
-          </p>
-
-          <figure class="diagram reveal">
-            <figcaption>
-              <span class="diagram-title">The rating loop</span>
-              <span class="diagram-note">succeeding is what makes the next minute harder</span>
-            </figcaption>
-            <svg viewBox="0 0 880 400" role="img" aria-labelledby="loop-t loop-d">
-              <title id="loop-t">How the station rating feeds back into the game</title>
-              <desc id="loop-d">Your layout shapes passenger flow, which feeds the six ratings. The six ratings are smoothed and averaged into an overall star rating. That rating sets the spawn rate, which sends more passengers back into the flow, closing the loop. The same rating also gates tier unlocks, which give you a bigger catalogue to build with, changing the layout you started from.</desc>
-
-              <defs>
-                <marker id="loop-arrow" viewBox="0 0 10 10" refX="9" refY="5"
-                        markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
-                </marker>
-              </defs>
-
-              <!-- Top row -->
-              <rect class="dg-box" x="40" y="50" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="140" y="80" text-anchor="middle">Your layout</text>
-              <text class="dg-desc" x="140" y="100" text-anchor="middle">what you place, and where</text>
-
-              <rect class="dg-box" x="340" y="50" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="440" y="80" text-anchor="middle">Passenger flow</text>
-              <text class="dg-desc" x="440" y="100" text-anchor="middle">queues, pinch points, walk times</text>
-
-              <rect class="dg-box" x="640" y="50" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="740" y="76" text-anchor="middle">Six ratings</text>
-              <text class="dg-desc" x="740" y="94" text-anchor="middle">cleanliness · crowding · queues</text>
-              <text class="dg-desc" x="740" y="109" text-anchor="middle">service · decoration · choice</text>
-
-              <!-- Bottom row -->
-              <rect class="dg-box" x="40" y="250" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="140" y="280" text-anchor="middle">Tier unlocks</text>
-              <text class="dg-desc" x="140" y="300" text-anchor="middle">platforms, trains, staff</text>
-
-              <rect class="dg-box" x="340" y="250" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="440" y="280" text-anchor="middle">Spawn rate</text>
-              <text class="dg-desc" x="440" y="300" text-anchor="middle">how many passengers arrive</text>
-
-              <rect class="dg-box dg-box-accent" x="640" y="250" width="200" height="66" rx="5"/>
-              <text class="dg-title" x="740" y="280" text-anchor="middle">Overall stars</text>
-              <text class="dg-desc" x="740" y="300" text-anchor="middle">smoothed, then averaged</text>
-
-              <!-- The cycle -->
-              <path class="dg-line" d="M240 83 H334" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="287" y="76" text-anchor="middle">shapes</text>
-
-              <path class="dg-line" d="M540 83 H634" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="587" y="76" text-anchor="middle">feeds</text>
-
-              <path class="dg-line" d="M740 116 V244" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="750" y="185">rolled up, 1 Hz</text>
-
-              <path class="dg-line" d="M640 283 H546" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="593" y="276" text-anchor="middle">sets</text>
-
-              <path class="dg-line" d="M440 250 V122" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="450" y="190">more passengers</text>
-
-              <path class="dg-line" d="M740 316 V370 H140 V322" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="440" y="362" text-anchor="middle">gates</text>
-
-              <path class="dg-line" d="M140 250 V122" marker-end="url(#loop-arrow)"/>
-              <text class="dg-label" x="150" y="190">bigger catalogue</text>
-            </svg>
-          </figure>
-
-          <p>
-            The whole thing runs on a one second tick, and
-            every rating is eased toward its target with a <code>Mathf.Lerp</code>. That smoothing is deliberate: raw targets jump
-            around as passengers move, and a star rating that flickers reads as a
-            bug. Because the tick is fixed at 1&nbsp;Hz,
-            <code>Mathf.Lerp(current, target, 0.2f)</code> is
-            <strong>exponential smoothing on a fixed step</strong>, not the
-            frame-rate dependent per-frame Lerp it resembles: the same station
-            settles at the same speed on a 30&nbsp;FPS laptop and a 240&nbsp;Hz
-            monitor.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/CyberStation/blob/HEAD/Assets/Scripts/Managers/RatingManager.cs" target="_blank" rel="noopener">Assets/Scripts/Managers/RatingManager.cs</a>
-              <span class="code-note">the tick, the six targets, and the roll-up</span>
-            </figcaption>
-<pre><code>void Update()
-{
-    tickTimer += Time.deltaTime;
-
-    if (tickTimer &gt;= 1f)
-    {
-        CalculateTargetsAndApply();
-        tickTimer -= 1f;
-    }
-}
-
-void CalculateTargetsAndApply()
-{
-    List&lt;Passenger&gt; floorEligiblePassengers = GetFloorEligiblePassengers();
-    float targetCleanliness = GetCleanlinessTarget();
-    float targetCrowdedness = GetCrowdednessTarget(floorEligiblePassengers);
-    float targetQueueTimes = GetQueueTimesTarget();
-    float targetChoice = GetChoiceTarget();
-    float targetPassengerNeeds = GetPassengerNeedsTarget();
-    float targetDecoration = GetDecorationTarget(floorEligiblePassengers);
-
-    cleanlinessRating = Mathf.Lerp(cleanlinessRating, targetCleanliness, 0.2f);
-    crowdednessRating = Mathf.Lerp(crowdednessRating, targetCrowdedness, 0.2f);
-    queueTimesRating = Mathf.Lerp(queueTimesRating, targetQueueTimes, 0.2f);
-    choiceRating = Mathf.Lerp(choiceRating, targetChoice, 0.2f);
-    passengerNeedsRating = Mathf.Lerp(passengerNeedsRating, targetPassengerNeeds, 0.2f);
-    decorationRating = Mathf.Lerp(decorationRating, targetDecoration, 0.2f);
-
-    stationRating = (cleanlinessRating + crowdednessRating + queueTimesRating + passengerNeedsRating + choiceRating + decorationRating) / 6f;
-}</code></pre>
-          </figure>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/cyber-station/station-ratings.webp"
-               alt="Cyber Station ratings screen: 99% passenger throughput efficiency, a five star overall station rating, and six ratings for cleanliness, crowdedness, queue lengths, service, decoration and choice"
-               width="1200" height="670" loading="lazy">
-          <figcaption>Six ratings and a throughput score roll up into the overall stars.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ PROGRESSION ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Progression</p>
-          <h2>Every tier puts the pressure back</h2>
-          <p>
-            Income and ratings feed a <strong>tier system</strong> that paces the
-            game. Higher tiers unlock station expansions, extra platforms, new
-            train lines and staff, each one raising passenger volume and putting
-            fresh pressure back on the layout you've built.
-          </p>
-        </div>
-        <div class="media-pair">
-          <figure class="reveal">
-            <img src="media/cyber-station/expansions-menu.webp"
-                 alt="Cyber Station expansions menu listing purchasable station expansions"
-                 width="1200" height="674" loading="lazy">
-            <figcaption>Expansions: buying more physical space.</figcaption>
-          </figure>
-          <figure class="reveal">
-            <img src="media/cyber-station/progression-menu.webp"
-                 alt="Cyber Station progression menu showing tier advancement"
-                 width="1200" height="670" loading="lazy">
-            <figcaption>Progression: tiers gate the whole catalogue.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STAFF AI ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Staff AI</p>
-          <h2>Staff are handed work by a coordinator</h2>
-          <p>
-            Janitors and security drones do not each hunt for work independently,
-            which would leave two janitors racing to the same piece of litter.
-            Instead, each type has a <strong>coordinator</strong>. The workers ask
-            it for a job, and the coordinator hands out the nearest unclaimed task
-            and locks it, so nothing is ever double-assigned.
-          </p>
-          <p>
-            The coordinator owns the
-            "who does what" decision while each worker just runs its own small state
-            machine. Security even prioritises chasing down fare evaders over
-            routine patrols, all through the same dispatch model.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ARCHITECTURE ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Architecture</p>
-          <h2>Keeping 17,000 lines workable on my own</h2>
-          <p>
-            The hardest part of this project was not any single system. It was
-            that by the end there were <strong>86 scripts and about 17,000 lines
-            of C#</strong>, all written by one person over one academic year, and
-            it still had to be something I could open in week thirty and change
-            without breaking. That only worked because the code is sorted into
-            layers with different jobs.
-          </p>
-
-          <ul class="arch-list">
-            <li>
-              <span class="arch-n">11</span>
-              <span class="arch-k">Managers</span>
-              <span class="arch-d">Own global state and the simulation tick: passengers, economy, ratings, progression, trains, saves, the grid.</span>
-            </li>
-            <li>
-              <span class="arch-n">3</span>
-              <span class="arch-k">Coordinators</span>
-              <span class="arch-d">Hand out work. The janitor and security coordinators decide who does what, so no worker has to know about any other. The third coordinates the prompts that float over the world.</span>
-            </li>
-            <li>
-              <span class="arch-n">39</span>
-              <span class="arch-k">Controllers</span>
-              <span class="arch-d">One placeable thing each: ticket machines, barriers, platforms, vending machines, menus. The bulk of the file count, and the part that grows every time content is added.</span>
-            </li>
-            <li>
-              <span class="arch-n">5</span>
-              <span class="arch-k">Characters</span>
-              <span class="arch-d">Passenger, Staff, Janitor, Security Drone, all on a shared Person base.</span>
-            </li>
-            <li>
-              <span class="arch-n">11</span>
-              <span class="arch-k">Components</span>
-              <span class="arch-d">Small reusable behaviours bolted onto anything that needs them: billboarding, hover reveals, progress bars, need icons.</span>
-            </li>
-            <li>
-              <span class="arch-n">8</span>
-              <span class="arch-k">ScriptableObjects</span>
-              <span class="arch-d">Data, not code: buildables, trains, staff, expansions, dialogue and visuals, so content is authored in the editor instead of compiled in.</span>
-            </li>
-          </ul>
-          <p>
-            The other nine scripts sit at the root of the folder: the NavMesh
-            manager, the passenger spawner, the train service, and smaller
-            pieces such as the day and night cycle.
-          </p>
-
-          <figure class="diagram reveal">
-            <figcaption>
-              <span class="diagram-title">Dependency direction</span>
-              <span class="diagram-note">control runs downward, data upward; the managers are the exception, below</span>
-            </figcaption>
-            <svg viewBox="0 0 880 500" role="img" aria-labelledby="arch-t arch-d">
-              <title id="arch-t">Cyber Station architecture, as layers</title>
-              <desc id="arch-d">Managers sit at the top and own global state and the simulation tick. They drive two layers below them: three Coordinators, which hand out work, and thirty-nine Controllers, one per placeable thing. Coordinators hand jobs down to the five Character types, each of which runs its own state machine. Eight ScriptableObjects feed the Controllers as authored data. Eleven small Components bolt onto anything above. Control runs downward and data upward, apart from the managers, which reference each other: no Character ever queries another Character.</desc>
-
-              <defs>
-                <marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5"
-                        markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                  <path class="dg-head" d="M0 0 L10 5 L0 10 z"/>
-                </marker>
-              </defs>
-
-              <!-- Layer 1 -->
-              <rect class="dg-box dg-box-accent" x="40" y="24" width="800" height="76" rx="5"/>
-              <text class="dg-title" x="62" y="54">Managers <tspan class="dg-n">× 11</tspan></text>
-              <text class="dg-desc" x="62" y="74">Own global state and the simulation tick: passengers, economy, ratings,</text>
-              <text class="dg-desc" x="62" y="90">progression, trains, saves, the grid.</text>
-
-              <path class="dg-line" d="M220 100 V158" marker-end="url(#arch-arrow)"/>
-              <text class="dg-label" x="230" y="134">tick + state</text>
-              <path class="dg-line" d="M660 100 V158" marker-end="url(#arch-arrow)"/>
-              <text class="dg-label" x="670" y="134">owns</text>
-
-              <!-- Layer 2 -->
-              <rect class="dg-box" x="40" y="160" width="380" height="76" rx="5"/>
-              <text class="dg-title" x="62" y="190">Coordinators <tspan class="dg-n">× 3</tspan></text>
-              <text class="dg-desc" x="62" y="210">Hand out work. Decide who takes which</text>
-              <text class="dg-desc" x="62" y="226">job, and lock it so nothing is doubled up.</text>
-
-              <rect class="dg-box" x="460" y="160" width="380" height="76" rx="5"/>
-              <text class="dg-title" x="482" y="190">Controllers <tspan class="dg-n">× 39</tspan></text>
-              <text class="dg-desc" x="482" y="210">One placeable thing each: ticket machines,</text>
-              <text class="dg-desc" x="482" y="226">barriers, platforms, vending machines, menus.</text>
-
-              <path class="dg-line" d="M220 236 V294" marker-end="url(#arch-arrow)"/>
-              <text class="dg-label" x="230" y="270">next job, already locked</text>
-              <path class="dg-line" d="M660 294 V238" marker-end="url(#arch-arrow)"/>
-              <text class="dg-label" x="670" y="270">read as data</text>
-
-              <!-- Layer 3 -->
-              <rect class="dg-box" x="40" y="296" width="380" height="76" rx="5"/>
-              <text class="dg-title" x="62" y="326">Characters <tspan class="dg-n">× 5</tspan></text>
-              <text class="dg-desc" x="62" y="346">Passenger, Staff, Janitor, Security Drone,</text>
-              <text class="dg-desc" x="62" y="362">on a shared Person base. One FSM each.</text>
-
-              <rect class="dg-box" x="460" y="296" width="380" height="76" rx="5"/>
-              <text class="dg-title" x="482" y="326">ScriptableObjects <tspan class="dg-n">× 8</tspan></text>
-              <text class="dg-desc" x="482" y="346">Data, not code: buildables, trains, staff,</text>
-              <text class="dg-desc" x="482" y="362">expansions, dialogue, visuals.</text>
-
-              <!-- Layer 4 -->
-              <rect class="dg-box dg-box-loose" x="40" y="412" width="800" height="56" rx="5"/>
-              <text class="dg-title" x="62" y="440">Components <tspan class="dg-n">× 11</tspan></text>
-              <text class="dg-desc" x="62" y="458">Billboarding, hover reveals, progress bars, need icons. Bolt onto anything above.</text>
-            </svg>
-          </figure>
-
-          <p>
-            The split that mattered most was <strong>Coordinators sitting between
-            Managers and Characters</strong>. Before that, staff behaviour was
-            asking the world about other staff, and every new worker type made
-            that worse. Moving the "who takes this job" decision up into a
-            coordinator meant a janitor only ever runs its own state machine, and
-            adding the security drone later was a new character plus a new
-            coordinator rather than an edit to everything that already existed.
-          </p>
-          <p>
-            The ScriptableObject layer is what kept the 39 controllers from
-            becoming 200. Trains, staff and buildables are authored as data, so
-            most new content is an asset rather than a class.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ WHAT I'D CHANGE ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            The repository is public, so here are three flaws you can go and confirm.
-          </p>
-          <p>
-            <strong>Eleven managers is too many, and the graph proves it.</strong>
-            <code>ProgressionManager</code> is referenced by six of the other ten,
-            and it reaches back into <code>EconomyManager</code> itself, which
-            closes a cycle: progression grants a level reward through the economy,
-            the economy pays wages by reading the staff manager's hired list, and
-            hiring staff reports back to progression. Nothing about that is fatal,
-            and it works, but a cycle means there is no order in which those three
-            can be reasoned about independently, and it happened because a tier
-            unlock is simultaneously a money question and a progression question
-            and I never picked one owner for it. The coordinators layer is the
-            proof I know how to fix it: I did exactly this for the staff, moving
-            the shared decision up into something that owns it. I did not do it
-            for progression.
-          </p>
-          <p>
-            <strong>The save system knows about everything.</strong>
-            <code>SaveManager</code> is 712 lines and touches seven of the other
-            managers across twenty-seven call sites, so adding any new manager
-            means editing the save system too. It also has no version field
-            anywhere in those 712 lines, which means a save written in week twelve
-            cannot be loaded by the build from week thirty. On a solo project where
-            I was the only person with saves, that was survivable. On anything
-            shipped it is not, and a version number plus a migration path is a day
-            of work I should have spent early.
-          </p>
-          <p>
-            <strong>There are no tests.</strong> Not a single test assembly in the
-            project. With 86 scripts and one developer that is an easy corner to
-            cut, and it is the one I would uncut first: the fixed-tick systems are repeatable, which makes them the cheapest things in
-            the codebase to test and the place balance bugs hid longest. Ratings,
-            queueing and the economy, in that order.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://olivernealdev.itch.io/cyber-station" target="_blank" rel="noopener">
-              Play on itch.io
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-            <a class="btn btn-outline" href="https://github.com/OliverNealDev/CyberStation" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="pinnable.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Pinnable
-      </a>
-      <a href="minimalists.html">
-        Next: Minimalists
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say">
+<h1 class="name">Cyber Station</h1>
+<p class="pitch">A railway station you design and run, and the crowd that has to get through it.</p>
+</div>
+<div class="board" data-film="media/boards/cyber-station" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0.03;view-transition-name:cyber-station"><picture><source type="image/avif" srcset="media/boards/cyber-station-960.avif 960w, media/boards/cyber-station-1600.avif 1600w, media/boards/cyber-station-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/cyber-station-1600.jpg" alt="Cyber Station from above: a cyan train and a magenta one at the platforms of a neon railway station, with ticket machines, kiosks, lamps and a crowd of passengers" width="1600" height="1199" fetchpriority="high"></picture></div>
+<div class="tag facts">
+<p>My final-year project, made alone in Unity in 2026. It scored 90 out of 100 and won <a href="posts.html#2026-06-25">Best Games Programming and Development Artefact at ExpoTees 2026</a>.</p>
+<p class="links"><a href="https://olivernealdev.itch.io/cyber-station">Play in your browser</a><a href="https://github.com/OliverNealDev/CyberStation">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#passengers-choose-by-time">Passengers choose by time</a><a href="#the-map-is-only-rebuilt-when-the-floor-grows">The map is only rebuilt when the floor grows</a><a href="#a-better-station-gets-harder">A better station gets harder</a><a href="#staff-dont-fight-over-jobs">Staff don’t fight over jobs</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
+
+<figure class="main-film">
+<div class="film" data-film="media/cyber-station/hall" data-av1="960 1600 2560" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/cyber-station/hall-640.avif 640w, media/cyber-station/hall-1280.avif 1280w, media/cyber-station/hall-1920.avif 1920w, media/cyber-station/hall-2560.avif 2560w" sizes="(max-width: 899px) 178vw, 100vw"><img src="media/cyber-station/hall-1280.jpg" alt="One passenger walks from a purple arrivals pad, past a queue at the nearest ticket machines, to a free one at the far end, and leaves with an orange visor" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>Follow the passenger in the middle, from the arrivals pad. There’s a queue at the nearest machine, so they walk on to one that nobody else is heading for. Once they’ve paid, their visor turns the colour of their train.</figcaption>
+</figure>
+
+<section class="sec" id="passengers-choose-by-time">
+<h2>Passengers choose by time</h2>
+<div class="body">
+<p>Everyone who walks in may want something before their train: a ticket, food, a drink, a wash, a rest. Sending them to the nearest machine looks wrong straight away, because the nearest machine is often the one with the queue.</p>
+<p>So each passenger works in seconds. The queue is everyone waiting or already on their way, times how long that machine takes. The walk becomes seconds too, by measuring the real path around the walls and dividing by walking speed. Add the two together and an empty machine further away can beat a near one with six people at it.</p>
+<figure class="code"><figcaption>Picking a machine, from <a href="https://github.com/OliverNealDev/CyberStation/blob/HEAD/Assets/Scripts/Managers/PassengerManager.cs">PassengerManager.cs</a></figcaption><pre><code><span style="--i:0"><b>for</b> (<wbr><b>int</b> i = 0; i &lt; facilities.<wbr>Count; i++)
+</span><span style="--i:0">{
+</span><span style="--i:1">	StationFacility facility = facilities[i];
+</span><span style="--i:0">
+</span><span style="--i:1">	<i>// ... skip a machine that can’t take anyone else</i>
+</span><span style="--i:0">
+</span><span style="--i:1">	<b>float</b> estimatedWait = facility.<wbr>GetEstimatedQueueWaitTime();
+</span><span style="--i:1">	<b>float</b> estimatedWalkTime = EstimateWalkTimeToService(<wbr>passenger, facility);
+</span><span style="--i:1">	<b>float</b> totalEstimatedDelay = estimatedWait + estimatedWalkTime;
+</span><span style="--i:0">
+</span><span style="--i:1">	<b>if</b> (<wbr>totalEstimatedDelay &lt; bestWait)
+</span><span style="--i:1">	{
+</span><span style="--i:2">		bestWait = totalEstimatedDelay;
+</span><span style="--i:2">		bestFacility = facility;
+</span><span style="--i:1">	}
+</span><span style="--i:0">}
+</span></code></pre></figure>
+<p style="margin-top:2em">That’s one route for every machine of the kind they want, so they don’t do it all the time. A passenger chooses once, when they need something. If you build another machine while they’re on their way, they switch to it only if it saves them more than four seconds. If there’s no complete route, the walk is counted as a straight line.</p>
+<p>One manager makes everyone’s decisions, ten times a second, instead of hundreds of passengers each working things out every frame.</p>
+</div>
+</section>
+
+<section class="sec" id="the-map-is-only-rebuilt-when-the-floor-grows">
+<h2>The map is only rebuilt when the floor grows</h2>
+<div class="body">
+<p>Passengers find their way over a map of the walkable floor, and rebuilding that map stops the game while it runs. Doing it every time you put down a bin was out of the question. Buildings cut their own shape out of the existing map instead, and the full rebuild only happens when you buy more floor.</p>
+<p>The awkward part is who is standing there at the time. A rebuild takes a waiting crowd for walls and leaves people-shaped holes in the floor. So everyone is switched off first and switched back on afterwards, even if the rebuild fails.</p>
+<figure class="code"><figcaption>Hide, rebuild, restore, from <a href="https://github.com/OliverNealDev/CyberStation/blob/HEAD/Assets/Scripts/NavMeshManager.cs">NavMeshManager.cs</a></figcaption><pre><code><span style="--i:0">List&lt;ColliderState&gt; litterColliders = DisableLitterCollidersForBake();
+</span><span style="--i:0">List&lt;ColliderState&gt; characterColliders = DisablePersonCollidersForBake();
+</span><span style="--i:0">List&lt;RendererState&gt; characterRenderers = DisablePersonRenderersForBake();
+</span><span style="--i:0">
+</span><span style="--i:0"><b>try</b>
+</span><span style="--i:0">{
+</span><span style="--i:1">	_navMeshManager.<wbr>BuildNavMesh();
+</span><span style="--i:0">}
+</span><span style="--i:0"><b>finally</b>
+</span><span style="--i:0">{
+</span><span style="--i:1">	RestoreRendererStates(<wbr>characterRenderers);
+</span><span style="--i:1">	RestoreColliderStates(<wbr>characterColliders);
+</span><span style="--i:1">	RestoreColliderStates(<wbr>litterColliders);
+</span><span style="--i:0">}
+</span></code></pre></figure>
+</div>
+</section>
+
+<section class="sec" id="a-better-station-gets-harder">
+<h2>A better station gets harder</h2>
+<div class="body">
+<p>Six things are scored once a second: cleanliness, crowding, queues, service, decoration and choice. Their average is the station’s star rating, and the star rating sets how full the trains run. So doing well brings more people into the same station.</p>
+<p>Each score moves a fifth of the way to its target every second, so the stars drift instead of flickering.</p>
+<figure>
+<picture><source type="image/avif" srcset="media/cyber-station/ratings-640.avif 640w, media/cyber-station/ratings-1280.avif 1280w, media/cyber-station/ratings-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 66vw"><img src="media/cyber-station/ratings-1280.jpg" alt="The ratings screen in Cyber Station: no stars for cleanliness, four for queue lengths, five for everything else and four overall, with a stuck crowd behind it" width="1280" height="720" style="max-width:1920px" loading="lazy" decoding="async"></picture>
+<figcaption>Seven in eight of the machines sold, and no janitors for 14 minutes. The floor is filthy, a crowd is stuck waiting for tickets, and the station still gets four stars.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec" id="staff-dont-fight-over-jobs">
+<h2>Staff don’t fight over jobs</h2>
+<div class="body">
+<p>Janitors and security drones each have a coordinator that hands out work. It gives each one the nearest job nobody has taken, so two janitors never set off for the same piece of litter. Drones are the same kind of staff underneath, so they only needed a character and a coordinator of their own.</p>
+<figure>
+<div class="film" data-film="media/cyber-station/staff" data-av1="960 1600" data-mp4="960 1600" style="--at:8%"><picture><source type="image/avif" srcset="media/cyber-station/staff-640.avif 640w, media/cyber-station/staff-1280.avif 1280w, media/cyber-station/staff-1920.avif 1920w" sizes="(max-width: 899px) 178vw, 64vw"><img src="media/cyber-station/staff-1280.jpg" alt="A drone’s blue beam over a passenger beside a yellow train, with two round grey janitors on the floor nearby" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>The round grey ones are janitors. The drone is on its rounds, checking tickets.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Progression, money and staff call each other in a loop, so none of the three can be understood on its own. The whole project is 86 scripts and about 17,000 lines, and that knot is the part I’d undo first.</p>
+<p>The ratings are too kind, as the picture above shows, for two reasons. The stars are a plain average, so one score at zero is hidden by four at five. And the crowd stuck without tickets barely counts: the queue score only sees people who got into a queue, and the service score only sees people who’ve given up. I’d count everyone who’s stuck, and let the worst score pull the rating down.</p>
+<p>There are no tests. The crowd, the queues and the ratings all run at a fixed rate, which makes them the easiest parts of the project to test, and they’re where balance bugs hid longest.</p>
+<p>Saves carry no version number, so changing what a save holds breaks the old ones. A version, and a way to bring old saves up to date, is a day’s work I should have done early.</p>
+</div>
+</section>
+
+<section class="next ground" data-g="minimalists">
+<a class="board" href="minimalists.html" tabindex="-1" aria-hidden="true" data-game="minimalists" data-film="media/boards/minimalists" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:minimalists"><picture><source type="image/avif" srcset="media/boards/minimalists-960.avif 960w, media/boards/minimalists-1600.avif 1600w, media/boards/minimalists-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/minimalists-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="minimalists.html" data-game="minimalists">Minimalists</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

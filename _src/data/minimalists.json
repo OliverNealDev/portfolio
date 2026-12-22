@@ -1,0 +1,91 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://oliverneal.dev/minimalists.html#article",
+   "url": "https://oliverneal.dev/minimalists.html",
+   "headline": "How Minimalists works",
+   "description": "{{description}}",
+   "image": "https://oliverneal.dev/og/minimalists.jpg",
+   "datePublished": "2025-08-29",
+   "dateModified": "{{today}}",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://oliverneal.dev/#website"
+   },
+   "about": {
+    "@id": "https://oliverneal.dev/minimalists.html#game"
+   },
+   "breadcrumb": {
+    "@id": "https://oliverneal.dev/minimalists.html#breadcrumb"
+   },
+   "keywords": [
+    "Unity 3D",
+    "C#",
+    "Enemy AI",
+    "RTS",
+    "Game AI"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "@id": "https://oliverneal.dev/minimalists.html#game",
+   "name": "Minimalists",
+   "description": "A strategy game about taking buildings and holding on to them, with computer opponents written six different ways.",
+   "url": "https://olivernealdev.itch.io/minimalists",
+   "image": "https://oliverneal.dev/og/minimalists.jpg",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "creator": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "datePublished": "2025-08",
+   "genre": [
+    "Real-time strategy",
+    "Strategy"
+   ],
+   "gamePlatform": [
+    "PC",
+    "Web browser"
+   ],
+   "applicationCategory": "GameApplication",
+   "inLanguage": "en",
+   "codeRepository": "https://github.com/OliverNealDev/Minimalists",
+   "sameAs": [
+    "https://olivernealdev.itch.io/minimalists",
+    "https://github.com/OliverNealDev/Minimalists"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://oliverneal.dev/minimalists.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://oliverneal.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Games",
+     "item": "https://oliverneal.dev/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Minimalists"
+    }
+   ]
+  }
+ ]
+}

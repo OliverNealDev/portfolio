@@ -1,416 +1,115 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="tank-game">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>3D Netcode Tank Game · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How the 3D Netcode Tank Game works: a multiplayer shooter prototype with Relay sessions and hits resolved on the server. Built solo by Oliver Neal.">
-  <link rel="canonical" href="https://oliverneal.dev/tank-game.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="3D Netcode Tank Game · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="A multiplayer tank shooter prototype on Unity Netcode for GameObjects. Built solo in Unity.">
-  <meta property="og:url" content="https://oliverneal.dev/tank-game.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/tank-game.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="3D Netcode Tank Game: two Unity clients side by side in a hosted online session">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3D Netcode Tank Game · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="A multiplayer tank shooter prototype on Unity Netcode for GameObjects. Built solo in Unity.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/tank-game.jpg">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/tank-game.html#article",
-        "url": "https://oliverneal.dev/tank-game.html",
-        "headline": "3D Netcode Tank Game · Project Breakdown",
-        "description": "How the 3D Netcode Tank Game works: a multiplayer tank shooter prototype on Unity Netcode for GameObjects, with a 64-ray hitscan, a decoupled turret aiming rig, Relay-hosted sessions and cloud authentication.",
-        "image": "https://oliverneal.dev/og/tank-game.jpg",
-        "datePublished": "2026-07-09",
-        "dateModified": "2026-08-04",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/tank-game.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/tank-game.html#breadcrumb" },
-        "keywords": ["Unity 6", "C#", "Netcode for GameObjects", "Multiplayer", "Server-side hit detection", "Unity Relay"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/tank-game.html#game",
-        "name": "3D Netcode Tank Game",
-        "description": "A multiplayer tank shooter prototype on Unity Netcode for GameObjects: Relay-hosted sessions, cloud authentication and a 64-ray hitscan resolved on the server.",
-        "url": "https://oliverneal.dev/tank-game.html",
-        "image": "https://oliverneal.dev/og/tank-game.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2025-02",
-        "genre": ["Shooter", "Multiplayer"],
-        "gamePlatform": "PC",
-        "playMode": "MultiPlayer",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "codeRepository": "https://github.com/OliverNealDev/NetcodeTankGame",
-        "sameAs": "https://github.com/OliverNealDev/NetcodeTankGame"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/tank-game.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "3D Netcode Tank Game" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Netcode Tank Game, how it works, by Oliver Neal</title>
+<meta name="description" content="A two-player online tank game made in Unity to learn networking, where the server fires every shot and decides every hit.">
+<link rel="canonical" href="https://oliverneal.dev/tank-game.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="3D Netcode Tank Game, how it works, by Oliver Neal">
+<meta property="og:description" content="A two-player online tank game made in Unity to learn networking, where the server fires every shot and decides every hit.">
+<meta property="og:url" content="https://oliverneal.dev/tank-game.html">
+<meta property="og:image" content="https://oliverneal.dev/og/tank-game.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/tank-game.html#article","url":"https://oliverneal.dev/tank-game.html","headline":"How 3D Netcode Tank Game works","description":"A two-player online tank game made in Unity to learn networking, where the server fires every shot and decides every hit.","image":"https://oliverneal.dev/og/tank-game.jpg","datePublished":"2026-07-09","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/tank-game.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/tank-game.html#breadcrumb"},"keywords":["Unity 6","C#","Netcode for GameObjects","Multiplayer","Server-side hit detection","Unity Relay"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/tank-game.html#game","name":"3D Netcode Tank Game","description":"A two-player online tank game where the server fires every shot and decides every hit.","url":"https://oliverneal.dev/tank-game.html","image":"https://oliverneal.dev/og/tank-game.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2025-02","genre":["Shooter","Multiplayer"],"gamePlatform":"PC","playMode":"MultiPlayer","applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/NetcodeTankGame","sameAs":"https://github.com/OliverNealDev/NetcodeTankGame"},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/tank-game.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"3D Netcode Tank Game"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero flat">
+<div class="say">
+<h1 class="name">3D Netcode Tank Game</h1>
+<p class="pitch">Online tank battles, made to learn networking.</p>
+</div>
+<figure>
+<div class="film" data-film="media/tank-game/driving" data-av1="960 1568" data-mp4="960 1568" style="view-transition-name:tank-game"><picture><source type="image/avif" srcset="media/tank-game/driving-640.avif 640w, media/tank-game/driving-1280.avif 1280w, media/tank-game/driving-1568.avif 1568w" sizes="(max-width: 899px) 100vw, 60vw"><img src="media/tank-game/driving-1280.jpg" alt="A green tank driving across an orange arena between grey ramps and walls, under a night sky" width="1280" height="720" fetchpriority="high"></picture></div>
+</figure>
+<div class="tag facts">
+<p>Made alone in Unity 6 with Netcode for GameObjects, February 2025. Two players sign in, connect over Unity’s Relay service and shoot at each other.</p>
+<p class="links"><a href="https://github.com/OliverNealDev/NetcodeTankGame">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#the-server-fires-every-shot">The server fires every shot</a><a href="#a-turret-with-some-weight">A turret with some weight</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<section class="sec" id="the-server-fires-every-shot">
+<h2>The server fires every shot</h2>
+<div class="body">
+<p>The message you send when you fire says only that you fired. The server already knows where your barrel points, because your tank’s movement is sent all the time. It casts 64 rays from the barrel in a narrow upright fan, keeps the closest one that touches a player, and does the damage itself. With a single ray, a shot just over or under the tank would miss. The fan lets it count, and nobody gets to report their own hits.</p>
+<figure class="two">
+<div class="film" data-film="media/tank-game/two-players" data-av1="960 1136" data-mp4="960 1136"><picture><source type="image/avif" srcset="media/tank-game/two-players-640.avif 640w, media/tank-game/two-players-1136.avif 1136w" sizes="(max-width: 899px) 100vw, 64vw"><img src="media/tank-game/two-players-1136.jpg" alt="Two players’ screens side by side: the tank on the left fires, and a flash shows on the side of the tank on the right" width="1136" height="536" loading="lazy" decoding="async"></picture></div>
+<figcaption>The same moment on both players’ screens. The one on the left fires, and the hit shows on the right.</figcaption>
+</figure>
+<figure class="code"><figcaption>One shot, on the server, from <a href="https://github.com/OliverNealDev/NetcodeTankGame/blob/HEAD/Assets/Scripts/Controllers/TankTurretController.cs">TankTurretController.cs</a></figcaption><pre><code><span style="--i:0">[ServerRpc(<wbr>RequireOwnership = <b>false</b>)]
+</span><span style="--i:0"><b>void</b> ShootRaysServerRpc()
+</span><span style="--i:0">{
+</span><span style="--i:1">	<b>int</b> numRays = 64; <i>// Total number of rays</i>
+</span><span style="--i:1">	<b>float</b> raySpacing = 0.04f; <i>// Vertical spacing between rays</i>
+</span><span style="--i:0">
+</span><span style="--i:1">	<i>// ...</i>
+</span><span style="--i:0">
+</span><span style="--i:1">	<b>for</b> (<wbr><b>int</b> i = 0; i &lt; numRays; i++)
+</span><span style="--i:1">	{
+</span><span style="--i:2">		<b>float</b> verticalOffset = (<wbr>i - (<wbr>numRays / 2)) * raySpacing; <i>// Center the rays around the middle one</i>
+</span><span style="--i:2">		Vector3 rayDirection = (<wbr>(<wbr>bulletDefaultTarget.<wbr>position + <b>new</b> Vector3(<wbr>0, verticalOffset, 0)) - bulletSpawnPoint.<wbr>position).<wbr>normalized;
+</span><span style="--i:0">
+</span><span style="--i:2">		<b>if</b> (<wbr>Physics.<wbr>Raycast(<wbr>bulletSpawnPoint.<wbr>position, rayDirection, <b>out</b> RaycastHit hit, Mathf.<wbr>Infinity, layerMask))
+</span><span style="--i:2">		{
+</span><span style="--i:3">			<i>// ... keep this hit if it is a player and the closest so far</i>
+</span><span style="--i:2">		}
+</span><span style="--i:1">	}
+</span><span style="--i:0">
+</span><span style="--i:1">	<i>// ... damage the closest hit and spawn the effects</i>
+</span><span style="--i:0">}
+</span></code></pre></figure>
+</div>
+</section>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="a-turret-with-some-weight">
+<h2>A turret with some weight</h2>
+<div class="body">
+<p>The barrel turns at one speed however fast you move the mouse. The mouse turns an invisible turret that’s always where you want it, and the real one spends its time catching up.</p>
+<figure>
+<div class="film" data-film="media/tank-game/turret" data-av1="960 1120" data-mp4="960 1120"><picture><source type="image/avif" srcset="media/tank-game/turret-640.avif 640w, media/tank-game/turret-1120.avif 1120w" sizes="(max-width: 899px) 178vw, 64vw"><img src="media/tank-game/turret-1120.jpg" alt="From above, a green tank whose barrel still points to the left after the view has turned" width="1120" height="630" loading="lazy" decoding="async"></picture></div>
+<figcaption>The view turns at once, and the barrel comes round after it.</figcaption>
+</figure>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>The server accepts the fire message from anyone. The check that you own the tank happens on your own machine, which is the one place a cheat can skip it. Requiring ownership on that call fixes it, and that’s the first thing I’d change.</p>
+<p>The server also takes each player’s word for where their tank is. In a game people would cheat at, the server would move the tanks as well.</p>
+<p>A shot is tested against where the tanks are when the message arrives, and that isn’t where the shooter saw them. There’s no lag compensation. That would come next.</p>
+</div>
+</section>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Solo project</p>
-        <h1>3D Netcode Tank Game</h1>
-        <p class="cs-meta">Feb 2025 · Unity 6 · C# · Netcode for GameObjects</p>
-        <p class="cs-lead">
-          A multiplayer tank shooter built to learn networking: online
-          sessions over Unity Relay, account sign-in with cloud-saved profiles,
-          and a combat model in which the server has the final say on every hit.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://github.com/OliverNealDev/NetcodeTankGame" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <video controls preload="none" poster="media/tank-game/multiplayer-demo-poster.webp"
-                 width="1280" height="720"
-                 aria-label="3D Netcode Tank Game demo: two clients connected in a hosted online session">
-            <source src="media/tank-game/multiplayer-demo.webm" type="video/webm">
-          </video>
-        </div>
-        <p class="cs-media-note">Editor capture: the host and a client running side by side on one machine.</p>
-
-        <ul class="facts">
-          <li><span class="fact-k">Per shot</span><span class="fact-v">64 server rays</span></li>
-          <li><span class="fact-k">Network tick</span><span class="fact-v">30 Hz</span></li>
-          <li><span class="fact-k">Players</span><span class="fact-v">2, over Relay</span></li>
-          <li><span class="fact-k">Menu</span><span class="fact-v">10-state FSM</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>A networking-first prototype</h2>
-          <p>
-            This project exists to learn online multiplayer, rather than to be a
-            finished game. It is built on <strong>Unity Netcode
-            for GameObjects</strong> with Relay-backed sessions, so two players can
-            connect over the internet, spawn into the same world, and shoot at each
-            other while the server arbitrates what actually happens.
-          </p>
-          <p>
-            Around the netcode sits sign-in: a login and
-            registration screen backed by Unity Authentication, and a display name
-            persisted through Cloud Save so a profile follows the player between
-            sessions. The network ticks at 30 Hz, and a ten-state menu state
-            machine doubles as the play and pause gate for the gameplay scripts.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/tank-game/login-poster.webp"
-                 width="1280" height="720"
-                 aria-label="3D Netcode Tank Game login and registration screen">
-            <source src="media/tank-game/login.webm" type="video/webm">
-          </video>
-          <figcaption>Sign-in and registration, backed by Unity Authentication and Cloud Save.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ HITSCAN ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Combat</p>
-          <h2>Hitscan resolved on the server</h2>
-          <p>
-            Firing is resolved on the server rather than the client, so a client
-            never reports its own hits. When a player shoots, the server fans out <strong>64 raycasts</strong> stacked
-            vertically toward the aim point, filters them to player hits, and takes
-            the one closest to the muzzle as the real result.
-          </p>
-          <p>
-            That fan is a deliberate piece of hit-forgiveness. A single ray is
-            unforgiving on a moving target, but a spread of them gives the shot a
-            little tolerance while still letting the server, and only the server,
-            decide whether damage was dealt.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/NetcodeTankGame/blob/HEAD/Assets/Scripts/Controllers/TankTurretController.cs" target="_blank" rel="noopener">Assets/Scripts/Controllers/TankTurretController.cs</a>
-              <span class="code-note">the fan is built and resolved inside a ServerRpc, so a client never reports its own hits</span>
-            </figcaption>
-<pre><code>[ServerRpc(RequireOwnership = false)]
-void ShootRaysServerRpc()
-{
-    // Parameters
-    int numRays = 64; // Total number of rays
-    float raySpacing = 0.04f; // Vertical spacing between rays
-    Transform bulletSpawnPoint = this.bulletSpawnPoint; // Where the rays are cast from
-
-    // Variables to store the closest hit
-    RaycastHit? closestHit = null;
-    float closestDistance = Mathf.Infinity;
-    GameObject? ClosestHitGameObject = null;
-
-    // Loop to shoot rays
-    for (int i = 0; i &lt; numRays; i++)
-    {
-        // Calculate offset for the ray
-        float verticalOffset = (i - (numRays / 2)) * raySpacing; // Center the rays around the middle one
-
-        // ... commented-out offset variants omitted
-
-        Vector3 rayDirection = ((bulletDefaultTarget.position + new Vector3(0, verticalOffset, 0)) - bulletSpawnPoint.position).normalized;
-
-        // Shoot the ray
-        if (Physics.Raycast(bulletSpawnPoint.position, rayDirection, out RaycastHit hit, Mathf.Infinity, layerMask))
-        {
-            // Check if the hit object has the "Player" tag
-            if (hit.collider.CompareTag("Player"))
-            {
-                // ... keep this hit if it is the closest to the muzzle so far
-            }
-        }
-    }
-
-    // ... damage the closest hit and spawn the effects
-}</code></pre>
-          </figure>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/tank-game/tank-controls-demo-poster.webp"
-                 width="1280" height="720"
-                 aria-label="3D Netcode Tank Game: driving and turret controls demonstration">
-            <source src="media/tank-game/tank-controls-demo.webm" type="video/webm">
-          </video>
-          <figcaption>Driving and aiming; the shot itself is decided server-side.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ TURRET RIG ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Aiming and effects</p>
-          <h2>A turret that turns at a fixed rate</h2>
-          <p>
-            The turret does not jump straight to the cursor. Mouse input rotates an
-            invisible <strong>"desired" transform</strong>, and the real turret
-            turns toward it each frame at a fixed traverse speed, using a dot
-            product against its own right vector to decide which way to rotate.
-          </p>
-          <p>
-            The barrel swings round at one speed however fast the mouse moves.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/NetcodeTankGame/blob/HEAD/Assets/Scripts/Controllers/TankTurretController.cs" target="_blank" rel="noopener">Assets/Scripts/Controllers/TankTurretController.cs</a>
-              <span class="code-note">the sign of one dot product picks the direction; the speed never changes</span>
-            </figcaption>
-<pre><code>void RotateTurretToMatchDesire()
-{
-    // Don't rotate turret if the "far positions" are very close to each other
-    if (Vector3.Distance(turretTransformFarPos.position, desireTurretFarPos.position) &lt; 0.05f) return;
-
-    // Find the direction to the target
-    Vector3 directionToTarget = (desireTurretFarPos.position - turretTransformFarPos.position).normalized;
-
-    // Use the turret's right vector to calculate the dot product
-    Vector3 rightVector = turretTransformFarPos.right;
-    float dotProduct = Vector3.Dot(directionToTarget, rightVector);
-
-    // Rotate turret based on the direction of the target
-    if (dotProduct &gt; 0)
-    {
-        turret.transform.Rotate(0, 0, turretRotationSpeed * Time.deltaTime); // Rotate clockwise
-    }
-    else if (dotProduct &lt; 0)
-    {
-        turret.transform.Rotate(0, 0, -turretRotationSpeed * Time.deltaTime); // Rotate counterclockwise
-    }
-}</code></pre>
-          </figure>
-
-          <p>
-            Effects follow the same server-first rule as the shots. Muzzle
-            flashes, smoke and explosions are spawned as networked objects on
-            the server so every client sees them. Each one fades its material
-            out, and when the fade completes its owner asks the server to
-            despawn it.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ HINDSIGHT ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            Start with the bug the controls clip shows. The name in the corner
-            of the screen reads
-            <code>Unity.Services.CloudSave.Internal.Http.JsonObject</code>.
-            That is the type of what Cloud Save hands back, printed in place
-            of the name inside it. The value needs reading out of that object
-            before it reaches the label.
-          </p>
-          <p>
-            The excerpt above shows the next problem. The fire call is marked
-            <code>RequireOwnership = false</code>, so the server runs it for
-            whoever sends it. The check that the sender owns the tank happens
-            on the client, before the message goes out, which is the one check
-            a modified client skips. The server decides whether a shot hit. It
-            does not yet decide whether that player was allowed to fire.
-            Requiring ownership on the call fixes it.
-          </p>
-          <p>
-            Then the fan. Sixty-four separate raycasts get the
-            tolerance I wanted, but a single box cast along the barrel would
-            do most of the same job in one query.
-          </p>
-          <p>
-            Last, a shot is resolved against where both tanks are
-            when the message arrives, not where the shooter saw them. There is
-            no lag compensation, and it is the first thing I would add.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://github.com/OliverNealDev/NetcodeTankGame" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="space-bar.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Space Bar Simulator
-      </a>
-      <a href="pinnable.html">
-        Next: Pinnable
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next flat ground" data-g="space-bar">
+<a class="film" href="space-bar.html" tabindex="-1" aria-hidden="true" data-game="space-bar" style="view-transition-name:space-bar"><picture><source type="image/avif" srcset="media/space-bar/diner-640.avif 640w, media/space-bar/diner-1200.avif 1200w" sizes="(max-width: 899px) 100vw, 62vw"><img src="media/space-bar/diner-1200.jpg" alt="" width="1200" height="462" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="space-bar.html" data-game="space-bar">Space Bar Simulator</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

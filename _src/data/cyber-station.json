@@ -1,0 +1,93 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://oliverneal.dev/cyber-station.html#article",
+   "url": "https://oliverneal.dev/cyber-station.html",
+   "headline": "How Cyber Station works",
+   "description": "{{description}}",
+   "image": "https://oliverneal.dev/og/cyber-station.jpg",
+   "datePublished": "2026-05-07",
+   "dateModified": "{{today}}",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://oliverneal.dev/#website"
+   },
+   "about": {
+    "@id": "https://oliverneal.dev/cyber-station.html#game"
+   },
+   "breadcrumb": {
+    "@id": "https://oliverneal.dev/cyber-station.html#breadcrumb"
+   },
+   "keywords": [
+    "Unity",
+    "C#",
+    "Game AI",
+    "Pathfinding",
+    "Simulation",
+    "Management game"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "@id": "https://oliverneal.dev/cyber-station.html#game",
+   "name": "Cyber Station",
+   "description": "A railway station you design and run, with hundreds of passengers who each add up the queue and the walk before they choose.",
+   "url": "https://olivernealdev.itch.io/cyber-station",
+   "image": "https://oliverneal.dev/og/cyber-station.jpg",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "creator": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "datePublished": "2026-04",
+   "genre": [
+    "Management simulation",
+    "Simulation"
+   ],
+   "gamePlatform": [
+    "PC",
+    "Web browser"
+   ],
+   "applicationCategory": "GameApplication",
+   "inLanguage": "en",
+   "award": "Best Games Programming and Development Artefact, ExpoTees 2026",
+   "codeRepository": "https://github.com/OliverNealDev/CyberStation",
+   "sameAs": [
+    "https://olivernealdev.itch.io/cyber-station",
+    "https://github.com/OliverNealDev/CyberStation"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://oliverneal.dev/cyber-station.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://oliverneal.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Games",
+     "item": "https://oliverneal.dev/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cyber Station"
+    }
+   ]
+  }
+ ]
+}

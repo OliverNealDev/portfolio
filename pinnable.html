@@ -1,418 +1,92 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="pinnable">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Pinnable · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Pinnable works: a 2D arcade catch game where a weighted spawn director and pin behaviours ramp the difficulty. Built solo in Unity by Oliver Neal.">
-  <link rel="canonical" href="https://oliverneal.dev/pinnable.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Pinnable · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="A 2D arcade catch game, and the spawn director, pin behaviours and physics catch loop beneath it. Built solo in Unity.">
-  <meta property="og:url" content="https://oliverneal.dev/pinnable.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/pinnable.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pinnable: a bucket catching marbles fired from a cannon while dodging falling pins">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pinnable · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="A 2D arcade catch game, and the spawn director, pin behaviours and physics catch loop beneath it. Built solo in Unity.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/pinnable.jpg">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/pinnable.html#article",
-        "url": "https://oliverneal.dev/pinnable.html",
-        "headline": "Pinnable · Project Breakdown",
-        "description": "How Pinnable works: a weighted spawn director, homing and drilling pin behaviours and a physics-driven catch loop that raise the difficulty the longer you survive.",
-        "image": "https://oliverneal.dev/og/pinnable.jpg",
-        "datePublished": "2026-07-09",
-        "dateModified": "2026-08-02",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/pinnable.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/pinnable.html#breadcrumb" },
-        "keywords": ["Unity 2D", "C#", "Physics", "Arcade", "Spawn director"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/pinnable.html#game",
-        "name": "Pinnable",
-        "description": "A 2D arcade score-attack game: catch marbles from a moving cannon, dodge the pins, and survive a spawn director that ramps up the harder you play.",
-        "url": "https://olivernealdev.itch.io/pinnable",
-        "image": "https://oliverneal.dev/og/pinnable.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2024-03",
-        "genre": ["Arcade", "Casual"],
-        "gamePlatform": "PC",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "codeRepository": "https://github.com/OliverNealDev/Pinnable",
-        "sameAs": [
-          "https://olivernealdev.itch.io/pinnable",
-          "https://github.com/OliverNealDev/Pinnable"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/pinnable.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Pinnable" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinnable, how it works, by Oliver Neal</title>
+<meta name="description" content="How Pinnable works: an arcade game where every new hazard gets an entrance, then turns up more often the better you play.">
+<link rel="canonical" href="https://oliverneal.dev/pinnable.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Pinnable, how it works, by Oliver Neal">
+<meta property="og:description" content="How Pinnable works: an arcade game where every new hazard gets an entrance, then turns up more often the better you play.">
+<meta property="og:url" content="https://oliverneal.dev/pinnable.html">
+<meta property="og:image" content="https://oliverneal.dev/og/pinnable.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/pinnable.html#article","url":"https://oliverneal.dev/pinnable.html","headline":"How Pinnable works","description":"How Pinnable works: an arcade game where every new hazard gets an entrance, then turns up more often the better you play.","image":"https://oliverneal.dev/og/pinnable.jpg","datePublished":"2026-07-09","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/pinnable.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/pinnable.html#breadcrumb"},"keywords":["Unity 2D","C#","Physics","Arcade","Spawn director"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/pinnable.html#game","name":"Pinnable","description":"An arcade game: catch the marbles, dodge the pins, and see how long you last.","url":"https://olivernealdev.itch.io/pinnable","image":"https://oliverneal.dev/og/pinnable.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2024-03","genre":["Arcade","Casual"],"gamePlatform":["PC","Web browser"],"applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/Pinnable","sameAs":["https://olivernealdev.itch.io/pinnable","https://github.com/OliverNealDev/Pinnable"]},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/pinnable.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Pinnable"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero flat">
+<div class="say">
+<h1 class="name">Pinnable</h1>
+<p class="pitch">Catch the marbles, dodge the pins, and see how long you last.</p>
+</div>
+<figure>
+<div class="film" data-film="media/pinnable/play" data-av1="960 1920" data-mp4="960 1920" style="view-transition-name:pinnable"><picture><source type="image/avif" srcset="media/pinnable/play-640.avif 640w, media/pinnable/play-1280.avif 1280w, media/pinnable/play-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 60vw"><img src="media/pinnable/play-1280.jpg" alt="Pinnable being played: a one-eyed bucket on a wheel catching marbles under three moving rows of pins" width="1280" height="720" fetchpriority="high"></picture></div>
+</figure>
+<div class="tag facts">
+<p>The oldest game here, made alone in Unity and released in March 2024. The bucket follows your mouse.</p>
+<p class="links"><a href="https://olivernealdev.itch.io/pinnable">Play in your browser</a><a href="https://github.com/OliverNealDev/Pinnable">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#every-new-hazard-gets-an-entrance">Every new hazard gets an entrance</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<section class="sec" id="every-new-hazard-gets-an-entrance">
+<h2>Every new hazard gets an entrance</h2>
+<div class="body">
+<p>Each pin picks its own kind from a weighted draw. A hazard stays out of the draw until you’ve lasted long enough, then turns up more often the more you score. The first time one is allowed in, its weight jumps so high that it’s all but certain to come next, so new threats arrive one at a time.</p>
+<figure class="code"><figcaption>The red pin’s rule, without its comments, from <a href="https://github.com/OliverNealDev/Pinnable/blob/HEAD/Assets/Scripts/Pin/PinScript.cs">PinScript.cs</a></figcaption><pre><code><span style="--i:0"><b>if</b> (<wbr>PlayerController.<wbr>playercontroller.<wbr>TimeAlive &gt; 40)
+</span><span style="--i:0">{
+</span><span style="--i:1">	RedPinWeight = 1 + (<wbr><b>int</b>)Math.<wbr>Floor(<wbr>Main.<wbr>main.<wbr>Points / 240f);
+</span><span style="--i:0">
+</span><span style="--i:1">	<b>if</b> (<wbr>Main.<wbr>main.<wbr>RedIntroduced == <b>false</b>)
+</span><span style="--i:1">	{
+</span><span style="--i:2">		RedPinWeight = 999999;
+</span><span style="--i:1">	}
+</span><span style="--i:0">}
+</span><span style="--i:0"><b>else</b>
+</span><span style="--i:0">{
+</span><span style="--i:1">	RedPinWeight = 0;
+</span><span style="--i:0">}
+</span></code></pre></figure>
+<p style="margin-top:2em">A homing pin shakes, turns to face you and speeds up all the way in. A drill waits until you’re underneath it.</p>
+</div>
+</section>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Every hazard repeats that block with its own numbers typed in. One table, with an unlock time and a score step for each, would replace all the copies.</p>
+<p>The 999999 is standing in for a rule. The code should just say that this one goes next.</p>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
-
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Solo project</p>
-        <h1>Pinnable</h1>
-        <p class="cs-meta">Mar 2024 · Unity 2D · C# · Released on itch.io</p>
-        <p class="cs-lead">
-          A 2D arcade score-attack game. You steer a metal bucket along the base
-          of the screen with the mouse, catch the marbles fired from a moving
-          cannon, dodge the pins raining down, and push for a high score as the
-          game steadily raises the pressure the longer you last.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://olivernealdev.itch.io/pinnable" target="_blank" rel="noopener">
-            Play on itch.io
-            <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
-          <a class="btn btn-outline" href="https://github.com/OliverNealDev/Pinnable" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <video controls preload="none" poster="media/pinnable/gameplay-poster.webp"
-                 width="1280" height="720"
-                 aria-label="Pinnable gameplay video: catching marbles from the cannon while dodging pins">
-            <source src="media/pinnable/gameplay.webm" type="video/webm">
-          </video>
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Scale</span><span class="fact-v">33 scripts · ~2,400 lines</span></li>
-          <li><span class="fact-k">Board</span><span class="fact-v">64 pins</span></li>
-          <li><span class="fact-k">Power-ups</span><span class="fact-v">3, ten seconds each</span></li>
-          <li><span class="fact-k">Lives</span><span class="fact-v">3</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>One loop that gets harder as you score</h2>
-          <p>
-            Pinnable is a single-screen arcade game with one goal: survive and
-            score for as long as you can. A cannon at the top of the screen fires
-            marbles, you catch them in the bucket to bank points, and a board of
-            pins supplies both the hazards and the opportunities. There is no level
-            select and no story. The whole game is the loop, and the loop is built
-            to grow harder in step with how well you are doing.
-          </p>
-          <p>
-            Underneath, it is a handful of small systems that each do one job: a spawn director that decides <em>what</em> the game
-            throws at you, per-pin behaviour that decides <em>how</em> those hazards
-            move, and a physics catch loop that carries the moment-to-moment feel.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/pinnable/how-to-play-poster.webp"
-                 width="1280" height="720"
-                 aria-label="Pinnable how to play video">
-            <source src="media/pinnable/how-to-play.webm" type="video/webm">
-          </video>
-          <figcaption>The how-to-play screen: catch marbles, avoid pins, keep the run alive.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ SPAWN DIRECTOR ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Difficulty</p>
-          <h2>A weighted spawn director</h2>
-          <p>
-            Difficulty is decided per pin.
-            Each pin rolls its own type from a <strong>weighted random pool</strong>,
-            and those weights are gated two ways: hazardous types stay locked until
-            you pass a survival-time threshold, after which their weight
-            <strong>scales with your score</strong>. The better you play, the more hazards the pool deals.
-          </p>
-          <p>
-            The first time
-            a newly unlocked type is due to appear, its weight is spiked so the
-            introduction is guaranteed, then it settles back to normal scaling. A
-            new threat always announces itself cleanly rather than hiding inside a
-            random roll.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Pinnable/blob/HEAD/Assets/Scripts/Pin/PinScript.cs" target="_blank" rel="noopener">Assets/Scripts/Pin/PinScript.cs</a>
-              <span class="code-note">one hazard's gate, scaling and guaranteed introduction; each type repeats this with its own thresholds</span>
-            </figcaption>
-<pre><code>private void SetPinType()
-{
-
-    if (PlayerController.playercontroller.TimeAlive &gt; 40) // Minimum time to pass before this pin can begin spawning
-    {
-        RedPinWeight = 1 + (int)Math.Floor(Main.main.Points / 240f); // Sets the weight (spawn likelyhood), correlating directly with the player's points
-
-        if (Main.main.RedIntroduced == false) // If the pin hasn't been introduced after it's become allowed to spawn, this runs
-        {
-            RedPinWeight = 999999; // Guarentees the introduction of this pin after the Time Alive exceeds the value
-        }
-    }
-    else
-    {
-        RedPinWeight = 0;
-    }</code></pre>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PIN AI ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Hazards</p>
-          <h2>Pins with behaviour of their own</h2>
-          <p>
-            Some hazards move. Once bumped, <strong>homing pins</strong>
-            turn continuously to face the player and accelerate as they close, so
-            ignoring one becomes a slowly tightening trap. <strong>Drill pins</strong>
-            watch the player's position, charge up when you line up beneath them,
-            then bore downward with an accelerating fall and a slowdown zone that
-            reads as grinding through the floor.
-          </p>
-          <p>
-            Each behaviour is one routine tied to its own animation state.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Pinnable/blob/HEAD/Assets/Scripts/Pin/PinScript.cs" target="_blank" rel="noopener">Assets/Scripts/Pin/PinScript.cs</a>
-              <span class="code-note">the homing pin, from Update(): it shakes through a short wind-up, then turns to face the player every frame while its speed compounds</span>
-            </figcaption>
-<pre><code>if (HomingActivated == true)
-{
-    // ... sound effect omitted
-
-    if (transform.position.y &gt; -1)
-    {
-        anim.SetBool("isActiveHomingRedPin", true);
-        transform.right = PlayerController.playercontroller.PlayerPosition - transform.position;
-    }
-    else
-    {
-        anim.SetBool("isEndingActiveHomingRedPin", true);
-    }
-
-    if (HomingWindup &gt; 0)
-    {
-        HomingWindup -= Time.deltaTime;
-        AppliedJitter = (Vector3)(UnityEngine.Random.insideUnitCircle * 0.06f);
-    }
-    else
-    {
-        transform.Translate((HomingAcceleration * HomingSpeed) * Time.deltaTime, 0, 0);
-        HomingAcceleration *= 1 + Time.deltaTime;
-    }
-}</code></pre>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CATCH LOOP ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Game feel</p>
-          <h2>A physics catch loop, and the feel around it</h2>
-          <p>
-            Marbles are <strong>Rigidbody2D</strong> objects. They launch
-            from the cannon with a velocity biased by both the player's position
-            and the cannon's own lateral movement, arc across the screen, and
-            bounce off the bucket. The fire rate tightens over time, so the screen
-            grows busier the longer you survive.
-          </p>
-          <p>
-            The bucket itself is layered from small effects:
-            velocity-proportional <strong>sway and tilt</strong>, clamped so it
-            never flips; a wheel that rotates with movement; a hull sprite that
-            swaps with the tilt angle; and a cursor-follow drive that scales speed
-            with distance to the pointer. Sitting over all of that are three
-            ten-second <strong>power-ups</strong>, including a zero-gravity mode
-            that rewrites the world's gravity for its duration.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-            <video controls preload="none" poster="media/pinnable/dying-poster.webp"
-                   width="1280" height="720"
-                   aria-label="Pinnable video: losing a run">
-              <source src="media/pinnable/dying.webm" type="video/webm">
-            </video>
-            <figcaption>Three lives, then the run ends and the score is what's left.</figcaption>
-          </figure>
-      </div>
-    </section>
-
-    <!-- ============ HINDSIGHT ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            This is the oldest project here, and the excerpt above shows it.
-            Every hazard type repeats that block with its own numbers typed
-            in. One table of thresholds, an unlock time and a score step for
-            each type, would replace all of the copies with one loop.
-          </p>
-          <p>
-            The guaranteed introduction works by setting a weight to
-            <code>999999</code>, which is a number standing in for a rule. A
-            flag that says "this type goes next" would say what it means. And
-            every pin reaches for <code>Main.main</code> and
-            <code>PlayerController.playercontroller</code> directly, so
-            nothing in the director can be run without the whole game around
-            it.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://olivernealdev.itch.io/pinnable" target="_blank" rel="noopener">
-              Play on itch.io
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-            <a class="btn btn-outline" href="https://github.com/OliverNealDev/Pinnable" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="tank-game.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: 3D Netcode Tank Game
-      </a>
-      <a href="cyber-station.html">
-        Next: Cyber Station
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next ground" data-g="cyber-station">
+<a class="board" href="cyber-station.html" tabindex="-1" aria-hidden="true" data-game="cyber-station" data-film="media/boards/cyber-station" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0.03;view-transition-name:cyber-station"><picture><source type="image/avif" srcset="media/boards/cyber-station-960.avif 960w, media/boards/cyber-station-1600.avif 1600w, media/boards/cyber-station-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/cyber-station-1600.jpg" alt="" width="1600" height="1199" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="cyber-station.html" data-game="cyber-station">Cyber Station</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

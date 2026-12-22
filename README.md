@@ -1,72 +1,47 @@
 # oliverneal.dev
 
-Source for my portfolio site: [oliverneal.dev](https://oliverneal.dev).
+My portfolio: [oliverneal.dev](https://oliverneal.dev).
 
-Static HTML, CSS and vanilla JavaScript. No framework, no build step, no dependencies, nothing to install: what is in this repository is exactly what ships. Deployed straight from `main` by GitHub Pages.
+Plain HTML, CSS and a little JavaScript, served from `main` by GitHub Pages. No framework, and nothing loads from anywhere else except a cookieless visit counter.
 
----
+## Changing a page
 
-## What is here
+The words live in `_src/pages/`, one file per page. Edit one, then:
 
-| Page | Purpose |
+```bash
+python _src/build.py
+```
+
+That writes the finished pages into the root of the repository, along with `sitemap.xml`. It needs Python 3 and Pillow. Don't edit the pages in the root by hand, because the next build replaces them.
+
+| Where | What |
 |---|---|
-| `index.html` | Home: the studio role, selected work, about, log, contact |
-| `cv.html` | The CV. `Oliver_Neal_CV.pdf` is this page printed, so the two cannot drift apart |
-| `cyber-station.html` | Breakdown: Cyber Station, my ExpoTees 2026 award-winning final-year artefact |
-| `tile-turfer.html` | Breakdown: Tile Turfer |
-| `minimalists.html` | Breakdown: Minimalists |
-| `wanted.html` | Breakdown: Wanted |
-| `unicellular.html` | Breakdown: Unicellular |
-| `tank-game.html` | Breakdown: 3D Netcode Tank Game |
-| `pinnable.html` | Breakdown: Pinnable |
-| `space-bar.html` | Breakdown: Space Bar Simulator |
-| `privacy.html` | Privacy notice for the contact form and analytics |
-| `404.html` | Not-found page |
+| `_src/pages/` | The words of each page |
+| `_src/posts.json` | My LinkedIn posts, newest first |
+| `_src/data/` | What search engines are told about each page |
+| `_src/build.py` | Puts it all together |
+| `site.css`, `site.js` | The look, and the films that play as you scroll |
+| `media/` | Films and pictures, each in a few sizes |
+| `llms.txt` | A plain-text summary of the site |
 
-Shared assets: `styles.css`, `main.js`, `fonts/` (the three typefaces, self-hosted), `media/` (screenshots and hover-preview clips per project), `og/` (social preview images).
+## The CV
 
-Discovery files: `sitemap.xml`, `robots.txt` (which welcomes AI crawlers explicitly), `llms.txt` (a curated plain-text summary of the whole site for language models), and `CNAME` for the custom domain.
-
----
-
-## How it is built
-
-- **One stylesheet, one script.** `styles.css` holds the design system (theme tokens, layout, components) and `main.js` handles interaction only: theme toggle, mobile navigation, scroll reveal, video previews on the featured projects, the lightbox, the LinkedIn post viewer, the contact form, code highlighting on the breakdowns, active nav highlighting and cookieless analytics.
-- **Theme without a flash.** A tiny inline script in each `<head>` applies the stored or preferred theme before first paint; `main.js` only flips and persists it afterwards.
-- **Degrades gracefully.** Without JavaScript every section is still there. Reduced-motion visitors get no reveal animation and no video previews; on touch the previews play as a card scrolls into view rather than on hover.
-- **One structured-data graph.** `index.html` carries a single JSON-LD `@graph` with stable `@id`s, and every other page references `#person` and `#website` instead of restating them, so search engines resolve one Oliver Neal across the whole site rather than eleven unconnected copies.
-- **Cache busting.** `styles.css` and `main.js` are referenced with a `?v=` version string so a deploy is picked up immediately rather than being served from a stale cache. See below.
-
----
-
-## Running it locally
-
-Any static file server works:
+`Oliver_Neal_CV.pdf` is `cv.html` printed, so the two always say the same thing. After changing the CV:
 
 ```bash
-python -m http.server 8347
+python _src/cv_pdf.py
 ```
 
-Then open <http://localhost:8347>.
+It needs Playwright and Microsoft Edge.
 
----
-
-## Deploying
-
-Push to `main`. GitHub Pages serves the repository root at the `CNAME` domain.
-
-**After changing `styles.css` or `main.js`, bump the version string** so returning visitors are not served a cached copy against new markup:
+## Looking at it locally
 
 ```bash
-sed -i 's/?v=[0-9-]*/?v=2026-11-10/g' *.html
+python _src/serve.py
 ```
 
-Use the date of the deploy. Both `styles.css?v=` and `main.js?v=` are updated by that one command. It is also worth refreshing the relevant `<lastmod>` entries in `sitemap.xml` when a page's content actually changes.
+Then open <http://127.0.0.1:8347>.
 
----
+## Licences
 
-## Author
-
-**Oliver Neal**, Technical Director at Shiverbug Studios, working in Unity and C#.
-
-[oliverneal.dev](https://oliverneal.dev) · [itch.io](https://olivernealdev.itch.io) · [LinkedIn](https://www.linkedin.com/in/oliverjackneal/) · [GitHub](https://github.com/OliverNealDev)
+The typeface is [Special Gothic](https://github.com/AlistairMcCready/Special-Gothic) by Alistair McCready, under the SIL Open Font License (`fonts/special-gothic-licence.txt`). The words, films and pictures are mine, except the Out of Water films and pictures, which are Shiverbug Studios', and the Space Bar Simulator pictures, which are our team's.

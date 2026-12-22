@@ -1,55 +1,53 @@
 # Oliver Neal
 
-> Technical Director at Shiverbug Studios and games developer specialising in Unity and C#, based in Middlesbrough, North East England. Making games in Unity since 2018, building them consistently since 2023. First Class BSc (Hons) Games Development graduate from Teesside University (July 2026, 80% overall). Winner of Best Games Programming and Development Artefact at ExpoTees 2026. Now Technical Director at Shiverbug Studios, leading the technical side of Out of Water, and studying an MA in Games Design at Teesside (2026 to 2028).
+> Unity and C# programmer, and Technical Director at Shiverbug Studios, based in Middlesbrough, North East England. Writes crowd simulations, enemy AI and player characters. First Class BSc (Hons) Games Development from Teesside University (July 2026, 80% overall). Winner of Best Games Programming and Development Artefact at ExpoTees 2026. Studying an MA in Games Design at Teesside (2026 to 2028) alongside the studio.
 
-Strongest in the systems layer of games: component-driven state machines for players and enemy AI, simulation and tick architecture, multiplayer netcode, and the profiling and optimisation work that keeps a scene inside its frame budget. Nine projects, seven built solo, most of them playable on itch.io with source on GitHub.
+Making games in Unity since 2018, and steadily since 2023. Strongest in state machines for players and enemy AI, simulations that run at more than one speed, splitscreen co-op, and the profiling that keeps a scene inside its frame budget. Nine projects before the studio, seven of them made alone. The solo games have their source on GitHub, and all but the tank game can be played on itch.io.
 
-Tools and workflow: Git and Git LFS, branch workflow and pull request review on a shared team repo, automated testing (Unity Test Framework), Visual Studio, JetBrains Rider.
+Tools: Unity 6, C#, Shader Graph, HLSL, Unreal Engine 5 (Blueprints), Netcode for GameObjects, FMOD, UI Toolkit, Git and Git LFS, Unity Test Framework, Visual Studio, JetBrains Rider.
 
 Contact: oliverjn04@gmail.com
 
-## Portfolio
+## Pages
 
-- [Home](https://oliverneal.dev/): the current role and what was built at the studio, four featured projects and five more, about, skills, a log of LinkedIn posts and contact
-- [CV](https://oliverneal.dev/cv.html): full CV in HTML, with a PDF download at https://oliverneal.dev/Oliver_Neal_CV.pdf
+- [Home](https://oliverneal.dev/): the studio role, the games, a short background and contact
+- [Out of Water](https://oliverneal.dev/out-of-water.html): Oliver's part of the studio's game, with footage from it
+- [CV](https://oliverneal.dev/cv.html): the full CV, also as a PDF at https://oliverneal.dev/Oliver_Neal_CV.pdf
+- [Posts](https://oliverneal.dev/posts.html): studio and project news, as posted on LinkedIn
 
 ## Current role
 
-- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time, on the board, alongside the MA, and the author of most of the studio's code. Leads the technical side of Out of Water, an original IP: a two-player co-op 3D platformer collectathon in Unity 6, played in local splitscreen or online. Covers engineering (the character and enemy framework, online co-op alongside splitscreen, level design tools, UI and performance, on a layered codebase with automated tests), the build (git workflow, pull request review, a tagged playtest build every fortnight, repositories and access), technical planning for the vertical slice, and getting the artists and designers working confidently in Unity and git.
-- Previously Gameplay Programmer (intern) at Shiverbug Studios, 13 July to 18 September 2026, ten weeks, hired for the character and enemy code and finishing as the studio's buildmaster. Built character and enemy gameplay code, the co-op moveset, performance work (quality tiers, LOD and culling, measured with a profiling tool built for the team), splitscreen device routing and cameras, a UI Toolkit front end, a decoupled FMOD audio layer, editor tooling for level designers, and water/caustic/bubble shaders in Shader Graph and custom URP HLSL.
+- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time and on the board. Leads the tech on Out of Water, a two-player co-op 3D platformer in Unity 6, and writes most of the studio's code, alongside one of the founders, on a team of over a dozen. Covers the character and enemy framework, splitscreen and online co-op (in testing), tools, UI and performance; the build (git workflow, pull request review, a tagged playtest build every fortnight); technical planning; and helping artists and designers work in Unity and git.
+- Before that, Gameplay Programmer (internship) at Shiverbug Studios, July to September 2026, ten weeks. Rebuilt both playable characters and the enemies as state machines, built the co-op moves on top, ran the performance pass, and built splitscreen and the front end.
 - Studio team page: https://shiverbugstudios.com/team/oliver-neal.html
 
-## Project breakdowns
+## Games
 
-Deep technical write-ups of how each game actually works.
+Each page explains how the game works, shows real code from it, and says what Oliver would change.
 
-- [Cyber Station](https://oliverneal.dev/cyber-station.html) (Unity 3D, C#, solo, April 2026): neon station management game and final-year project. Placement and construction, a central fixed 10 Hz passenger simulation that routes by lowest estimated total delay (queue wait plus real NavMesh walk time), coordinated staff AI, and a six-factor station rating system. 86 scripts, ~17,000 lines. Scored 90/100 as an artefact and won Best Games Programming and Development Artefact at ExpoTees 2026. Play in the browser, or download for Windows: https://olivernealdev.itch.io/cyber-station Source: https://github.com/OliverNealDev/CyberStation
-- [Minimalists](https://oliverneal.dev/minimalists.html) (Unity 3D, C#, solo, August 2025): node-conquest RTS pared back to essentials, where forces are committed by percentage against six enemy AI personalities, from duels to four-way free-for-alls. Play: https://olivernealdev.itch.io/minimalists Source: https://github.com/OliverNealDev/Minimalists
-- [Wanted](https://oliverneal.dev/wanted.html) (Unity 6, C#, solo, May 2025): top-down stealth survival game built in one week for the Tyne to Game jam. No win condition, only a survival timer. A single detection meter fills at 1.0/s in the open and 0.25/s under foliage, decays only after a 3 second grace, and on a confirmed sighting redirects the closest 10% of officers. Three-state officer AI (patrol, chase, search last known position) on a runtime-baked 2D NavMesh via NavMeshPlus, an escalating force of six patrol cars and twenty-four officers plus helicopter passes and radars, 250 procedurally placed trees with distance-culled 2D shadows. MIT licensed. Play: https://olivernealdev.itch.io/wanted Source: https://github.com/OliverNealDev/Wanted
-- [Unicellular](https://oliverneal.dev/unicellular.html) (Unity, C#, solo, February 2025): idle simulation holding thousands of FSM-driven organisms in one scene via a decoupled multi-rate tick and time-sliced proximity AI, stress-tested at 1,000 and 10,000 entities. Play: https://olivernealdev.itch.io/unicellular Source: https://github.com/OliverNealDev/Unicellular
-- [Tile Turfer](https://oliverneal.dev/tile-turfer.html) (Unity 2D, C#, solo, January 2026): Splatoon-style turf-war shooter. Procedural cave generation, runtime 2D NavMesh baking, and a single territory percentage that drives difficulty, fire rate and enemy AI together. Play: https://olivernealdev.itch.io/tile-turfer Source: https://github.com/OliverNealDev/TileTurfer
-- [Space Bar Simulator](https://oliverneal.dev/space-bar.html) (Unreal Engine 5, Blueprints, team of ten, January 2026): retro-futurist first-person bar simulator. Oliver's contribution: the player controller on Enhanced Input, a component-based interaction system behind a Blueprint interface, camera-blended interactive stations and the UI computer terminal. The team's repository is private; source on request.
-- [3D Netcode Tank Game](https://oliverneal.dev/tank-game.html) (Unity 6, C#, solo, February 2025): multiplayer tank shooter prototype on Unity Netcode for GameObjects, with a 64-ray hitscan resolved on the server, a decoupled turret aiming rig, Relay-hosted sessions and cloud authentication. Source: https://github.com/OliverNealDev/NetcodeTankGame
-- [Pinnable](https://oliverneal.dev/pinnable.html) (Unity 2D, C#, solo, March 2024): arcade score-attack catch game with a weighted spawn director, homing and drilling pin behaviours and a physics-driven catch loop. Play: https://olivernealdev.itch.io/pinnable Source: https://github.com/OliverNealDev/Pinnable
-
-## Other projects
-
-- Candy Corporate (team, April 2024): 2D top-down extraction game inspired by Lethal Company. Oliver's contribution: level design, tile creation and pixel art integration. Play: https://jurgenwithwings.itch.io/candycorporate
+- [Cyber Station](https://oliverneal.dev/cyber-station.html) (Unity, C#, solo, April 2026): design and run a neon railway station. Each passenger compares machines in seconds, adding the wait in the queue to the real walk, and one manager decides for the whole crowd ten times a second. Six ratings average into a star rating that sets how full the trains run. Final-year project, 90 out of 100, and winner of Best Games Programming and Development Artefact at ExpoTees 2026. Play: https://olivernealdev.itch.io/cyber-station Source: https://github.com/OliverNealDev/CyberStation
+- [Minimalists](https://oliverneal.dev/minimalists.html) (Unity, C#, solo, August 2025): a strategy game about taking buildings and holding on to them. Six computer opponents written six different ways, three of which play in the released levels. Play: https://olivernealdev.itch.io/minimalists Source: https://github.com/OliverNealDev/Minimalists
+- [Wanted](https://oliverneal.dev/wanted.html) (Unity 6, C#, solo, May 2025): a top-down stealth game made in one week for the Tyne to Game jam. The police share one detection meter, which fills in one second in the open and four under cover. Play: https://olivernealdev.itch.io/wanted Source: https://github.com/OliverNealDev/Wanted
+- [Unicellular](https://oliverneal.dev/unicellular.html) (Unity, C#, solo, February 2025): an idle game about a growing colony, tested with ten thousand cells run by one manager at three different speeds. Play: https://olivernealdev.itch.io/unicellular Source: https://github.com/OliverNealDev/Unicellular
+- [Tile Turfer](https://oliverneal.dev/tile-turfer.html) (Unity 6, C#, solo, January 2026): a shooter about painting the floor, where the share of the floor you hold sets how fast both sides shoot. A new cave is generated every time. Play: https://olivernealdev.itch.io/tile-turfer Source: https://github.com/OliverNealDev/TileTurfer
+- [3D Netcode Tank Game](https://oliverneal.dev/tank-game.html) (Unity 6, C#, solo, February 2025): a two-player online tank game made to learn networking. The server fires every shot and decides every hit. Source: https://github.com/OliverNealDev/NetcodeTankGame
+- [Space Bar Simulator](https://oliverneal.dev/space-bar.html) (Unreal Engine 5, Blueprints, team of ten, January 2026): a diner on an asteroid. Oliver built the player, the interaction system every prop uses, and the stations that borrow the camera. The source belongs to the team and is private.
+- [Pinnable](https://oliverneal.dev/pinnable.html) (Unity, C#, solo, March 2024): an arcade game where every new hazard gets an entrance, then turns up more often the better you play. Play: https://olivernealdev.itch.io/pinnable Source: https://github.com/OliverNealDev/Pinnable
+- Candy Corporate (Unity, small team, April 2024): an extraction game. Oliver designed the levels and put the pixel art in. Play: https://jurgenwithwings.itch.io/candycorporate
 
 ## Education
 
-- MA Games Design (with Advanced Practice), Teesside University. September 2026 to 2028, in progress.
-- BSc (Hons) Games Development, Teesside University. Graduated July 2026, First Class Honours, 80% overall. Final-year project 84%, artefact 90.
-- FdSc Games Technologies, Newcastle College University Centre. Graduated July 2025, 2:1 (Year 1 Distinction, Year 2 Merit).
-- BTEC Level 3 National Foundation Diploma in Creative Digital Media Production, Newcastle College. Awarded June 2023, Distinction.
+- MA Games Design (with Advanced Practice), Teesside University, 2026 to 2028, in progress
+- BSc (Hons) Games Development, Teesside University, July 2026, First Class, 80% overall
+- FdSc Games Technologies, Newcastle College University Centre, July 2025, 2:1
+- BTEC Level 3 National Foundation Diploma in Creative Digital Media Production, Newcastle College, June 2023, Distinction
 
 ## Elsewhere
 
-- [GitHub](https://github.com/OliverNealDev)
-- [LinkedIn](https://www.linkedin.com/in/oliverjackneal/)
-- [itch.io](https://olivernealdev.itch.io)
-- [X](https://x.com/OliverNealDev)
-- [YouTube](https://www.youtube.com/@OliverNealDev)
-- [Bluesky](https://bsky.app/profile/olivernealdev.bsky.social)
-- [Instagram](https://www.instagram.com/oliverneal04/)
-- Email: oliverjn04@gmail.com
+- GitHub: https://github.com/OliverNealDev
+- LinkedIn: https://www.linkedin.com/in/oliverjackneal/
+- itch.io: https://olivernealdev.itch.io
+- YouTube: https://www.youtube.com/@OliverNealDev
+- X: https://x.com/OliverNealDev
+- Bluesky: https://bsky.app/profile/olivernealdev.bsky.social
+- Instagram: https://www.instagram.com/oliverneal04/

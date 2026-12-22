@@ -1,0 +1,51 @@
+title: Pinnable, how it works, by Oliver Neal
+description: How Pinnable works: an arcade game where every new hazard gets an entrance, then turns up more often the better you play.
+og: pinnable
+data: pinnable
+---
+<section class="hero flat">
+<div class="say">
+<h1 class="name">Pinnable</h1>
+<p class="pitch">Catch the marbles, dodge the pins, and see how long you last.</p>
+</div>
+<figure>
+{{film pinnable/play | Pinnable being played: a one-eyed bucket on a wheel catching marbles under three moving rows of pins | (max-width: 899px) 100vw, 60vw | as pinnable | first}}
+</figure>
+<div class="tag facts">
+<p>The oldest game here, made alone in Unity and released in March 2024. The bucket follows your mouse.</p>
+<p class="links">{{links pinnable}}</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Every new hazard gets an entrance</h2>
+<div class="body">
+<p>Each pin picks its own kind from a weighted draw. A hazard stays out of the draw until you’ve lasted long enough, then turns up more often the more you score. The first time one is allowed in, its weight jumps so high that it’s all but certain to come next, so new threats arrive one at a time.</p>
+{{code Pinnable Assets/Scripts/Pin/PinScript.cs | The red pin’s rule, without its comments, from}}
+if (PlayerController.playercontroller.TimeAlive > 40)
+{
+    RedPinWeight = 1 + (int)Math.Floor(Main.main.Points / 240f);
+
+    if (Main.main.RedIntroduced == false)
+    {
+        RedPinWeight = 999999;
+    }
+}
+else
+{
+    RedPinWeight = 0;
+}
+{{end}}
+<p style="margin-top:2em">A homing pin shakes, turns to face you and speeds up all the way in. A drill waits until you’re underneath it.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Every hazard repeats that block with its own numbers typed in. One table, with an unlock time and a score step for each, would replace all the copies.</p>
+<p>The 999999 is standing in for a rule. The code should just say that this one goes next.</p>
+</div>
+</section>
+
+{{next cyber-station}}

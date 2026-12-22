@@ -1,0 +1,68 @@
+title: Minimalists, how it works, by Oliver Neal
+description: How Minimalists works: a strategy game about taking buildings, with computer opponents written six different ways.
+og: minimalists
+data: minimalists
+---
+<section class="hero">
+<div class="say">
+<h1 class="name">Minimalists</h1>
+<p class="pitch">A strategy game about taking buildings and holding on to them.</p>
+</div>
+{{board minimalists first}}
+<div class="tag facts">
+<p>Made alone in Unity and released in August 2025.</p>
+<p class="links">{{links minimalists}}</p>
+</div>
+</section>
+
+<figure class="main-film whole">
+{{film minimalists/match | Minimalists from the player’s seat: blue, orange, green and pink taking buildings from each other, with the share to send set down the side | 100vw}}
+<figcaption>Gridlock, the four-way level, from the player’s seat, with a script playing blue. Orange scores every move, green saves up to hit one building from several sides, and pink watches whether it’s winning.</figcaption>
+</figure>
+
+<section class="sec">
+<h2>How many, and where</h2>
+<div class="body">
+<p>You hold buildings, and every building holds units. Click one of yours, click one you want, and a share of the units sets off: a quarter, half, three quarters or all of them. Sending everything takes ground faster and leaves an empty building behind.</p>
+<p>Houses make more units, turrets guard the ground around them, and helipads, marked H, send units over by air, where turrets can’t hit them. Units are also what you pay with: spend some of a building’s own to upgrade it, or to turn it into another kind. The last side holding a building wins.</p>
+<p>There’s no fog, so you can see every building and every unit on the move. What you can’t see is how many units an opponent is keeping inside.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Six opponents, written six ways</h2>
+<div class="body">
+<p>One works down a list: defend, upgrade, convert, attack. One scores every move open to it and takes the best. One saves its strength until it can hit a single building from several sides at once. One plays for the economy and expands early. One watches whether it’s winning or losing and changes how it plays. One sorts its own buildings into front line, support and economy.</p>
+<p>The one you’ll meet most is the one that watches whether it’s winning. It adds up its units and twenty seconds’ worth of what it makes, and compares that with its strongest rival. It has to be 40% ahead before it calls itself winning.</p>
+{{code Minimalists Assets/Scripts/AIManager6.cs | Winning, losing or even, against the strongest rival (<code>opponentNodes</code>), from}}
+// Calculate power scores based on unit count and production rate.
+float myPower = myNodes.Sum(n => n.UnitCount) + (myNodes.Sum(n => n.currentConstructData.unitsPerSecond) * 20);
+float opponentPower = opponentNodes.Sum(n => n.UnitCount) + (opponentNodes.Sum(n => n.currentConstructData.unitsPerSecond) * 20);
+
+if (myPower > opponentPower * 1.4f)
+{
+    currentMomentum = GameMomentum.Winning;
+}
+else if (opponentPower > myPower * 1.4f)
+{
+    currentMomentum = GameMomentum.Losing;
+}
+else
+{
+    currentMomentum = GameMomentum.Even;
+}
+{{end}}
+<p style="margin-top:2em">Winning, it attacks on a smaller margin. Losing, it pulls its units together and rebuilds. It plays in nearly every level, and on the four-way map, Gridlock, two more join it: the scorer, and the one that attacks from several sides.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>The six opponents are six separate scripts that each read the map for themselves, so the same search is written six times. I’d share it, and leave each one only the part that makes it different.</p>
+<p>Only three of the six play against you in the released levels. I’d give each of the others a map that suits it.</p>
+<p>You send units in quarters, and can’t see how many an opponent is keeping inside. The opponents can send an exact number, and they know yours. I’d hold them to the same rules.</p>
+</div>
+</section>
+
+{{next wanted}}

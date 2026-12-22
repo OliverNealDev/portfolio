@@ -1,0 +1,96 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "TechArticle",
+   "@id": "https://oliverneal.dev/wanted.html#article",
+   "url": "https://oliverneal.dev/wanted.html",
+   "headline": "How Wanted works",
+   "description": "{{description}}",
+   "image": "https://oliverneal.dev/og/wanted.jpg",
+   "datePublished": "2026-08-05",
+   "dateModified": "{{today}}",
+   "inLanguage": "en-GB",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "publisher": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "isPartOf": {
+    "@id": "https://oliverneal.dev/#website"
+   },
+   "about": {
+    "@id": "https://oliverneal.dev/wanted.html#game"
+   },
+   "breadcrumb": {
+    "@id": "https://oliverneal.dev/wanted.html#breadcrumb"
+   },
+   "keywords": [
+    "Unity 6",
+    "C#",
+    "Stealth AI",
+    "Finite state machines",
+    "Procedural generation",
+    "NavMesh",
+    "Game jam"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "@id": "https://oliverneal.dev/wanted.html#game",
+   "name": "Wanted",
+   "description": "A top-down stealth survival game made in a week. You cannot fight and you cannot win; you can only last longer.",
+   "url": "https://olivernealdev.itch.io/wanted",
+   "image": "https://oliverneal.dev/og/wanted.jpg",
+   "author": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "creator": {
+    "@id": "https://oliverneal.dev/#person"
+   },
+   "datePublished": "2025-05",
+   "genre": [
+    "Stealth",
+    "Survival",
+    "Action"
+   ],
+   "gamePlatform": [
+    "PC",
+    "Web browser"
+   ],
+   "playMode": "SinglePlayer",
+   "applicationCategory": "GameApplication",
+   "inLanguage": "en",
+   "license": "https://opensource.org/licenses/MIT",
+   "codeRepository": "https://github.com/OliverNealDev/Wanted",
+   "sameAs": [
+    "https://olivernealdev.itch.io/wanted",
+    "https://github.com/OliverNealDev/Wanted"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://oliverneal.dev/wanted.html#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://oliverneal.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Games",
+     "item": "https://oliverneal.dev/#work"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Wanted"
+    }
+   ]
+  }
+ ]
+}

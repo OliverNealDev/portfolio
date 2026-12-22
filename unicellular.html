@@ -1,499 +1,110 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="unicellular">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Unicellular · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Unicellular simulates thousands of FSM-driven organisms in Unity: multi-rate tick and time-sliced AI, stress-tested to 10,000 entities. Solo project.">
-  <link rel="canonical" href="https://oliverneal.dev/unicellular.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Unicellular · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="Keeping thousands of FSM driven organisms simulating smoothly in a single Unity scene, in an idle sim built solo by Oliver Neal.">
-  <meta property="og:url" content="https://oliverneal.dev/unicellular.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/unicellular.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Unicellular: thousands of glowing single celled organisms drifting across a dark field">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Unicellular · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="Keeping thousands of FSM driven organisms simulating smoothly in a single Unity scene, in an idle sim built solo by Oliver Neal.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/unicellular.jpg">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/unicellular.html#article",
-        "url": "https://oliverneal.dev/unicellular.html",
-        "headline": "Unicellular · Project Breakdown",
-        "description": "How Unicellular keeps thousands of FSM driven organisms simulating smoothly in Unity: a decoupled multi-rate tick and time-sliced proximity AI, with stress tests at 1,000 and 10,000 entities.",
-        "image": "https://oliverneal.dev/og/unicellular.jpg",
-        "datePublished": "2025-02-08",
-        "dateModified": "2026-11-09",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/unicellular.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/unicellular.html#breadcrumb" },
-        "keywords": ["Unity", "C#", "Finite state machines", "Performance optimisation", "Simulation"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/unicellular.html#game",
-        "name": "Unicellular",
-        "description": "An idle simulation stress-tested to 10,000 entities at once, kept smooth by finite state machines, a multi-rate tick and time-sliced proximity AI inside Unity's GameObject workflow.",
-        "url": "https://olivernealdev.itch.io/unicellular",
-        "image": "https://oliverneal.dev/og/unicellular.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2025-02",
-        "genre": ["Idle", "Simulation"],
-        "gamePlatform": "PC",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "codeRepository": "https://github.com/OliverNealDev/Unicellular",
-        "sameAs": [
-          "https://olivernealdev.itch.io/unicellular",
-          "https://github.com/OliverNealDev/Unicellular"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/unicellular.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Unicellular" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unicellular, how it works, by Oliver Neal</title>
+<meta name="description" content="How Unicellular keeps ten thousand cells moving: one manager that decides for all of them, and a search for neighbours done 150 cells at a time.">
+<link rel="canonical" href="https://oliverneal.dev/unicellular.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Unicellular, how it works, by Oliver Neal">
+<meta property="og:description" content="How Unicellular keeps ten thousand cells moving: one manager that decides for all of them, and a search for neighbours done 150 cells at a time.">
+<meta property="og:url" content="https://oliverneal.dev/unicellular.html">
+<meta property="og:image" content="https://oliverneal.dev/og/unicellular.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/unicellular.html#article","url":"https://oliverneal.dev/unicellular.html","headline":"How Unicellular works","description":"How Unicellular keeps ten thousand cells moving: one manager that decides for all of them, and a search for neighbours done 150 cells at a time.","image":"https://oliverneal.dev/og/unicellular.jpg","datePublished":"2025-02-08","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/unicellular.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/unicellular.html#breadcrumb"},"keywords":["Unity","C#","Finite state machines","Performance optimisation","Simulation"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/unicellular.html#game","name":"Unicellular","description":"An idle game about a growing colony of cells, stress-tested with ten thousand of them at once.","url":"https://olivernealdev.itch.io/unicellular","image":"https://oliverneal.dev/og/unicellular.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2025-02","genre":["Idle","Simulation"],"gamePlatform":["PC","Web browser"],"applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/Unicellular","sameAs":["https://olivernealdev.itch.io/unicellular","https://github.com/OliverNealDev/Unicellular"]},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/unicellular.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Unicellular"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say">
+<h1 class="name">Unicellular</h1>
+<p class="pitch">An idle game about a growing colony, stress-tested with ten thousand cells.</p>
+</div>
+<div class="board" data-film="media/boards/unicellular" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:unicellular"><picture><source type="image/avif" srcset="media/boards/unicellular-960.avif 960w, media/boards/unicellular-1600.avif 1600w, media/boards/unicellular-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/unicellular-1600.jpg" alt="Unicellular from above: glowing cells with little faces, drifting and fighting in the dark" width="1600" height="1151" fetchpriority="high"></picture></div>
+<div class="tag facts">
+<p>Made alone in Unity and released in February 2025.</p>
+<p class="links"><a href="https://olivernealdev.itch.io/unicellular">Play in your browser</a><a href="https://github.com/OliverNealDev/Unicellular">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#ten-thousand-cells-one-loop">Ten thousand cells, one loop</a><a href="#what-each-cell-does">What each cell does</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<figure class="main-film whole">
+<div class="film" data-film="media/unicellular/colony" data-av1="960 1600 2560" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/unicellular/colony-640.avif 640w, media/unicellular/colony-1280.avif 1280w, media/unicellular/colony-1920.avif 1920w, media/unicellular/colony-2560.avif 2560w" sizes="100vw"><img src="media/unicellular/colony-1280.jpg" alt="The whole colony in Unicellular, thousands of specks of colour each holding their own ground, and then a few of them close enough to see their faces" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>Between nine and ten thousand cells, with the game’s population limits raised for the test, and then a handful of them up close.</figcaption>
+</figure>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="ten-thousand-cells-one-loop">
+<h2>Ten thousand cells, one loop</h2>
+<div class="body">
+<p>The game rewards you for having more cells, so each one has to be cheap. One manager works through all of them, instead of every cell running its own update.</p>
+<p>Not everything needs doing at the same speed. Each cell acts on its decision twenty times a second. Breeding and levelling up are checked every two seconds. The expensive question, what’s near me, is asked for 150 cells at a time, picking up where it left off, so ten thousand cells take a little over a second to get round.</p>
+<p>In the ten-thousand test the counter reads around 90 frames a second. That was in the Unity editor, on a Ryzen 7 7800X3D and an RTX 4070.</p>
+<figure class="code"><figcaption>Taking the next 150 cells, from <a href="https://github.com/OliverNealDev/Unicellular/blob/HEAD/Assets/Scripts/Managers/UnicellManager/EntityManager.cs">EntityManager.cs</a></figcaption><pre><code><span style="--i:0"><b>int</b> endIndex = Mathf.<wbr>Min(<wbr>currentIndex + ProximityBatchSize, unicellList.<wbr>Count);
+</span><span style="--i:0">
+</span><span style="--i:0"><b>for</b> (<wbr><b>int</b> i = currentIndex; i &lt; endIndex; i++)
+</span><span style="--i:0">{
+</span><span style="--i:1">	Unicell unicell = unicellList[i];
+</span><span style="--i:0">
+</span><span style="--i:1">	<i>// ...</i>
+</span><span style="--i:0">
+</span><span style="--i:1">	DecideUnicellState(<wbr>unicell);
+</span><span style="--i:0">}
+</span><span style="--i:0">
+</span><span style="--i:0"><i>// Updates current index</i>
+</span><span style="--i:0">currentIndex = endIndex;
+</span><span style="--i:0">
+</span><span style="--i:0"><i>// ... and back to the start at the end of the list</i>
+</span></code></pre></figure>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
+<section class="sec" id="what-each-cell-does">
+<h2>What each cell does</h2>
+<div class="body">
+<p>A cell is only ever doing one of a few things: resting, looking for food, fighting or breeding. If something is in range it fights. If it’s hurt it rests. Otherwise it goes looking for food. Breeding runs on a timer of its own, and only while its colour is below the number you’ve bought.</p>
+<figure>
+<div class="film" data-film="media/unicellular/close" data-av1="960 1600" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/unicellular/close-640.avif 640w, media/unicellular/close-1280.avif 1280w, media/unicellular/close-1920.avif 1920w" sizes="(max-width: 899px) 178vw, 64vw"><img src="media/unicellular/close-1280.jpg" alt="A few cells close up, meeting and fighting" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>Up close. A cell fights anything in reach except its parent and its own young.</figcaption>
+</figure>
+</div>
+</section>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>I’d build it on Unity’s Entity Component System. Most of what’s above works around the cost of ten thousand separate game objects. The search for neighbours would go first, because it’s the part I already had to ration. It leans on Unity’s 2D physics today, and there it would need a grid of its own.</p>
+<p>Until then there’s a smaller fix. The search makes a new array for every cell it looks around, and it could reuse one.</p>
+<p>Running away is written but switched off, so a cell with a neighbour in range always fights. I’d bring it back.</p>
+</div>
+</section>
 
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Solo project</p>
-        <h1>Unicellular</h1>
-        <p class="cs-meta">Feb 2025 · Unity · C# · Released on itch.io</p>
-        <p class="cs-lead">
-          An idle simulation built around sheer entity count: thousands of
-          single celled organisms wandering, interacting and multiplying,
-          kept smooth by a 20&nbsp;Hz behaviour tick, a 0.5&nbsp;Hz bookkeeping tick and proximity checks swept about 150 cells at a time.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://olivernealdev.itch.io/unicellular" target="_blank" rel="noopener">
-            Play on itch.io
-            <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
-          <!-- The repo is the rebuilt game this write-up is about. It was once
-               named UnicellularRebuiltECS after the idea the rebuild borrowed,
-               but it is GameObjects, not ECS. -->
-          <a class="btn btn-outline" href="https://github.com/OliverNealDev/Unicellular" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <video controls preload="none" poster="media/unicellular/10k-entities-poster.webp"
-                 width="1280" height="720"
-                 aria-label="Unicellular stress test video: ten thousand entities simulating at once">
-            <source src="media/unicellular/10k-entities.webm" type="video/webm">
-          </video>
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Stress test</span><span class="fact-v">10,000 cells</span></li>
-          <li><span class="fact-k">Behaviour tick</span><span class="fact-v">20 Hz</span></li>
-          <li><span class="fact-k">Bookkeeping tick</span><span class="fact-v">0.5 Hz</span></li>
-          <li><span class="fact-k">Proximity pass</span><span class="fact-v">~150 cells</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>An idle game built to scale</h2>
-          <p>
-            Unicellular is an idle sim: you spend currency to buy unicells, they
-            drift around a petri dish living their tiny lives, and the colony's
-            activity feeds the economy back to you. The design means the player
-            is <strong>directly incentivised to push the entity count up</strong>,
-            so each cell has to stay cheap to simulate or the game's own core
-            loop kills its framerate.
-          </p>
-          <p>
-            Behaviour is driven by lightweight finite state machines, and the saving comes from <em>when</em> work runs:
-            instead of every cell thinking every frame, the simulation is split
-            across several tick rates and the expensive proximity checks are spread
-            out a batch at a time, all inside Unity's standard GameObject workflow.
-            This is the second build of the game: I restarted it around one
-            manager that drives every cell, an idea borrowed from ECS, once the
-            first version's per cell updates ran out of room.
-          </p>
-          <p>
-            On top of the simulation sits a full idle-game economy: seven species
-            of cell, layered upgrades, rare Elder and Shiny variants, a per-species
-            "Souls" prestige currency, and JSON saves so a colony survives between
-            sessions.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/unicellular/buying-unicells-poster.webp"
-                 width="1280" height="720"
-                 aria-label="Unicellular gameplay video: purchasing unicells and adding them to the colony">
-            <source src="media/unicellular/buying-unicells.webm" type="video/webm">
-          </video>
-          <figcaption>The core loop: buy cells, grow the colony, earn faster.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ FSM ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Behaviour</p>
-          <h2>One FSM per cell</h2>
-          <p>
-            Every unicell runs a small <strong>finite state machine</strong>,
-            moving between states such as <code>Idle</code>,
-            <code>Hungry</code>, <code>Fighting</code>, <code>Fleeing</code>
-            and <code>Reproducing</code>. Each state is tiny and each
-            transition is explicit, so the cost of a cell "thinking" stays
-            roughly constant however big the colony gets.
-          </p>
-          <p>
-            With thousands of these running side by side, the dish looks busy
-            without any one cell doing anything complicated. The decision
-            itself is a few lines:
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Unicellular/blob/HEAD/Assets/Scripts/Managers/UnicellManager/EntityManager.cs" target="_blank" rel="noopener">Assets/Scripts/Managers/UnicellManager/EntityManager.cs</a>
-              <span class="code-note">a neighbour in range means fight; otherwise heal if hurt, and look for food if not</span>
-            </figcaption>
-<pre><code>void DecideUnicellState(Unicell unicell)
-{
-    // Fight, Idle, Flee, Hungry, Reproduce
-
-    if (unicell.NearestUnicell != null)
-    {
-        if (/*unicell.CurrentHealth &lt; unicell.MaxHealth / 5f*/ false)
-        {
-            ChangeState(unicell, UnicellState.Fleeing); // Shows a fear of death from Unicells, even if inevitable it would still make them feel more sentient and convincing
-        }
-        else
-        {
-            ChangeState(unicell, UnicellState.Fighting); 
-        }
-    }
-    else
-    {
-        if (unicell.CurrentHealth &lt; unicell.MaxHealth)
-        {
-            ChangeState(unicell, UnicellState.Idle); // Idle regenerates health
-        }
-        else
-        {
-            ChangeState(unicell, UnicellState.Hungry); // Default behaviour
-        }
-    }
-}</code></pre>
-          </figure>
-
-          <p>
-            The excerpt also shows something the list of states hides.
-            <code>Fleeing</code> still has its own state code, but the health
-            check that chooses it is switched off, so a cell with a neighbour
-            in range always fights.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/unicellular/unicell-interaction-poster.webp"
-                 width="1280" height="720"
-                 aria-label="Unicellular video: two unicells meeting and interacting">
-            <source src="media/unicellular/unicell-interaction.webm" type="video/webm">
-          </video>
-          <figcaption>Cells interacting; each side of the exchange is a state transition.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ PERFORMANCE ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Performance</p>
-          <h2>Stress tested at 1,000 and 10,000</h2>
-          <p>
-            The recordings below are the two benchmark scenes: a thousand cells,
-            then <strong>ten thousand at once</strong>, where the counter in the
-            second clip is still reading around <strong>90 FPS</strong>. Both
-            were recorded in the Unity editor, not a build, on a Ryzen 7 7800X3D
-            with an RTX 4070 and 32 GB of RAM. That
-            headroom is what lets the idle economy keep rewarding a bigger colony
-            without the framerate collapsing.
-          </p>
-          <p>The main levers:</p>
-          <ul>
-            <li><strong>A decoupled, multi-rate loop.</strong> Core behaviour ticks at 20&nbsp;Hz, slower bookkeeping like population and levelling runs at 0.5&nbsp;Hz, and physics work sits in its own pass, so nothing runs more often than it needs to.</li>
-            <li><strong>Time-sliced proximity AI.</strong> The expensive "what is near me" queries are the bottleneck, so they are amortised across frames: roughly 150 cells are processed per pass, carrying an index forward until the whole colony has been swept.</li>
-            <li><strong>One manager, not thousands of updates.</strong> A single simulation manager iterates the cell and food lists directly instead of every cell running its own per-frame update.</li>
-          </ul>
-
-          <p>
-            The two rates are just two independent accumulators, and the slicing
-            falls out of one flag. When the slow tick fires it clears
-            <code>isProximityUpdateComplete</code> and starts a batch; every
-            <code>FixedUpdate</code> after that continues the sweep until the
-            colony has been covered, so the cost of a proximity pass is spread
-            over however many frames it needs rather than landing in one.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Unicellular/blob/HEAD/Assets/Scripts/Managers/UnicellManager/EntityManager.cs" target="_blank" rel="noopener">Assets/Scripts/Managers/UnicellManager/EntityManager.cs</a>
-              <span class="code-note">the fast tick, the slow tick, and the sweep continuing across frames</span>
-            </figcaption>
-<pre><code>void Update()
-{
-    LogicUpdateTimer += Time.deltaTime;
-    if (LogicUpdateTimer &gt; LogicUpdateTimerThreshold)
-    {
-        LogicUpdateTimer -= LogicUpdateTimerThreshold;
-        LogicUpdate();
-    }
-
-    SlowLogicUpdateTimer += Time.deltaTime;
-    if (SlowLogicUpdateTimer &gt; SlowLogicUpdateTimerThreshold)
-    {
-        SlowLogicUpdateTimer -= SlowLogicUpdateTimerThreshold;
-        isProximityUpdateComplete = false;
-        ProximityBatchUpdate();
-        SlowLogicUpdate();
-
-        CheckUnicellsForHunger();
-    }
-}
-void FixedUpdate()
-{
-    if (!isProximityUpdateComplete)
-    {
-        ProximityBatchUpdate();
-    }
-
-    // ... per-cell movement omitted
-}</code></pre>
-          </figure>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Unicellular/blob/HEAD/Assets/Scripts/Managers/UnicellManager/EntityManager.cs" target="_blank" rel="noopener">Assets/Scripts/Managers/UnicellManager/EntityManager.cs</a>
-              <span class="code-note">one batch: a carried index, capped at the end of the list, and the flag that ends the sweep</span>
-            </figcaption>
-<pre><code>void ProximityBatchUpdate()
-{
-    // Determines end index for this batch
-    int endIndex = Mathf.Min(currentIndex + ProximityBatchSize, unicellList.Count);
-
-    // Updates the batch of unicells
-    for (int i = currentIndex; i &lt; endIndex; i++)
-    {
-        Unicell unicell = unicellList[i];
-
-        // ... growth omitted
-
-        if (unicell.CurrentState == UnicellState.Hungry)
-        {
-            Food NewNearestFood = FindNearestFood(unicell, unicell.ProximityRadius);
-            // ... keep it if it is new
-        }
-
-        Unicell NewNearestUnicell = FindNearestUnicell(unicell, unicellList[i].ProximityRadius);
-        // ... keep it if it is new
-
-        DecideUnicellState(unicell);
-    }
-
-    // Updates current index
-    currentIndex = endIndex;
-
-    // Resets current index if it reaches the end of the list
-    if (currentIndex &gt;= unicellList.Count)
-    {
-        currentIndex = 0;
-        isProximityUpdateComplete = true;
-    }
-}</code></pre>
-          </figure>
-          <p>
-            The two <code>FindNearest</code> calls do not loop over every
-            other cell. Each asks <code>Physics2D.OverlapCircleAll</code> for
-            the colliders inside that cell's own radius, so the physics
-            engine's broadphase does the spatial work, and the batch decides
-            how many of those queries a frame pays for.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-            <video controls preload="none" poster="media/unicellular/1000-entities-poster.webp"
-                   width="1280" height="720"
-                   aria-label="Unicellular stress test video with one thousand entities">
-              <source src="media/unicellular/1000-entities.webm" type="video/webm">
-            </video>
-            <figcaption>The smaller benchmark: 1,000 entities. The ten thousand run is the clip at the top of this page.</figcaption>
-          </figure>
-      </div>
-    </section>
-
-    <!-- ============ WHAT I'D REBUILD ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            Everything above keeps a GameObject workflow fast by working around
-            its costs: batching the ticks, slicing the proximity queries,
-            collapsing thousands of updates into one manager. Those are the right
-            moves inside that architecture, but they are still workarounds.
-          </p>
-          <p>
-            If I built this again I would use
-            <strong>Unity's Entity Component System</strong> instead. Laying the
-            data out contiguously and letting jobs run over it is the thing this
-            simulation actually wants, and it should take the entity ceiling
-            well past ten thousand rather than making ten thousand survivable.
-            I would learn ECS properly rather than reaching for it as a label,
-            and I would <strong>start from the profiler rather than the
-            rewrite</strong>: the proximity sweep is the measured bottleneck, so
-            that is the system that earns the change first.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://olivernealdev.itch.io/unicellular" target="_blank" rel="noopener">
-              Play on itch.io
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-            <!-- The repo is the rebuilt game this write-up is about. It was once
-                 named UnicellularRebuiltECS after the idea the rebuild borrowed,
-                 but it is GameObjects, not ECS. -->
-            <a class="btn btn-outline" href="https://github.com/OliverNealDev/Unicellular" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="wanted.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Wanted
-      </a>
-      <a href="tile-turfer.html">
-        Next: Tile Turfer
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next ground" data-g="tile-turfer">
+<a class="board" href="tile-turfer.html" tabindex="-1" aria-hidden="true" data-game="tile-turfer" data-film="media/boards/tile-turfer" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:tile-turfer"><picture><source type="image/avif" srcset="media/boards/tile-turfer-960.avif 960w, media/boards/tile-turfer-1600.avif 1600w, media/boards/tile-turfer-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/tile-turfer-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="tile-turfer.html" data-game="tile-turfer">Tile Turfer</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

@@ -1,0 +1,80 @@
+title: Out of Water, my part of it, by Oliver Neal
+description: A two-player co-op 3D platformer in development at Shiverbug Studios. I built the characters, the co-op moves, the enemies and the splitscreen, and I lead the tech.
+og: out-of-water
+data: out-of-water
+parts: no
+---
+<section class="hero flat">
+<div class="say">
+<h1 class="name">Out of Water</h1>
+<p class="pitch">A co-op platformer for two. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where he can’t.</p>
+</div>
+<figure>
+{{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf past a beach | (max-width: 899px) 100vw, 60vw | as out-of-water | first}}
+</figure>
+<div class="tag facts">
+<p>In development at Shiverbug Studios, in Unity 6. I’m the studio’s Technical Director, and I write most of the code, alongside one of the founders. The art, animation and sound are the team’s.</p>
+<p class="links"><a href="https://shiverbugstudios.com/">Shiverbug Studios</a><a href="https://shiverbugstudios.com/team/oliver-neal.html">My team page</a></p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Two characters, built from states</h2>
+<div class="body">
+<p>I joined as an intern in July 2026, to write character and enemy code. Each character was one long script. I rebuilt both of them, and the enemies, as components driven by state machines, finite and hierarchical.</p>
+<figure>
+{{film out-of-water/reef | The turtle swimming over a coral reef | (max-width: 899px) 178vw, 64vw}}
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>Moves that take two</h2>
+<div class="body">
+<p>The co-op moves sit on top of those states. The seagull can ride on the turtle’s back, each can launch the other, and they can glide as a pair.</p>
+<div class="two-up">
+<figure>{{film out-of-water/ride | The seagull riding the turtle across the sand | (max-width: 899px) 178vw, 32vw}}</figure>
+<figure>{{film out-of-water/glide | The seagull gliding with the turtle hanging below | (max-width: 899px) 178vw, 32vw}}</figure>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2>One screen, two players</h2>
+<div class="body">
+<p>I built the splitscreen, with a device and a camera for each player and a way to swap characters. The front end is mine too, in UI Toolkit: the HUD, character select, pause, save slots and a controls tutorial.</p>
+<p>Online co-op runs alongside it. That’s in testing, so far at a simulated 150 ms of lag.</p>
+<figure class="wide">
+{{film out-of-water/split | Splitscreen: the turtle and the seagull crossing bamboo platforms beside a waterfall, each with half of the screen | (max-width: 899px) 100vw, 64vw}}
+<figcaption>A playtest build, December 2026.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>Enemies and combat</h2>
+<div class="body">
+<p>The crabs run on state machines of their own. Since October I’ve put the characters’ moves and the combat under automated tests.</p>
+<figure>
+{{film out-of-water/fight | The turtle spinning into a crab while the seagull knocks another back | (max-width: 899px) 178vw, 64vw}}
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>Kept inside its frame budget</h2>
+<div class="body">
+<p>Splitscreen draws the scene twice. I ran the performance pass: quality tiers, level of detail and culling, measured branch against branch with a profiling tool I made for the team. Since then I’ve taken 15 to 18% of the draw calls out of splitscreen on the lowest quality tier.</p>
+<p>I also tried Unity’s GPU Resident Drawer, and turned it off again when it cost more than it saved.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Leading the tech</h2>
+<div class="body">
+<p>I’ve been Technical Director since October 2026, on a team of over a dozen. I split the code into core, game, online and UI, so gameplay no longer depends on the online session.</p>
+<p>I look after the build: git, pull request review and a playtest build every fortnight. I also help artists and designers work in Unity and git, so they can put their own work in.</p>
+</div>
+</section>
+
+{{next cyber-station}}

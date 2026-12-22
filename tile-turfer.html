@@ -1,459 +1,115 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="tile-turfer">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Tile Turfer · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Tile Turfer works: a 2D turf-war shooter where one territory percentage drives difficulty, fire rate and enemy AI. Built solo in Unity by Oliver Neal.">
-  <link rel="canonical" href="https://oliverneal.dev/tile-turfer.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Tile Turfer · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="A 2D turf-war shooter driven by procedural generation and one unified territory metric. Built solo in Unity.">
-  <meta property="og:url" content="https://oliverneal.dev/tile-turfer.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/tile-turfer.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tile Turfer: blue and red teams battling to claim tiles across a pixel map">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tile Turfer · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="A 2D turf-war shooter driven by procedural generation and one unified territory metric. Built solo in Unity.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/tile-turfer.jpg">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/tile-turfer.html#article",
-        "url": "https://oliverneal.dev/tile-turfer.html",
-        "headline": "Tile Turfer · Project Breakdown",
-        "description": "How Tile Turfer works: procedural cave generation, runtime 2D NavMesh baking and a single territory percentage that drives difficulty, fire rate and enemy AI together.",
-        "image": "https://oliverneal.dev/og/tile-turfer.jpg",
-        "datePublished": "2026-07-09",
-        "dateModified": "2026-08-02",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/tile-turfer.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/tile-turfer.html#breadcrumb" },
-        "keywords": ["Unity 2D", "C#", "Procedural generation", "NavMesh", "Enemy AI", "Shooter"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/tile-turfer.html#game",
-        "name": "Tile Turfer",
-        "description": "A Splatoon-style 2D turf-war shooter where one territory percentage drives the difficulty, your fire rate and your attacks at once, across procedurally generated caves with runtime 2D navigation.",
-        "url": "https://olivernealdev.itch.io/tile-turfer",
-        "image": "https://oliverneal.dev/og/tile-turfer.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2026-01",
-        "genre": ["Shooter", "Arena"],
-        "gamePlatform": "PC",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "codeRepository": "https://github.com/OliverNealDev/TileTurfer",
-        "sameAs": [
-          "https://olivernealdev.itch.io/tile-turfer",
-          "https://github.com/OliverNealDev/TileTurfer"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/tile-turfer.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Tile Turfer" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile Turfer, how it works, by Oliver Neal</title>
+<meta name="description" content="How Tile Turfer works: the share of the floor you hold sets how fast both sides shoot, and the cave is new every time.">
+<link rel="canonical" href="https://oliverneal.dev/tile-turfer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Tile Turfer, how it works, by Oliver Neal">
+<meta property="og:description" content="How Tile Turfer works: the share of the floor you hold sets how fast both sides shoot, and the cave is new every time.">
+<meta property="og:url" content="https://oliverneal.dev/tile-turfer.html">
+<meta property="og:image" content="https://oliverneal.dev/og/tile-turfer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/tile-turfer.html#article","url":"https://oliverneal.dev/tile-turfer.html","headline":"How Tile Turfer works","description":"How Tile Turfer works: the share of the floor you hold sets how fast both sides shoot, and the cave is new every time.","image":"https://oliverneal.dev/og/tile-turfer.jpg","datePublished":"2026-07-09","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/tile-turfer.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/tile-turfer.html#breadcrumb"},"keywords":["Unity 2D","C#","Procedural generation","NavMesh","Enemy AI","Shooter"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/tile-turfer.html#game","name":"Tile Turfer","description":"A top-down shooter about painting the floor, where the share you hold sets how fast both sides shoot.","url":"https://olivernealdev.itch.io/tile-turfer","image":"https://oliverneal.dev/og/tile-turfer.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2026-01","genre":["Shooter","Arena"],"gamePlatform":["PC","Web browser"],"applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/TileTurfer","sameAs":["https://olivernealdev.itch.io/tile-turfer","https://github.com/OliverNealDev/TileTurfer"]},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/tile-turfer.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Tile Turfer"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say">
+<h1 class="name">Tile Turfer</h1>
+<p class="pitch">A shooter about painting the floor.</p>
+</div>
+<div class="board" data-film="media/boards/tile-turfer" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:tile-turfer"><picture><source type="image/avif" srcset="media/boards/tile-turfer-960.avif 960w, media/boards/tile-turfer-1600.avif 1600w, media/boards/tile-turfer-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/tile-turfer-1600.jpg" alt="Tile Turfer from above: a cave whose floor is being painted blue and red" width="1600" height="1151" fetchpriority="high"></picture></div>
+<div class="tag facts">
+<p>Made alone in Unity 6 for a university module, January 2026.</p>
+<p class="links"><a href="https://olivernealdev.itch.io/tile-turfer">Play in your browser</a><a href="https://github.com/OliverNealDev/TileTurfer">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#the-floor-sets-the-fire-rate">The floor sets the fire rate</a><a href="#a-new-cave-every-time">A new cave every time</a><a href="#enemies-go-for-your-floor">Enemies go for your floor</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<figure class="main-film">
+<div class="film" data-film="media/tile-turfer/fight" data-av1="960 1600 2560" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/tile-turfer/fight-640.avif 640w, media/tile-turfer/fight-1280.avif 1280w, media/tile-turfer/fight-1920.avif 1920w, media/tile-turfer/fight-2560.avif 2560w" sizes="(max-width: 899px) 178vw, 100vw"><img src="media/tile-turfer/fight-1280.jpg" alt="The player in Tile Turfer painting the floor blue while enemies paint it red" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>You’re blue. The spiked ones are bombs: shoot one and it paints for you.</figcaption>
+</figure>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="the-floor-sets-the-fire-rate">
+<h2>The floor sets the fire rate</h2>
+<div class="body">
+<p>The share of the floor that’s your colour sets how fast you shoot, from four shots a second up to twelve. It’s the gap between shots that shrinks evenly, so the last quarter of the floor is worth five times the first. At a quarter, half and three quarters of the floor your shots spread into a wider pattern.</p>
+<p>The enemies read the same number, so the better you’re doing the harder they hit back: from three shots a second to nine, with the same wider patterns at the same marks.</p>
+<p>I tied the fire rate to the floor to stop people hiding in a corner. If standing still costs you your fire rate, you go and take some ground.</p>
+<p>Now and then an enemy leaves a spiked bomb behind, which keeps splashing the floor red. Shoot it and it goes off in your colour.</p>
+<figure>
+<picture><source type="image/avif" srcset="media/tile-turfer/player-view-640.avif 640w, media/tile-turfer/player-view-1280.avif 1280w, media/tile-turfer/player-view-1920.avif 1920w" sizes="(max-width: 899px) 100vw, 66vw"><img src="media/tile-turfer/player-view-1280.jpg" alt="Tile Turfer with the interface on: the player’s fire rate, the share of the floor held and a small map" width="1280" height="720" style="max-width:1920px" loading="lazy" decoding="async"></picture>
+<figcaption>About a third of the floor, so 5.2 shots a second.</figcaption>
+</figure>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
+<section class="sec" id="a-new-cave-every-time">
+<h2>A new cave every time</h2>
+<div class="body">
+<p>Each arena starts as random noise, smoothed until it looks like a cave, with any pocket you couldn’t reach filled in. The map the enemies walk on is built straight afterwards.</p>
+</div>
+</section>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
+<section class="sec" id="enemies-go-for-your-floor">
+<h2>Enemies go for your floor</h2>
+<div class="body">
+<p>An enemy that can see you comes after you, and keeps coming for three seconds after it loses you. The rest of the time it scores the floor around it and goes for the best tile: your colour first, bare floor close behind, never its own.</p>
+<figure class="code"><figcaption>Scoring one tile, from <a href="https://github.com/OliverNealDev/TileTurfer/blob/HEAD/Assets/Scripts/EnemyController.cs">EnemyController.cs</a></figcaption><pre><code><span style="--i:0">Color tileColor = turfTilemap.<wbr>GetColor(<wbr>checkPos);
+</span><span style="--i:0"><b>bool</b> isEnemyColor = turfManager.<wbr>IsColorSimilar(<wbr>tileColor, turfManager.<wbr>enemyColor);
+</span><span style="--i:0"><b>if</b> (<wbr>isEnemyColor) <b>continue</b>;
+</span><span style="--i:0">
+</span><span style="--i:0"><b>bool</b> isPlayerColor = turfManager.<wbr>IsColorSimilar(<wbr>tileColor, turfManager.<wbr>playerColor);
+</span><span style="--i:0">
+</span><span style="--i:0"><b>float</b> score = 0f;
+</span><span style="--i:0">
+</span><span style="--i:0"><b>if</b> (<wbr>isPlayerColor) score = blueTileWeight;
+</span><span style="--i:0"><b>else</b> score = whiteTileWeight;
+</span><span style="--i:0">
+</span><span style="--i:0">score += UnityEngine.<wbr>Random.<wbr>Range(<wbr>0f, randomScoreNoise);
+</span><span style="--i:0">
+</span><span style="--i:0"><i>// ... keep it if it’s the best so far</i>
+</span></code></pre></figure>
+</div>
+</section>
 
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Your lead still feeds itself. More floor means faster fire, and faster fire takes more floor. The enemies speed up with you, but there are never more than three of them. There’s code to send more as you gain ground, but in the released version the minimum and maximum are both three, so it does nothing. I’d switch that on and tune it.</p>
+</div>
+</section>
 
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Solo project</p>
-        <h1>Tile Turfer</h1>
-        <p class="cs-meta">Jan 2026 · Unity 6 · URP 2D · C#</p>
-        <p class="cs-lead">
-          A top-down turf-war arena shooter in the Splatoon mould. You and the AI
-          paint the floor your colour, and the share of the map you hold is the
-          single number that governs everything: the difficulty, your own fire
-          rate, and the attacks you unlock.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://olivernealdev.itch.io/tile-turfer" target="_blank" rel="noopener">
-            Play on itch.io
-            <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
-          <a class="btn btn-outline" href="https://github.com/OliverNealDev/TileTurfer" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <img src="media/tile-turfer/tile-1.webp"
-               alt="Tile Turfer: blue and red teams battling to claim tiles across a procedurally generated cave map, with a minimap and a fire rate power up"
-               width="1200" height="674">
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Arena</span><span class="fact-v">60 x 60 tiles</span></li>
-          <li><span class="fact-k">Enemy cap</span><span class="fact-v">3 to 40</span></li>
-          <li><span class="fact-k">Spawn interval</span><span class="fact-v">4 s to 0.5 s</span></li>
-          <li><span class="fact-k">Unlocks at</span><span class="fact-v">25 / 50 / 75%</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>Territory is the whole game</h2>
-          <p>
-            Tile Turfer takes the central idea of Splatoon, that winning is about
-            ground covered rather than kills, and builds a tight single-player
-            arena around it. Every floor tile can be painted your colour or an
-            enemy's, and the game constantly measures what fraction of the map each
-            side controls.
-          </p>
-          <p>
-            Instead of a difficulty slider or a wave timer, <strong>one
-            turf-percentage value feeds the entire game at once</strong>: it sets
-            how fast you fire, which attack patterns you have unlocked, how many
-            enemies spawn, and how hard those enemies push. 
-          </p>
-          <p>
-            The value is one division in <code>TurfManager.GetTurfPercentage()</code>, owned tiles over total, and everything else reads it. As you gain ground your fire rate speeds up and wider attack patterns unlock at 25%, 50% and 75%. The enemies get the same patterns at the same marks, while the spawn cap climbs from 3 to 40 and the spawn interval tightens from four seconds to half a second.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/TileTurfer/blob/HEAD/Assets/Scripts/EnemyController.cs" target="_blank" rel="noopener">Assets/Scripts/EnemyController.cs</a>
-              <span class="code-note">one consumer: the same value picks the enemy's fire pattern</span>
-            </figcaption>
-<pre><code>void SelectAndFirePattern()
-{
-    float difficulty = (turfManager != null) ? turfManager.GetTurfPercentage() : 0f;
-
-    if (difficulty &gt;= milestone3)
-    {
-        StartCoroutine(FirePatternWave());
-    }
-    else if (difficulty &gt;= milestone2)
-    {
-        StartCoroutine(FirePatternTriangle());
-    }
-    else if (difficulty &gt;= milestone1)
-    {
-        ShootBullet(0f, 0.2f);
-        ShootBullet(0f, -0.2f);
-    }
-
-    // ...</code></pre>
-          </figure>
-
-          <p>
-            The player's weapon reads the same call and interpolates between a slow
-            and a fast cadence with it, so a single <code>Mathf.Lerp</code> keeps
-            both sides of the fight moving in step:
-            <code>currentFireDelay = Mathf.Lerp(slowFireRate, fastFireRate, turfManager.GetTurfPercentage());</code>
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/tile-turfer/tile-2.webp"
-               alt="Tile Turfer mid-match: painted floor tiles across a cave arena with the player and enemies fighting for control"
-               width="1200" height="674" loading="lazy">
-          <figcaption>Ownership is stored as the tint of each floor tile, so painting the map is writing to that grid.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ PROCEDURAL GENERATION ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Generation</p>
-          <h2>Procedural caves with a runtime NavMesh</h2>
-          <p>
-            Every arena is generated from scratch. A cellular-automata pass fills
-            the grid at random, then smooths it into cave-like walls; a
-            <strong>flood fill</strong> finds the largest connected floor region
-            and fills in every disconnected pocket, so the playable space is
-            guaranteed to be a single reachable area. A safe zone is cleared at the
-            centre for the spawn.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/TileTurfer/blob/HEAD/Assets/Scripts/MapGenerator.cs" target="_blank" rel="noopener">Assets/Scripts/MapGenerator.cs</a>
-              <span class="code-note">a breadth-first fill over the four neighbours; ProcessMap() keeps the largest region it returns and walls up the rest</span>
-            </figcaption>
-<pre><code>List&lt;Vector2Int&gt; GetRegionTiles(int startX, int startY)
-{
-    List&lt;Vector2Int&gt; tiles = new List&lt;Vector2Int&gt;();
-    int[,] mapFlags = new int[width, height];
-    int tileType = map[startX, startY];
-
-    Queue&lt;Vector2Int&gt; queue = new Queue&lt;Vector2Int&gt;();
-    queue.Enqueue(new Vector2Int(startX, startY));
-    mapFlags[startX, startY] = 1;
-
-    while (queue.Count &gt; 0)
-    {
-        Vector2Int tile = queue.Dequeue();
-        tiles.Add(tile);
-
-        for (int x = tile.x - 1; x &lt;= tile.x + 1; x++)
-        {
-            for (int y = tile.y - 1; y &lt;= tile.y + 1; y++)
-            {
-                if (x &gt;= 0 &amp;&amp; x &lt; width &amp;&amp; y &gt;= 0 &amp;&amp; y &lt; height)
-                {
-                    if (y == tile.y || x == tile.x)
-                    {
-                        if (mapFlags[x, y] == 0 &amp;&amp; map[x, y] == tileType)
-                        {
-                            mapFlags[x, y] = 1;
-                            queue.Enqueue(new Vector2Int(x, y));
-                        }
-                    }
-                }
-            }
-        }
-    }
-    return tiles;
-}</code></pre>
-          </figure>
-          <p>
-            The demanding part is that enemies still need to path through this
-            freshly invented geometry. Once the map is drawn, the game
-            <strong>bakes a 2D NavMesh at runtime</strong> over the new layout, so
-            the AI can navigate a level that did not exist a frame earlier. That
-            runtime bake on procedural 2D terrain is the piece I am most pleased
-            with.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/tile-turfer/tile-3.webp"
-               alt="Tile Turfer: a different procedurally generated cave layout showing how each arena is uniquely shaped"
-               width="1200" height="674" loading="lazy">
-          <figcaption>No two arenas share a shape. The walls, pockets and open space are generated per run.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ ENEMY AI ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Enemy AI</p>
-          <h2>Line of sight, memory, and going after your ground</h2>
-          <p>
-            The enemy AI runs a finite state machine, moving between spawning,
-            roaming, chasing a remembered position and chasing a visible target,
-            with real line-of-sight checks against the walls. It also has
-            <strong>memory</strong>: after losing sight of you it keeps hunting your
-            last known position for a few seconds before giving up, so breaking line
-            of sight buys time rather than instant safety.
-          </p>
-          <p>
-            When roaming, enemies do not wander at random. They <strong>score
-            nearby tiles</strong> and prefer to move toward ground you own, and a tile of yours is worth ten times a neutral one. The noise added
-            to each score is up to half of that, so they wander a little without
-            losing the preference.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/TileTurfer/blob/HEAD/Assets/Scripts/EnemyController.cs" target="_blank" rel="noopener">Assets/Scripts/EnemyController.cs</a>
-              <span class="code-note">from FindBestTileDestination(): blueTileWeight is 100, whiteTileWeight is 10 and randomScoreNoise is 50</span>
-            </figcaption>
-<pre><code>for (int x = -tileScanRadius; x &lt;= tileScanRadius; x++)
-{
-    for (int y = -tileScanRadius; y &lt;= tileScanRadius; y++)
-    {
-        Vector3Int checkPos = currentCell + new Vector3Int(x, y, 0);
-        if (!turfTilemap.HasTile(checkPos)) continue;
-
-        Vector3 worldPos = turfTilemap.GetCellCenterWorld(checkPos);
-        float distance = Vector3.Distance(transform.position, worldPos);
-
-        if (distance &lt; minMoveDistance) continue;
-
-        Color tileColor = turfTilemap.GetColor(checkPos);
-        bool isEnemyColor = turfManager.IsColorSimilar(tileColor, turfManager.enemyColor);
-        if (isEnemyColor) continue;
-
-        bool isPlayerColor = turfManager.IsColorSimilar(tileColor, turfManager.playerColor);
-
-        float score = 0f;
-
-        if (isPlayerColor) score = blueTileWeight;
-        else score = whiteTileWeight;
-
-        score += UnityEngine.Random.Range(0f, randomScoreNoise);
-
-        if (score &gt; bestScore)
-        {
-            bestScore = score;
-            bestCell = checkPos;
-            foundAny = true;
-        }
-    }
-}</code></pre>
-          </figure>
-        </div>
-        <figure class="media-figure reveal">
-          <img src="media/tile-turfer/tile-4.webp"
-               alt="Tile Turfer late in a match: heavy territory control with dense enemy presence and upgraded attack patterns"
-               width="1200" height="674" loading="lazy">
-          <figcaption>Dominate the map and the game answers with more enemies and heavier fire.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ HINDSIGHT ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            Tying fire rate to territory fixed camping, which is what it was
-            for. It also made a lead feed itself. The more of the map you
-            hold, the faster you fire, and in play the winning side became too
-            strong too quickly.
-          </p>
-          <p>
-            The enemies scale off the same number, so the game does push
-            back, but not by enough. It needs a catch-up rule, the job the
-            Blue Shell does in Mario Kart. I said as much in the
-            <a href="TileTurferReport.pdf" target="_blank" rel="noopener">coursework retrospective (PDF)</a>
-            at the time.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://olivernealdev.itch.io/tile-turfer" target="_blank" rel="noopener">
-              Play on itch.io
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-            <a class="btn btn-outline" href="https://github.com/OliverNealDev/TileTurfer" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="unicellular.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Unicellular
-      </a>
-      <a href="space-bar.html">
-        Next: Space Bar Simulator
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next flat ground" data-g="tank-game">
+<a class="film" href="tank-game.html" tabindex="-1" aria-hidden="true" data-game="tank-game" data-film="media/tank-game/driving" data-av1="960 1568" data-mp4="960 1568" style="view-transition-name:tank-game"><picture><source type="image/avif" srcset="media/tank-game/driving-640.avif 640w, media/tank-game/driving-1280.avif 1280w, media/tank-game/driving-1568.avif 1568w" sizes="(max-width: 899px) 100vw, 62vw"><img src="media/tank-game/driving-1280.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="tank-game.html" data-game="tank-game">3D Netcode Tank Game</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

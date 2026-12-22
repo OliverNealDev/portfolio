@@ -1,440 +1,109 @@
-<!DOCTYPE html>
-<html lang="en-GB" data-theme="dark">
+<!doctype html>
+<html lang="en-GB" data-g="minimalists">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Minimalists · Project Breakdown · Oliver Neal</title>
-  <meta name="description" content="How Minimalists works: a node-conquest 3D RTS where forces commit by percentage against scaling enemy AI. Built solo in Unity by Oliver Neal.">
-  <link rel="canonical" href="https://oliverneal.dev/minimalists.html">
-  <meta name="author" content="Oliver Neal">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Minimalists · Project Breakdown · Oliver Neal">
-  <meta property="og:description" content="A node conquest 3D RTS pared back to essentials, and the enemy AI that plays it. Built solo in Unity.">
-  <meta property="og:url" content="https://oliverneal.dev/minimalists.html">
-  <meta property="og:image" content="https://oliverneal.dev/og/minimalists.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Minimalists: blue and magenta bases, turrets and unit counts on the Subtraction map">
-  <meta property="og:site_name" content="oliverneal.dev">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Minimalists · Project Breakdown · Oliver Neal">
-  <meta name="twitter:description" content="A node conquest 3D RTS pared back to essentials, and the enemy AI that plays it. Built solo in Unity.">
-  <meta name="twitter:image" content="https://oliverneal.dev/og/minimalists.jpg">
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "@id": "https://oliverneal.dev/minimalists.html#article",
-        "url": "https://oliverneal.dev/minimalists.html",
-        "headline": "Minimalists · Project Breakdown",
-        "description": "How Minimalists works: a node conquest 3D RTS pared back to essentials, where forces are committed by percentage against enemy AI that scales from duels to four way free for alls.",
-        "image": "https://oliverneal.dev/og/minimalists.jpg",
-        "datePublished": "2025-08-29",
-        "dateModified": "2026-08-02",
-        "inLanguage": "en-GB",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "publisher": { "@id": "https://oliverneal.dev/#person" },
-        "isPartOf": { "@id": "https://oliverneal.dev/#website" },
-        "about": { "@id": "https://oliverneal.dev/minimalists.html#game" },
-        "breadcrumb": { "@id": "https://oliverneal.dev/minimalists.html#breadcrumb" },
-        "keywords": ["Unity 3D", "C#", "Enemy AI", "RTS", "Game AI"]
-      },
-      {
-        "@type": "VideoGame",
-        "@id": "https://oliverneal.dev/minimalists.html#game",
-        "name": "Minimalists",
-        "description": "A minimalist 3D real-time strategy game with six enemy AI personalities. Capture structures and commit forces by percentage in anything from a duel to a four way free for all.",
-        "url": "https://olivernealdev.itch.io/minimalists",
-        "image": "https://oliverneal.dev/og/minimalists.jpg",
-        "author": { "@id": "https://oliverneal.dev/#person" },
-        "creator": { "@id": "https://oliverneal.dev/#person" },
-        "datePublished": "2025-08",
-        "genre": ["Real-time strategy", "Strategy"],
-        "gamePlatform": "PC",
-        "applicationCategory": "GameApplication",
-        "inLanguage": "en",
-        "codeRepository": "https://github.com/OliverNealDev/Minimalists",
-        "sameAs": [
-          "https://olivernealdev.itch.io/minimalists",
-          "https://github.com/OliverNealDev/Minimalists"
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://oliverneal.dev/minimalists.html#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://oliverneal.dev/" },
-          { "@type": "ListItem", "position": 2, "name": "Project breakdowns", "item": "https://oliverneal.dev/#breakdowns" },
-          { "@type": "ListItem", "position": 3, "name": "Minimalists" }
-        ]
-      }
-    ]
-  }
-  </script>
-
-  <meta name="theme-color" content="#0e0e11">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <script>
-    (function () {
-      var t;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark" && t !== "light") {
-        t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-      }
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-      if (t === "light") {
-        var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute("content", "#fafafa");
-      }
-    })();
-  </script>
-
-  <link rel="preload" href="fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2026-12-01">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimalists, how it works, by Oliver Neal</title>
+<meta name="description" content="How Minimalists works: a strategy game about taking buildings, with computer opponents written six different ways.">
+<link rel="canonical" href="https://oliverneal.dev/minimalists.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oliver Neal">
+<meta property="og:title" content="Minimalists, how it works, by Oliver Neal">
+<meta property="og:description" content="How Minimalists works: a strategy game about taking buildings, with computer opponents written six different ways.">
+<meta property="og:url" content="https://oliverneal.dev/minimalists.html">
+<meta property="og:image" content="https://oliverneal.dev/og/minimalists.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=5751174c">
+<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/minimalists.html#article","url":"https://oliverneal.dev/minimalists.html","headline":"How Minimalists works","description":"How Minimalists works: a strategy game about taking buildings, with computer opponents written six different ways.","image":"https://oliverneal.dev/og/minimalists.jpg","datePublished":"2025-08-29","dateModified":"2026-12-22","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/minimalists.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/minimalists.html#breadcrumb"},"keywords":["Unity 3D","C#","Enemy AI","RTS","Game AI"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/minimalists.html#game","name":"Minimalists","description":"A strategy game about taking buildings and holding on to them, with computer opponents written six different ways.","url":"https://olivernealdev.itch.io/minimalists","image":"https://oliverneal.dev/og/minimalists.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2025-08","genre":["Real-time strategy","Strategy"],"gamePlatform":["PC","Web browser"],"applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/Minimalists","sameAs":["https://olivernealdev.itch.io/minimalists","https://github.com/OliverNealDev/Minimalists"]},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/minimalists.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"Minimalists"}]}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<p class="who"><a href="index.html">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<div class="end"><button type="button" class="pause" data-motion hidden>Pause motion</button><nav aria-label="Site"><a href="index.html#work">Games</a><a class="roomy" href="out-of-water.html">Out of Water</a><a class="roomy" href="index.html#about">About</a><a href="cv.html">CV</a><a class="btn" href="#contact">Contact</a></nav></div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="say">
+<h1 class="name">Minimalists</h1>
+<p class="pitch">A strategy game about taking buildings and holding on to them.</p>
+</div>
+<div class="board" data-film="media/boards/minimalists" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:minimalists"><picture><source type="image/avif" srcset="media/boards/minimalists-960.avif 960w, media/boards/minimalists-1600.avif 1600w, media/boards/minimalists-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/minimalists-1600.jpg" alt="Minimalists from above: coloured buildings on a dark map, with units marching between them" width="1600" height="1151" fetchpriority="high"></picture></div>
+<div class="tag facts">
+<p>Made alone in Unity and released in August 2025.</p>
+<p class="links"><a href="https://olivernealdev.itch.io/minimalists">Play in your browser</a><a href="https://github.com/OliverNealDev/Minimalists">Source on GitHub</a></p>
+</div>
+<nav class="parts" aria-label="On this page"><a href="#how-many-and-where">How many, and where</a><a href="#six-opponents-written-six-ways">Six opponents, written six ways</a><a href="#what-id-change">What I’d change</a></nav>
+<button type="button" class="pause low" data-motion hidden>Pause motion</button>
+</section>
 
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-    <symbol id="i-ext" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></g></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></g></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></g></symbol>
-  </svg>
+<figure class="main-film whole">
+<div class="film" data-film="media/minimalists/match" data-av1="960 1600 2560" data-mp4="960 1600"><picture><source type="image/avif" srcset="media/minimalists/match-640.avif 640w, media/minimalists/match-1280.avif 1280w, media/minimalists/match-1920.avif 1920w, media/minimalists/match-2560.avif 2560w" sizes="100vw"><img src="media/minimalists/match-1280.jpg" alt="Minimalists from the player’s seat: blue, orange, green and pink taking buildings from each other, with the share to send set down the side" width="1280" height="720" loading="lazy" decoding="async"></picture></div>
+<figcaption>Gridlock, the four-way level, from the player’s seat, with a script playing blue. Orange scores every move, green saves up to hit one building from several sides, and pink watches whether it’s winning.</figcaption>
+</figure>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+<section class="sec" id="how-many-and-where">
+<h2>How many, and where</h2>
+<div class="body">
+<p>You hold buildings, and every building holds units. Click one of yours, click one you want, and a share of the units sets off: a quarter, half, three quarters or all of them. Sending everything takes ground faster and leaves an empty building behind.</p>
+<p>Houses make more units, turrets guard the ground around them, and helipads, marked H, send units over by air, where turrets can’t hit them. Units are also what you pay with: spend some of a building’s own to upgrade it, or to turn it into another kind. The last side holding a building wins.</p>
+<p>There’s no fog, so you can see every building and every unit on the move. What you can’t see is how many units an opponent is keeping inside.</p>
+</div>
+</section>
 
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="index.html">oliverneal<span>.dev</span></a>
+<section class="sec" id="six-opponents-written-six-ways">
+<h2>Six opponents, written six ways</h2>
+<div class="body">
+<p>One works down a list: defend, upgrade, convert, attack. One scores every move open to it and takes the best. One saves its strength until it can hit a single building from several sides at once. One plays for the economy and expands early. One watches whether it’s winning or losing and changes how it plays. One sorts its own buildings into front line, support and economy.</p>
+<p>The one you’ll meet most is the one that watches whether it’s winning. It adds up its units and twenty seconds’ worth of what it makes, and compares that with its strongest rival. It has to be 40% ahead before it calls itself winning.</p>
+<figure class="code"><figcaption>Winning, losing or even, against the strongest rival (<code>opponentNodes</code>), from <a href="https://github.com/OliverNealDev/Minimalists/blob/HEAD/Assets/Scripts/AIManager6.cs">AIManager6.cs</a></figcaption><pre><code><span style="--i:0"><i>// Calculate power scores based on unit count and production rate.</i>
+</span><span style="--i:0"><b>float</b> myPower = myNodes.<wbr>Sum(<wbr>n =&gt; n.<wbr>UnitCount) + (<wbr>myNodes.<wbr>Sum(<wbr>n =&gt; n.<wbr>currentConstructData.<wbr>unitsPerSecond) * 20);
+</span><span style="--i:0"><b>float</b> opponentPower = opponentNodes.<wbr>Sum(<wbr>n =&gt; n.<wbr>UnitCount) + (<wbr>opponentNodes.<wbr>Sum(<wbr>n =&gt; n.<wbr>currentConstructData.<wbr>unitsPerSecond) * 20);
+</span><span style="--i:0">
+</span><span style="--i:0"><b>if</b> (<wbr>myPower &gt; opponentPower * 1.4f)
+</span><span style="--i:0">{
+</span><span style="--i:1">	currentMomentum = GameMomentum.<wbr>Winning;
+</span><span style="--i:0">}
+</span><span style="--i:0"><b>else</b> <b>if</b> (<wbr>opponentPower &gt; myPower * 1.4f)
+</span><span style="--i:0">{
+</span><span style="--i:1">	currentMomentum = GameMomentum.<wbr>Losing;
+</span><span style="--i:0">}
+</span><span style="--i:0"><b>else</b>
+</span><span style="--i:0">{
+</span><span style="--i:1">	currentMomentum = GameMomentum.<wbr>Even;
+</span><span style="--i:0">}
+</span></code></pre></figure>
+<p style="margin-top:2em">Winning, it attacks on a smaller margin. Losing, it pulls its units together and rebuilds. It plays in nearly every level, and on the four-way map, Gridlock, two more join it: the scorer, and the one that attacks from several sides.</p>
+</div>
+</section>
 
-      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html#studio">Studio</a>
-        <a class="nav-link active" href="index.html#work" aria-current="true">Work</a>
-        <a class="nav-link" href="index.html#about">About</a>
-        <a class="nav-link" href="index.html#log">Log</a>
-        <a class="nav-link" href="index.html#contact">Contact</a>
-        <a class="nav-link nav-cv" href="cv.html">CV</a>
-      </nav>
+<section class="sec" id="what-id-change">
+<h2>What I’d change</h2>
+<div class="body">
+<p>The six opponents are six separate scripts that each read the map for themselves, so the same search is written six times. I’d share it, and leave each one only the part that makes it different.</p>
+<p>Only three of the six play against you in the released levels. I’d give each of the others a map that suits it.</p>
+<p>You send units in quarters, and can’t see how many an opponent is keeping inside. The opponents can send an exact number, and they know yours. I’d hold them to the same rules.</p>
+</div>
+</section>
 
-      <div class="header-actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle colour theme">
-          <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-          <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
-        </button>
-        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <!-- ============ CASE-STUDY HERO ============ -->
-    <section class="cs-hero">
-      <div class="container">
-        <a class="crumb" href="index.html#work">
-          <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-          All work
-        </a>
-
-        <p class="kicker">Breakdown · Solo project</p>
-        <h1>Minimalists</h1>
-        <p class="cs-meta">Aug 2025 · Unity 3D · C# · Released on itch.io</p>
-        <p class="cs-lead">
-          A 3D real time strategy game stripped to its essentials: capture
-          structures, commit forces by percentage, and play six AI personalities in anything from a duel to a four way free for all.
-        </p>
-
-        <div class="cs-actions">
-          <a class="btn btn-primary" href="https://olivernealdev.itch.io/minimalists" target="_blank" rel="noopener">
-            Play on itch.io
-            <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-          </a>
-          <a class="btn btn-outline" href="https://github.com/OliverNealDev/Minimalists" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-            Source on GitHub
-          </a>
-        </div>
-
-        <div class="cs-hero-media reveal">
-          <video controls preload="none" poster="media/minimalists/1v1-poster.webp"
-                 width="1040" height="582"
-                 aria-label="Minimalists gameplay video: a one versus one match on the Subtraction map">
-            <source src="media/minimalists/1v1.webm" type="video/webm">
-          </video>
-        </div>
-
-        <ul class="facts">
-          <li><span class="fact-k">Opponents</span><span class="fact-v">6 AI personalities</span></li>
-          <li><span class="fact-k">Matches</span><span class="fact-v">1v1 to 4-way</span></li>
-          <li><span class="fact-k">Commit</span><span class="fact-v">25 / 50 / 75 / 100%</span></li>
-          <li><span class="fact-k">Structures</span><span class="fact-v">Houses, turrets, HQs</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ OVERVIEW ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Overview</p>
-          <h2>A node conquest RTS, pared right back</h2>
-          <p>
-            Minimalists is a node conquest RTS. Each map is a handful of
-            structures (houses, turrets, headquarters) and every structure holds
-            a live unit count. You grow your force by holding structures, and you
-            take new ones by sending units at them.
-            There is no fog of war, no build order and no resource screen, so
-            <strong>every match comes down to where you commit and how
-            hard</strong>.
-          </p>
-          <p>
-            The presentation follows the same rule. Colour is ownership, shape
-            is function, and the number floating over a building is its entire
-            status readout.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STRATEGIC SYSTEMS ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Mechanics</p>
-          <h2>Committing forces by percentage</h2>
-          <p>
-            The core strategic verb is the send: click a structure you own, click
-            a target, and a slice of your garrison marches. The size of that slice
-            is set by a <strong>commitment slider of 25%, 50%, 75% or 100%</strong>,
-            which turns every attack into a risk decision. Full commitment
-            captures faster but leaves the source structure exposed; small probes
-            are safe but feed the defender's regeneration.
-          </p>
-          <p>
-            Structure variety layers on top: houses generate units over time,
-            turrets project defensive power over their surroundings, and losing a
-            headquarters is losing the match. Structures can also be upgraded,
-            raising their capacity and making map control compound.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/minimalists/tutorial-poster.webp"
-                 width="1040" height="582"
-                 aria-label="Minimalists tutorial video walking through capturing structures and sending units">
-            <source src="media/minimalists/tutorial.webm" type="video/webm">
-          </video>
-          <figcaption>The tutorial map: capture, commit and hold.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ ENEMY AI ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Opponents</p>
-          <h2>Six enemy AI personalities</h2>
-          <p>
-            Each opponent continuously
-            weighs its options: which neutral structures are cheap to take, which
-            enemy structures are poorly garrisoned, when to reinforce a border
-            house and when to mass for a push on a headquarters.
-          </p>
-          <p>
-            It scores every pair of one of its own structures and a target it
-            could take, nearer and weaker first, with a bonus for neutral ground.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Minimalists/blob/HEAD/Assets/Scripts/AIManager.cs" target="_blank" rel="noopener">Assets/Scripts/AIManager.cs</a>
-              <span class="code-note">scoring every source and target pair it can afford</span>
-            </figcaption>
-<pre><code>foreach (var sourceNode in potentialAttackers)
-{
-    foreach (var targetNode in targets)
-    {
-        int requiredUnits = targetNode.UnitCount + OFFENSIVE_ATTACK_MARGIN;
-
-        // Check if the source node has enough units for a successful attack.
-        if (sourceNode.UnitCount &gt; requiredUnits)
-        {
-            float distance = Vector3.Distance(sourceNode.transform.position, targetNode.transform.position);
-
-            // The score prioritizes closer and less defended targets. Neutral nodes get a bonus.
-            float score = 1000f / (distance * (targetNode.UnitCount + 1));
-            if (targetNode.Owner == GameManager.Instance.unclaimedFaction)
-            {
-                score *= 1.5f; // Prioritize expansion into neutral territory.
-            }
-
-            if (score &gt; bestAttackScore)
-            {
-                bestAttackScore = score;
-                bestSourceNode = sourceNode;
-                bestTargetNode = targetNode;
-            }
-        }
-    }
-}</code></pre>
-          </figure>
-          <p>
-            Then it commits through the same <code>SendUnits</code> call the player's slider drives. It sizes the attack from what
-            the target is actually holding plus a margin, then clamps the result,
-            which is what stops it either trickling in one unit at a time or
-            emptying a node it still needs to defend.
-          </p>
-
-          <figure class="code reveal">
-            <figcaption>
-              <a class="code-file" href="https://github.com/OliverNealDev/Minimalists/blob/HEAD/Assets/Scripts/AIManager.cs" target="_blank" rel="noopener">Assets/Scripts/AIManager.cs</a>
-              <span class="code-note">sizing the commitment for the pair that scored best</span>
-            </figcaption>
-<pre><code>if (bestSourceNode != null &amp;&amp; bestTargetNode != null)
-{
-    // Send a calculated percentage of units to be efficient.
-    float unitsToSend = bestTargetNode.UnitCount + OFFENSIVE_ATTACK_MARGIN;
-    float percentage = unitsToSend / bestSourceNode.UnitCount;
-    bestSourceNode.SendUnits(bestTargetNode, Mathf.Clamp(percentage, 0.1f, 1.0f));
-    return true; // Offensive action taken.
-}</code></pre>
-          </figure>
-          <p>
-            That is one of six. Each opponent is its own <strong>AI
-            personality</strong>: a priority-list attacker, a pure scorer, one
-            that coordinates multi-structure pushes, an economy-first generalist,
-            a momentum player that shifts behaviour depending on whether it is
-            winning or losing, and a warlord that sorts the map into frontline,
-            support and economic structures relative to where its enemies are
-            massed.
-          </p>
-          <p>
-            The mode that shows this best is the <strong>four way free for all</strong>, where a
-            single match can pit several of those different brains against each
-            other at once: factions expanding into the same contested middle,
-            punishing each other when they spread too thin, and turning on whoever
-            looks weakest, the player included.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/minimalists/4vs-poster.webp"
-                 width="1040" height="582"
-                 aria-label="Minimalists video: a four way free for all match on the Gridlock map">
-            <source src="media/minimalists/4vs.webm" type="video/webm">
-          </video>
-          <figcaption>Four way free for all on the Gridlock map.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-
-    <!-- ============ PRESENTATION ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">Design</p>
-          <h2>Designed to be read at a glance</h2>
-          <p>
-            The whole board is always visible, so it has to read at a glance.
-            The game sticks to strict visual rules: <strong>one colour per
-            faction, one silhouette per structure type, one number per
-            building</strong>. The menus and the match flow follow the same rules.
-          </p>
-          <p>
-            When you send units, the move itself is the feedback. The particles
-            that represent them are mapped onto the actual <strong>navigation
-            path</strong>, repositioned and turned to follow each corner and the
-            slope of the ground, so a send follows the route its units will actually walk, not a straight line.
-          </p>
-        </div>
-        <figure class="media-figure reveal">
-          <video controls preload="none" poster="media/minimalists/main-menu-poster.webp"
-                 width="1040" height="582"
-                 aria-label="Minimalists main menu video">
-            <source src="media/minimalists/main-menu.webm" type="video/webm">
-          </video>
-          <figcaption>The main menu keeps the same language as the board.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ HINDSIGHT ============ -->
-    <section class="cs-section">
-      <div class="container">
-        <div class="prose reveal">
-          <p class="kicker">In hindsight</p>
-          <h2>What I'd change</h2>
-          <p>
-            The six personalities are six separate classes with no shared base. Each one reads the board for itself, so the code that finds
-            my structures and the targets around them is written six times.
-            I would pull that into one place and leave each personality only
-            the part that makes it different: how it scores a move.
-          </p>
-          <p>
-            The scoring itself is a handful of constants in the code, like the
-            <code>1000f</code> and the <code>1.5f</code> in the excerpt above.
-            They belong in data, where they can be tuned without a recompile
-            and compared between personalities.
-          </p>
-          <p>
-            The AI is also not quite bound by the player's rules. The player
-            commits in four steps, 25 to 100%, and the excerpt above passes
-            any fraction from 10% upward to the same call. It is a small
-            advantage, and one the player does not get.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PROOF ============ -->
-    <div class="container">
-      <div class="cs-actions cs-actions-end">
-            <a class="btn btn-primary" href="https://olivernealdev.itch.io/minimalists" target="_blank" rel="noopener">
-              Play on itch.io
-              <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-ext"/></svg>
-            </a>
-            <a class="btn btn-outline" href="https://github.com/OliverNealDev/Minimalists" target="_blank" rel="noopener">
-              <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-              Source on GitHub
-            </a>
-          </div>
-    </div>
-
-    <!-- ============ NEXT ============ -->
-    <nav class="next-nav container" aria-label="More breakdowns">
-      <a class="prev" href="cyber-station.html">
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-        Previous: Cyber Station
-      </a>
-      <a href="wanted.html">
-        Next: Wanted
-        <svg class="icon icon-stroke" aria-hidden="true"><use href="#i-arrow"/></svg>
-      </a>
-    </nav>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom">
-        <span>© <span data-year>2026</span> Oliver Neal · <a href="privacy.html">Privacy</a></span>
-        <span><a href="index.html">oliverneal.dev</a> · <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js?v=2026-12-01"></script>
+<section class="next ground" data-g="wanted">
+<a class="board" href="wanted.html" tabindex="-1" aria-hidden="true" data-game="wanted" data-film="media/boards/wanted" data-av1="960 1600 2400" data-mp4="960 1600" style="--head:0;view-transition-name:wanted"><picture><source type="image/avif" srcset="media/boards/wanted-960.avif 960w, media/boards/wanted-1600.avif 1600w, media/boards/wanted-2400.avif 2400w" sizes="(max-width: 899px) 118vw, 86vw"><img src="media/boards/wanted-1600.jpg" alt="" width="1600" height="1151" loading="lazy" decoding="async"></picture></a>
+<div class="tag"><p>Next</p><h2><a href="wanted.html" data-game="wanted">Wanted</a></h2></div>
+</section>
+</main>
+<footer class="foot" id="contact">
+<div class="mail"><h2>Get in touch</h2>
+<p><a class="address" href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></p></div>
+<nav aria-label="Games"><h3>Games</h3><ul><li><a href="out-of-water.html">Out of Water</a></li><li><a href="cyber-station.html">Cyber Station</a></li><li><a href="minimalists.html">Minimalists</a></li><li><a href="wanted.html">Wanted</a></li><li><a href="unicellular.html">Unicellular</a></li><li><a href="tile-turfer.html">Tile Turfer</a></li><li><a href="tank-game.html">3D Netcode Tank Game</a></li><li><a href="space-bar.html">Space Bar Simulator</a></li><li><a href="pinnable.html">Pinnable</a></li></ul></nav>
+<nav aria-label="Elsewhere"><h3>Elsewhere</h3><ul><li><a href="https://github.com/OliverNealDev">GitHub</a></li><li><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></li><li><a href="https://olivernealdev.itch.io">itch.io</a></li><li><a href="https://www.youtube.com/@OliverNealDev">YouTube</a></li><li><a href="https://x.com/OliverNealDev">X</a></li><li><a href="https://bsky.app/profile/olivernealdev.bsky.social">Bluesky</a></li><li><a href="https://www.instagram.com/oliverneal04/">Instagram</a></li></ul></nav>
+<nav aria-label="More"><h3>More</h3><ul><li><a href="cv.html">CV</a></li><li><a href="posts.html">Posts</a></li><li><a href="privacy.html">Privacy</a></li></ul></nav>
+<p class="end">© 2026 Oliver Neal </p></footer>
 </body>
 </html>

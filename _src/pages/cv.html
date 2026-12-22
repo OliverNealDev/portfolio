@@ -1,0 +1,113 @@
+title: CV of Oliver Neal, Technical Director at Shiverbug Studios
+description: Unity and C#, gameplay, AI, multiplayer and performance. First Class BSc (Hons) Games Development, and Best Games Programming and Development Artefact at ExpoTees 2026.
+og: home
+data: cv
+class: cv
+---
+<div class="page">
+<div class="cv-top">
+<div>
+<h1>Oliver Neal</h1>
+<p class="lead">Unity and C# programmer, leading the tech at Shiverbug Studios.</p>
+<p class="links screen"><a href="Oliver_Neal_CV.pdf" download>Download as PDF</a></p>
+</div>
+<ul class="cv-links">
+<li><a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a></li>
+<li><a href="https://oliverneal.dev/">oliverneal.dev</a></li>
+<li><a href="https://github.com/OliverNealDev">github.com/OliverNealDev</a></li>
+<li><a href="https://www.linkedin.com/in/oliverjackneal/">linkedin.com/in/oliverjackneal</a></li>
+<li><a href="https://olivernealdev.itch.io">olivernealdev.itch.io</a></li>
+<li>Middlesbrough, UK</li>
+</ul>
+</div>
+
+<section>
+<h2>Profile</h2>
+<div>
+<p>I lead the tech on Out of Water, a two-player co-op 3D platformer in Unity 6. I work on its characters, enemy AI, splitscreen, online co-op (in testing) and performance, and I make tools for the team.</p>
+<p>First Class BSc (Hons) Games Development from Teesside University. Best Games Programming and Development Artefact at ExpoTees 2026, for Cyber Station. Nine projects before the studio, seven of them solo, most playable in the browser with their source on GitHub.</p>
+</div>
+</section>
+
+<section>
+<h2>Experience</h2>
+<div>
+<article>
+<h3>Technical Director, Shiverbug Studios</h3>
+<p class="when">October 2026 to now, full-time</p>
+<ul>
+<li>Lead the technical side of the studio and sit on its board. I write most of the studio’s code, alongside one of the founders, on a team of over a dozen.</li>
+<li>Built online co-op alongside splitscreen. It’s in testing, so far at a simulated 150 ms of lag.</li>
+<li>Split the code into core, game, online and UI assemblies, so gameplay no longer depends on the online session, and put the moveset and combat under automated tests.</li>
+<li>Took 15 to 18% of the draw calls out of splitscreen on the lowest quality tier.</li>
+<li>Own the build (git workflow, pull request review, a tagged playtest build every fortnight), the technical plan for the vertical slice, and the studio’s repositories and access.</li>
+<li>Get artists and designers working confidently in Unity and git: they branch and commit their own work, and open their own pull requests or hand me the branch.</li>
+</ul>
+</article>
+<article>
+<h3>Gameplay Programmer (internship), Shiverbug Studios</h3>
+<p class="when">July to September 2026, ten weeks</p>
+<ul>
+<li>Hired for the character and enemy code on Out of Water. By the end I was also the studio’s buildmaster.</li>
+<li>Rebuilt both playable characters and the enemies from single-file controllers onto component-driven finite and hierarchical state machines, and built the co-op moveset on top.</li>
+<li>Ran the performance pass: quality tiers, LOD and culling, measured branch to branch with a profiling tool I made for the team. Tried Unity’s GPU Resident Drawer and turned it off again when it cost more than it saved.</li>
+<li>Built splitscreen (per-player devices, cameras, character swapping) and a front end in UI Toolkit: HUD, character select, pause, save slots and a controls tutorial.</li>
+<li>Also water shaders in Shader Graph and HLSL, a decoupled FMOD audio layer, level design tools, and the studio’s website, <a href="https://shiverbugstudios.com/">shiverbugstudios.com</a>.</li>
+</ul>
+</article>
+</div>
+</section>
+
+<section>
+<h2>Skills</h2>
+<dl class="skills">
+<dt>Languages and engines</dt><dd>C#, Unity 6 (2D and 3D), Shader Graph, HLSL, Unreal Engine 5 (Blueprints)</dd>
+<dt>Gameplay and AI</dt><dd>Gameplay programming, systems design, finite and hierarchical state machines, AI navigation (NavMesh), local co-op and splitscreen, Unity Input System</dd>
+<dt>Performance</dt><dd>Profiling and frame analysis, time-sliced and multi-rate simulation, LOD and culling, quality tiers, runtime NavMesh baking</dd>
+<dt>Multiplayer</dt><dd>Netcode for GameObjects, Unity Authentication, Relay, Cloud Save</dd>
+<dt>Audio, UI and effects</dt><dd>FMOD, UI Toolkit, Unity UI, Cinemachine, particles</dd>
+<dt>Tools</dt><dd>Git and Git LFS, pull request review on a shared repository, Unity Test Framework, Visual Studio, JetBrains Rider</dd>
+</dl>
+</section>
+
+<section>
+<h2>Projects</h2>
+<div>
+<article>
+<h3><a href="https://oliverneal.dev/cyber-station.html">Cyber Station</a></h3>
+<p class="when">April 2026, solo, Unity and C#</p>
+<p>A station management game of 86 scripts and around 17,000 lines. Hundreds of passengers run off one shared tick, ten times a second, each picking the facility that costs least time: the wait in its queue plus the real walking time over the NavMesh, both in seconds. Six live ratings feed back into how full the trains run. My final-year project: 90 out of 100, and Best Games Programming and Development Artefact at ExpoTees 2026.</p>
+</article>
+<article>
+<h3><a href="https://oliverneal.dev/minimalists.html">Minimalists</a></h3>
+<p class="when">August 2025, solo, Unity and C#</p>
+<p>A strategy game about holding and taking buildings, with computer opponents written six different ways: a priority list, a scorer of every possible move, one that coordinates attacks from several buildings, one that plays the economy, one that reacts to winning or losing, and one that thinks in territory. Three of them play in the released levels.</p>
+</article>
+<article>
+<h3><a href="https://oliverneal.dev/wanted.html">Wanted</a></h3>
+<p class="when">May 2025, solo, one-week game jam, Unity 6 and C#</p>
+<p>A top-down stealth survival game: one detection meter that fills four times slower under cover, officers that patrol, chase and search where they last saw you, and a police force that grows car by car, on a 2D NavMesh baked at runtime.</p>
+</article>
+<article>
+<h3><a href="https://oliverneal.dev/unicellular.html">Unicellular</a></h3>
+<p class="when">February 2025, solo, Unity and C#</p>
+<p>An idle simulation stress-tested with 10,000 cells at once, kept smooth by one manager, several tick rates and a neighbour search spread over many frames.</p>
+</article>
+<article>
+<h3>Also</h3>
+<p>Tile Turfer (Unity, January 2026), 3D Netcode Tank Game (Unity, February 2025) and Pinnable (Unity, March 2024), all solo. In teams, Space Bar Simulator (Unreal Engine 5, team of ten, January 2026), where I built the player controller, the interaction system and the camera-blended stations, and Candy Corporate (Unity, April 2024), where I did level design and pixel art integration.</p>
+</article>
+</div>
+</section>
+<section>
+<h2>Education</h2>
+<dl class="dates">
+<dt>2026 to 2028</dt><dd>MA Games Design (with Advanced Practice), Teesside University, in progress</dd>
+<dt>2026</dt><dd>BSc (Hons) Games Development, Teesside University, First Class, 80% overall</dd>
+<dt>2025</dt><dd>FdSc Games Technologies, Newcastle College University Centre, 2:1</dd>
+<dt>2023</dt><dd>BTEC Level 3 National Foundation Diploma, Creative Digital Media Production, Newcastle College, Distinction</dd>
+</dl>
+</section>
+
+<p class="note">The latest version of this CV is at <a href="https://oliverneal.dev/Oliver_Neal_CV.pdf">oliverneal.dev/Oliver_Neal_CV.pdf</a>. Updated December 2026.</p>
+</div>

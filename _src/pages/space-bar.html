@@ -1,0 +1,47 @@
+title: Space Bar Simulator, my part of it, by Oliver Neal
+description: A diner on an asteroid, made by a team of ten in Unreal Engine 5. I built the player, the interaction system every prop uses, and the stations that borrow the camera.
+og: space-bar
+data: space-bar
+---
+<section class="hero flat">
+<div class="say">
+<h1 class="name">Space Bar Simulator</h1>
+<p class="pitch">A 1950s diner on an asteroid, serving aliens against the clock.</p>
+</div>
+<figure>
+{{film space-bar/diner | The diner in Space Bar Simulator: a checkerboard floor, red stools and a long bar under neon strips | (max-width: 899px) 100vw, 60vw | as space-bar | first}}
+<figcaption>The diner is the work of the team’s artists and designers. This page covers the parts I built.</figcaption>
+</figure>
+<div class="tag facts">
+<p>Made by a team of ten in Unreal Engine 5 for a studio module at Teesside, finished in January 2026. I was a gameplay programmer: I built the player, the interaction system and the stations. The source belongs to the team and is private.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>One question for every prop</h2>
+<div class="body">
+<p>At first the player’s code knew about every kind of object it could use, and on a team of ten that meant everyone editing the same Blueprint. I replaced it with one question. A line from the camera finds what you’re looking at, and asks it whether it can be used. If it can, the object does the rest itself.</p>
+<p>After that anyone could add a beer tap or a tray without touching the player’s Blueprint. I taught the rest of the team how to use it, so designers and artists could build on it without waiting for me.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Stations borrow the camera</h2>
+<div class="body">
+<p>The beer taps and the computer pull you in close. The station remembers your view, gives you a cursor, takes away your movement and glides the camera to its own. Leaving undoes it all.</p>
+<figure>
+{{pic space-bar/station | An Unreal Blueprint graph blending the player’s view to a station’s camera}}
+<figcaption>Entering a station: cursor on, input swapped, camera blended across.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>All of this is Blueprint, and git can’t merge two people’s changes to one graph. The interaction system belongs in C++, with Blueprints for what each prop does.</p>
+<p>The player’s controller looks up the character again on every movement input. Once, at the start, would be enough.</p>
+</div>
+</section>
+
+{{next pinnable}}

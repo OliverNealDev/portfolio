@@ -1,0 +1,74 @@
+title: Tile Turfer, how it works, by Oliver Neal
+description: How Tile Turfer works: the share of the floor you hold sets how fast both sides shoot, and the cave is new every time.
+og: tile-turfer
+data: tile-turfer
+---
+<section class="hero">
+<div class="say">
+<h1 class="name">Tile Turfer</h1>
+<p class="pitch">A shooter about painting the floor.</p>
+</div>
+{{board tile-turfer first}}
+<div class="tag facts">
+<p>Made alone in Unity 6 for a university module, January 2026.</p>
+<p class="links">{{links tile-turfer}}</p>
+</div>
+</section>
+
+<figure class="main-film">
+{{film tile-turfer/fight | The player in Tile Turfer painting the floor blue while enemies paint it red}}
+<figcaption>You’re blue. The spiked ones are bombs: shoot one and it paints for you.</figcaption>
+</figure>
+
+<section class="sec">
+<h2>The floor sets the fire rate</h2>
+<div class="body">
+<p>The share of the floor that’s your colour sets how fast you shoot, from four shots a second up to twelve. It’s the gap between shots that shrinks evenly, so the last quarter of the floor is worth five times the first. At a quarter, half and three quarters of the floor your shots spread into a wider pattern.</p>
+<p>The enemies read the same number, so the better you’re doing the harder they hit back: from three shots a second to nine, with the same wider patterns at the same marks.</p>
+<p>I tied the fire rate to the floor to stop people hiding in a corner. If standing still costs you your fire rate, you go and take some ground.</p>
+<p>Now and then an enemy leaves a spiked bomb behind, which keeps splashing the floor red. Shoot it and it goes off in your colour.</p>
+<figure>
+{{pic tile-turfer/player-view | Tile Turfer with the interface on: the player’s fire rate, the share of the floor held and a small map}}
+<figcaption>About a third of the floor, so 5.2 shots a second.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>A new cave every time</h2>
+<div class="body">
+<p>Each arena starts as random noise, smoothed until it looks like a cave, with any pocket you couldn’t reach filled in. The map the enemies walk on is built straight afterwards.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>Enemies go for your floor</h2>
+<div class="body">
+<p>An enemy that can see you comes after you, and keeps coming for three seconds after it loses you. The rest of the time it scores the floor around it and goes for the best tile: your colour first, bare floor close behind, never its own.</p>
+{{code TileTurfer Assets/Scripts/EnemyController.cs | Scoring one tile, from}}
+Color tileColor = turfTilemap.GetColor(checkPos);
+bool isEnemyColor = turfManager.IsColorSimilar(tileColor, turfManager.enemyColor);
+if (isEnemyColor) continue;
+
+bool isPlayerColor = turfManager.IsColorSimilar(tileColor, turfManager.playerColor);
+
+float score = 0f;
+
+if (isPlayerColor) score = blueTileWeight;
+else score = whiteTileWeight;
+
+score += UnityEngine.Random.Range(0f, randomScoreNoise);
+
+// ... keep it if it’s the best so far
+{{end}}
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Your lead still feeds itself. More floor means faster fire, and faster fire takes more floor. The enemies speed up with you, but there are never more than three of them. There’s code to send more as you gain ground, but in the released version the minimum and maximum are both three, so it does nothing. I’d switch that on and tune it.</p>
+</div>
+</section>
+
+{{next tank-game}}

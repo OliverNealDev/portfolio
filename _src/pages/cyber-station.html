@@ -1,0 +1,108 @@
+title: Cyber Station, how it works, by Oliver Neal
+description: How Cyber Station works: passengers who add up the queue and the walk in seconds, a map that’s only rebuilt when the floor grows, and ratings that make a good station harder to run.
+og: cyber-station
+data: cyber-station
+---
+<section class="hero">
+<div class="say">
+<h1 class="name">Cyber Station</h1>
+<p class="pitch">A railway station you design and run, and the crowd that has to get through it.</p>
+</div>
+{{board cyber-station first}}
+<div class="tag facts">
+<p>My final-year project, made alone in Unity in 2026. It scored 90 out of 100 and won <a href="posts.html#2026-06-25">Best Games Programming and Development Artefact at ExpoTees 2026</a>.</p>
+<p class="links">{{links cyber-station}}</p>
+</div>
+</section>
+
+<figure class="main-film">
+{{film cyber-station/hall | One passenger walks from a purple arrivals pad, past a queue at the nearest ticket machines, to a free one at the far end, and leaves with an orange visor}}
+<figcaption>Follow the passenger in the middle, from the arrivals pad. There’s a queue at the nearest machine, so they walk on to one that nobody else is heading for. Once they’ve paid, their visor turns the colour of their train.</figcaption>
+</figure>
+
+<section class="sec">
+<h2>Passengers choose by time</h2>
+<div class="body">
+<p>Everyone who walks in may want something before their train: a ticket, food, a drink, a wash, a rest. Sending them to the nearest machine looks wrong straight away, because the nearest machine is often the one with the queue.</p>
+<p>So each passenger works in seconds. The queue is everyone waiting or already on their way, times how long that machine takes. The walk becomes seconds too, by measuring the real path around the walls and dividing by walking speed. Add the two together and an empty machine further away can beat a near one with six people at it.</p>
+{{code CyberStation Assets/Scripts/Managers/PassengerManager.cs | Picking a machine, from}}
+for (int i = 0; i < facilities.Count; i++)
+{
+    StationFacility facility = facilities[i];
+
+    // ... skip a machine that can’t take anyone else
+
+    float estimatedWait = facility.GetEstimatedQueueWaitTime();
+    float estimatedWalkTime = EstimateWalkTimeToService(passenger, facility);
+    float totalEstimatedDelay = estimatedWait + estimatedWalkTime;
+
+    if (totalEstimatedDelay < bestWait)
+    {
+        bestWait = totalEstimatedDelay;
+        bestFacility = facility;
+    }
+}
+{{end}}
+<p style="margin-top:2em">That’s one route for every machine of the kind they want, so they don’t do it all the time. A passenger chooses once, when they need something. If you build another machine while they’re on their way, they switch to it only if it saves them more than four seconds. If there’s no complete route, the walk is counted as a straight line.</p>
+<p>One manager makes everyone’s decisions, ten times a second, instead of hundreds of passengers each working things out every frame.</p>
+</div>
+</section>
+
+<section class="sec">
+<h2>The map is only rebuilt when the floor grows</h2>
+<div class="body">
+<p>Passengers find their way over a map of the walkable floor, and rebuilding that map stops the game while it runs. Doing it every time you put down a bin was out of the question. Buildings cut their own shape out of the existing map instead, and the full rebuild only happens when you buy more floor.</p>
+<p>The awkward part is who is standing there at the time. A rebuild takes a waiting crowd for walls and leaves people-shaped holes in the floor. So everyone is switched off first and switched back on afterwards, even if the rebuild fails.</p>
+{{code CyberStation Assets/Scripts/NavMeshManager.cs | Hide, rebuild, restore, from}}
+List<ColliderState> litterColliders = DisableLitterCollidersForBake();
+List<ColliderState> characterColliders = DisablePersonCollidersForBake();
+List<RendererState> characterRenderers = DisablePersonRenderersForBake();
+
+try
+{
+    _navMeshManager.BuildNavMesh();
+}
+finally
+{
+    RestoreRendererStates(characterRenderers);
+    RestoreColliderStates(characterColliders);
+    RestoreColliderStates(litterColliders);
+}
+{{end}}
+</div>
+</section>
+
+<section class="sec">
+<h2>A better station gets harder</h2>
+<div class="body">
+<p>Six things are scored once a second: cleanliness, crowding, queues, service, decoration and choice. Their average is the station’s star rating, and the star rating sets how full the trains run. So doing well brings more people into the same station.</p>
+<p>Each score moves a fifth of the way to its target every second, so the stars drift instead of flickering.</p>
+<figure>
+{{pic cyber-station/ratings | The ratings screen in Cyber Station: no stars for cleanliness, four for queue lengths, five for everything else and four overall, with a stuck crowd behind it}}
+<figcaption>Seven in eight of the machines sold, and no janitors for 14 minutes. The floor is filthy, a crowd is stuck waiting for tickets, and the station still gets four stars.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>Staff don’t fight over jobs</h2>
+<div class="body">
+<p>Janitors and security drones each have a coordinator that hands out work. It gives each one the nearest job nobody has taken, so two janitors never set off for the same piece of litter. Drones are the same kind of staff underneath, so they only needed a character and a coordinator of their own.</p>
+<figure>
+{{film cyber-station/staff | A drone’s blue beam over a passenger beside a yellow train, with two round grey janitors on the floor nearby | (max-width: 899px) 178vw, 64vw | at 8%}}
+<figcaption>The round grey ones are janitors. The drone is on its rounds, checking tickets.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>What I’d change</h2>
+<div class="body">
+<p>Progression, money and staff call each other in a loop, so none of the three can be understood on its own. The whole project is 86 scripts and about 17,000 lines, and that knot is the part I’d undo first.</p>
+<p>The ratings are too kind, as the picture above shows, for two reasons. The stars are a plain average, so one score at zero is hidden by four at five. And the crowd stuck without tickets barely counts: the queue score only sees people who got into a queue, and the service score only sees people who’ve given up. I’d count everyone who’s stuck, and let the worst score pull the rating down.</p>
+<p>There are no tests. The crowd, the queues and the ratings all run at a fixed rate, which makes them the easiest parts of the project to test, and they’re where balance bugs hid longest.</p>
+<p>Saves carry no version number, so changing what a save holds breaks the old ones. A version, and a way to bring old saves up to date, is a day’s work I should have done early.</p>
+</div>
+</section>
+
+{{next minimalists}}

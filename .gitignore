@@ -8,3 +8,6 @@ CyberStationLinkedIn.mp4
 
 # Editor and tool settings
 .idea/
+
+# Python
+__pycache__/
