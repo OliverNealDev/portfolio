@@ -500,7 +500,9 @@ html { scroll-padding-top: calc(var(--bar) + 16px); }
 /* the job */
 .water { background: #101416; color: #fff; padding-bottom: calc(var(--u) * 5.5); }
 .water .lead { display: block; }
-.water .lead .film, .water .lead img { width: 100%; aspect-ratio: 2.1; object-fit: cover; }
+.water .lead .film, .water .lead img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+@media screen and (min-width: 56.25em) { .water .lead .film, .water .lead img { aspect-ratio: 1.95; } }
+.water .lead :is(img, video) { object-position: 50% 100%; }
 .water .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: calc(var(--u) * 5); padding: calc(var(--u) * 4) var(--m); align-items: start; }
 .water h2 { font-size: clamp(2.25rem, calc(var(--u) * 5), 6rem); margin: .1em 0 .45em; }
 .water h2 a { text-decoration: none; }
