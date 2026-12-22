@@ -186,7 +186,6 @@ button:hover { text-decoration-thickness: 2px; }
 .rows h3 { font-size: 1.375rem; }
 
 .about { display: grid; grid-template-columns: minmax(0, var(--side)) minmax(0, 1fr); gap: 0 calc(var(--u) * 5); align-items: start; }
-.about .face img { filter: grayscale(1); }   /* colour belongs to the games */
 .about h2 { margin-bottom: .5em; }
 .about .text p + p { margin-top: .85em; }
 .dates { margin-top: 1.75em; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 32px; }
@@ -535,7 +534,7 @@ html { scroll-padding-top: calc(var(--bar) + 16px); }
 .wrap { padding: calc(var(--u) * 5.5) var(--m) 0; }
 .wrap > h2 { margin-bottom: .8em; }
 .me { display: grid; grid-template-columns: 1fr 1.35fr 1.35fr; gap: calc(var(--u) * 4); align-items: start; padding-bottom: calc(var(--u) * 6); }
-.me .face img { filter: grayscale(1); width: 100%; }
+.me .face img { width: 100%; }
 .me h2 { margin-bottom: .5em; }
 .me .text p + p { margin-top: .85em; }
 .me .text .go { margin-top: 1.4em; }
