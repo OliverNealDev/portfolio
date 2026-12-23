@@ -29,6 +29,8 @@ GAMES = {
     "unicellular": dict(name="Unicellular", head=0, alt="Unicellular from above: glowing cells with little faces, drifting and fighting in the dark"),
     "tile-turfer": dict(name="Tile Turfer", head=0, alt="Tile Turfer from above: a cave whose floor is being painted blue and red"),
 }
+# Cyber Station opens on its film and has a board as well, a thick one: its trains are cut through, and so is the trench they run in.
+ALSO = {"cyber-station": dict(head=.06, slab=.0437, alt="Cyber Station as a model: a cyan train and a magenta one cut through at the edge of the platforms, with ticket machines, kiosks, lamps and a crowd of passengers")}
 # Games without a board: their name, and the film or picture that stands for them.
 OTHERS = {
     "out-of-water": ("Out of Water", "out-of-water/surf"),
@@ -110,11 +112,11 @@ def film_attrs(name):
 
 
 def board(slug, link=None, first=False, name=""):
-    g = GAMES[slug]
+    g = ALSO.get(slug) or GAMES[slug]
     sizes = "(max-width: 899px) 118vw, 86vw"
     tag, extra = ("a", f' href="{link}" tabindex="-1" aria-hidden="true" data-game="{slug}"') if link else ("div", "")
     extra += f' id="{name}"' if name else ""
-    return (f'<{tag} class="board"{extra}{film_attrs("boards/" + slug)} style="--head:{g["head"]};view-transition-name:{slug}">'
+    return (f'<{tag} class="board"{extra}{film_attrs("boards/" + slug)} style="--head:{g["head"]}{f";--slab:{g['slab']}" if "slab" in g else ""};{f"view-transition-name:{slug}" if slug in GAMES else ""}">'
             f'{picture("boards/" + slug, "" if link else g["alt"], sizes, first)}</{tag}>')
 
 
