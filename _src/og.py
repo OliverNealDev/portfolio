@@ -11,9 +11,9 @@ import build
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARDS = {  # file: (headline, line under it, board or picture)
-    "home": ("Oliver Neal", "Unity and C# programmer, leading the tech at Shiverbug Studios", "board:cyber-station"),
+    "home": ("Oliver Neal", "Unity and C# programmer, leading the tech at Shiverbug Studios", "out-of-water/surf"),
     "out-of-water": ("Out of Water", "My part of it", "out-of-water/surf"),
-    "cyber-station": ("Cyber Station", "How it works", "board:cyber-station"),
+    "cyber-station": ("Cyber Station", "How it works", "cyber-station/station"),
     "minimalists": ("Minimalists", "How it works", "board:minimalists"),
     "wanted": ("Wanted", "How it works", "board:wanted"),
     "unicellular": ("Unicellular", "How it works", "board:unicellular"),

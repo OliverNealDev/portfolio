@@ -1,17 +1,14 @@
 title: Out of Water, my part of it, by Oliver Neal
-description: A two-player co-op 3D platformer in development at Shiverbug Studios. I built the characters, the co-op moves, the enemies and the splitscreen, and I lead the tech.
+description: A two-player co-op 3D platformer in development at Shiverbug Studios. I rebuilt the characters and the enemies, built the co-op moves and the splitscreen, and lead the tech.
 og: out-of-water
 data: out-of-water
-parts: no
 ---
-<section class="hero flat">
+<section class="hero split">
 <div class="say">
 <h1 class="name">Out of Water</h1>
-<p class="pitch">A co-op platformer for two. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where he can’t.</p>
+<p class="pitch">A co-op platformer for two. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where the turtle can’t.</p>
 </div>
-<figure>
-{{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf past a beach | (max-width: 899px) 100vw, 60vw | as out-of-water | first}}
-</figure>
+{{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf down a waterfall and past a beach | (max-width: 899px) 100vw, 80vw | as out-of-water | first}}
 <div class="tag facts">
 <p>In development at Shiverbug Studios, in Unity 6. I’m the studio’s Technical Director, and I write most of the code, alongside one of the founders. The art, animation and sound are the team’s.</p>
 <p class="links"><a href="https://shiverbugstudios.com/">Shiverbug Studios</a><a href="https://shiverbugstudios.com/team/oliver-neal.html">My team page</a></p>
@@ -22,8 +19,8 @@ parts: no
 <h2>Two characters, built from states</h2>
 <div class="body">
 <p>I joined as an intern in July 2026, to write character and enemy code. Each character was one long script. I rebuilt both of them, and the enemies, as components driven by state machines, finite and hierarchical.</p>
-<figure>
-{{film out-of-water/reef | The turtle swimming over a coral reef | (max-width: 899px) 178vw, 64vw}}
+<figure class="wide">
+{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 178vw, 64vw}}
 </figure>
 </div>
 </section>
@@ -45,8 +42,8 @@ parts: no
 <p>I built the splitscreen, with a device and a camera for each player and a way to swap characters. The front end is mine too, in UI Toolkit: the HUD, character select, pause, save slots and a controls tutorial.</p>
 <p>Online co-op runs alongside it. That’s in testing, so far at a simulated 150 ms of lag.</p>
 <figure class="wide">
-{{film out-of-water/split | Splitscreen: the turtle and the seagull crossing bamboo platforms beside a waterfall, each with half of the screen | (max-width: 899px) 100vw, 64vw}}
-<figcaption>A playtest build, December 2026.</figcaption>
+{{film out-of-water/split | Splitscreen: the seagull trying on a hat at a shop in one half, and the turtle fighting crabs in the other | (max-width: 899px) 100vw, 64vw}}
+<figcaption>A playtest build.</figcaption>
 </figure>
 </div>
 </section>
@@ -55,8 +52,8 @@ parts: no
 <h2>Enemies and combat</h2>
 <div class="body">
 <p>The crabs run on state machines of their own. Since October I’ve put the characters’ moves and the combat under automated tests.</p>
-<figure>
-{{film out-of-water/fight | The turtle spinning into a crab while the seagull knocks another back | (max-width: 899px) 178vw, 64vw}}
+<figure class="wide">
+{{film out-of-water/fight | The turtle spinning into a crab while the seagull kicks another away | (max-width: 899px) 178vw, 64vw}}
 </figure>
 </div>
 </section>

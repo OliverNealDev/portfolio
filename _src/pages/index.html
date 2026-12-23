@@ -1,51 +1,62 @@
 title: Oliver Neal, Unity and C# programmer, Technical Director at Shiverbug Studios
-description: Unity and C# programmer leading the tech at Shiverbug Studios. Crowd simulations, enemy AI and player characters, with games you can play and source you can read.
+description: Unity and C# programmer leading the tech at Shiverbug Studios. Player characters, enemy AI and crowd simulations, with games you can play and source you can read.
 og: home
 data: home
 ---
-<section class="hero ground" data-g="cyber-station">
+<section class="hero split ground" data-g="out-of-water">
 <div class="say">
 <h1>I’m Oliver Neal, a Unity and C# programmer leading the tech at Shiverbug Studios.</h1>
-<p>I write crowd simulations, enemy AI and player characters.</p>
-<p class="go"><a class="btn" href="#work">See the games</a><a class="btn line" href="cv.html">CV</a><a href="https://github.com/OliverNealDev">GitHub</a><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></p>
+<p>I write player characters, enemy AI and crowd simulations.</p>
+<p class="go"><a class="btn" href="#work">See the games</a><a class="btn line" href="cv.html">CV</a><span class="both"><a href="https://github.com/OliverNealDev">GitHub</a><a href="https://www.linkedin.com/in/oliverjackneal/">LinkedIn</a></span></p>
 </div>
-{{board cyber-station link first}}
+<a class="film" href="out-of-water.html" tabindex="-1" aria-hidden="true" data-game="out-of-water"{{filmdata out-of-water/surf}} style="view-transition-name:out-of-water">{{pic out-of-water/surf | | (max-width: 899px) 100vw, 80vw | first}}</a>
 <div class="tag">
-<h2><a href="cyber-station.html" data-game="cyber-station">Cyber Station</a></h2>
-<p>A railway station you build and run. When passengers want a ticket or some food, they add up the queue and the walk and go wherever is quickest.</p>
-<p class="links"><a href="cyber-station.html" data-game="cyber-station" aria-label="How it works: Cyber Station">How it works</a><a href="https://olivernealdev.itch.io/cyber-station" aria-label="Play Cyber Station">Play</a><a href="https://github.com/OliverNealDev/CyberStation" aria-label="Source of Cyber Station">Source</a></p>
+<p class="meta">In development</p>
+<h2><a href="out-of-water.html" data-game="out-of-water">Out of Water</a></h2>
+<p>A two-player co-op 3D platformer in Unity 6. I write most of the code.</p>
+<p class="links"><a href="out-of-water.html" data-game="out-of-water">My part of it</a></p>
 </div>
 </section>
 
 <dl class="strip">
-<div><dt>Technical Director</dt><dd>Shiverbug Studios, since October 2026</dd></div>
-<div><dt>First Class degree</dt><dd>BSc (Hons) Games Development, Teesside University</dd></div>
 <div><dt>ExpoTees 2026 award</dt><dd>Best Games Programming and Development Artefact, for Cyber Station</dd></div>
-<div><dt>Nine games</dt><dd>Seven made alone. Most play in your browser, with their source on GitHub.</dd></div>
+<div><dt>Nine earlier games</dt><dd>Seven made alone. Most play in your browser, with their source on GitHub.</dd></div>
+<div><dt>First Class degree</dt><dd>BSc (Hons) Games Development, Teesside University</dd></div>
 </dl>
 
-<section class="water" id="studio">
-<a class="film lead" href="out-of-water.html" tabindex="-1" aria-hidden="true" data-game="out-of-water"{{filmdata out-of-water/surf}} style="view-transition-name:out-of-water">{{pic out-of-water/surf | | 100vw}}</a>
-<div class="intro">
-<div>
-<p class="meta">At Shiverbug Studios, in development</p>
-<h2><a href="out-of-water.html" data-game="out-of-water">Out of Water</a></h2>
+<div id="work">
+<section class="mine ground" id="studio" data-g="out-of-water">
+<div class="words">
+<h2>What I’ve built for Out of Water</h2>
+<p>I rebuilt both characters and the enemies, and built the co-op moves and the splitscreen. One of the founders programs as well, and the art, animation and sound are the team’s.</p>
+<div class="low">
+<p>We’re a team of over a dozen. I joined as an intern in July 2026 and became Technical Director in October. I put out a playtest build every fortnight.</p>
 <p class="go"><a class="btn" href="out-of-water.html" data-game="out-of-water">My part of it</a><a href="https://shiverbugstudios.com/">Shiverbug Studios</a></p>
 </div>
-<div class="words">
-<p>A two-player co-op 3D platformer in Unity 6. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where he can’t.</p>
-<p>We’re a team of over a dozen. I write most of the code, alongside one of the founders, and put out a playtest build every fortnight. I joined as an intern in July 2026 and became Technical Director in October.</p>
 </div>
-</div>
-<div class="four">
-<figure>{{film out-of-water/reef | The turtle swimming over a coral reef | (max-width: 899px) 100vw, 25vw}}<figcaption><b>Characters</b> Both playable characters, rebuilt as state machines.</figcaption></figure>
-<figure>{{film out-of-water/glide | The seagull gliding with the turtle hanging below | (max-width: 899px) 100vw, 25vw}}<figcaption><b>Co-op moves</b> Riding, launching and gliding, built on top of those states.</figcaption></figure>
-<figure>{{film out-of-water/split | Two players on one screen, crossing bamboo platforms by a waterfall | (max-width: 899px) 100vw, 25vw}}<figcaption><b>Splitscreen</b> A device and a camera for each player, and swapping characters. Online play is in testing.</figcaption></figure>
-<figure>{{film out-of-water/fight | The turtle and the seagull fighting crabs on a beach | (max-width: 899px) 100vw, 25vw}}<figcaption><b>Enemies and combat</b> State machines again, with the moves and combat under automated tests.</figcaption></figure>
+<div class="pairs">
+<figure>{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 100vw, 34vw}}<figcaption><b>Characters</b> The turtle and the seagull, both rebuilt as state machines.</figcaption></figure>
+<figure>{{film out-of-water/co-op | The seagull gliding with the turtle hanging below, then riding on his back, then being flung into the air | (max-width: 899px) 100vw, 34vw}}<figcaption><b>Co-op moves</b> Riding, launching and gliding as a pair.</figcaption></figure>
+<figure>{{film out-of-water/fight | The turtle and the seagull fighting crabs on a beach | (max-width: 899px) 100vw, 34vw}}<figcaption><b>Enemies and combat</b> Crabs with state machines of their own. Moves and combat are under automated tests.</figcaption></figure>
+<figure>{{film out-of-water/split | Two players on one screen: the seagull trying on a hat at a shop, and the turtle fighting crabs | (max-width: 899px) 100vw, 34vw}}<figcaption><b>Splitscreen</b> A device and a camera for each player, and swapping characters. Online play is in testing.</figcaption></figure>
 </div>
 </section>
 
-<div id="work">
+<section class="dark">
+<a class="film lead" href="cyber-station.html" tabindex="-1" aria-hidden="true" data-game="cyber-station"{{filmdata cyber-station/station}} style="view-transition-name:cyber-station">{{pic cyber-station/station | | (max-width: 899px) 178vw, 100vw}}</a>
+<div class="intro">
+<div>
+<p class="meta">Unity, made alone, April 2026</p>
+<h2><a href="cyber-station.html" data-game="cyber-station">Cyber Station</a></h2>
+<p class="go"><a class="btn" href="cyber-station.html" data-game="cyber-station" aria-label="How it works: Cyber Station">How it works</a><a class="btn line" href="https://olivernealdev.itch.io/cyber-station" aria-label="Play Cyber Station">Play</a><a href="https://github.com/OliverNealDev/CyberStation" aria-label="Source of Cyber Station">Source</a></p>
+</div>
+<div class="words">
+<p>A railway station you build and run. When passengers want a ticket or some food, they add up the queue and the walk and go wherever looks quickest.</p>
+<p>It was my final-year project. It scored 90 out of 100 and won Best Games Programming and Development Artefact at ExpoTees 2026.</p>
+</div>
+</div>
+</section>
+
 <section class="band ground l" data-g="minimalists">
 {{board minimalists link}}
 <div class="tag">

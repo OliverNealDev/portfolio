@@ -7,8 +7,8 @@ Also writes sitemap.xml. Needs Python 3 and Pillow (only to read the size of eac
 
 A page is a few `key: value` lines, a line of three dashes, then its HTML. Inside the HTML:
 
-    {{board cyber-station}}                       a game's board: a still, and its film if there is one
-    {{film cyber-station/platforms | alt text}}   a 16:9 film with its still
+    {{board minimalists}}                         a game's board: a still, and its film if there is one
+    {{film cyber-station/station | alt text}}     a 16:9 film with its still
     {{pic cyber-station/ratings | alt text}}      a picture
     {{next wanted}}                               the next game, at the end of a page
     {{code Repo path/to/File.cs | what it is}}    an excerpt, up to {{end}}
@@ -24,7 +24,6 @@ EMAIL = "oliverjn04@gmail.com"
 
 # Each game's board: what is on it, and how far things on it stand up past its back edges (in board widths).
 GAMES = {
-    "cyber-station": dict(name="Cyber Station", head=.03, alt="Cyber Station from above: a cyan train and a magenta one at the platforms of a neon railway station, with ticket machines, kiosks, lamps and a crowd of passengers"),
     "minimalists": dict(name="Minimalists", head=0, alt="Minimalists from above: coloured buildings on a dark map, with units marching between them"),
     "wanted": dict(name="Wanted", head=0, alt="Wanted from above: a dark forest beside a road, where police with torches, a patrol car and a helicopter hunt one runaway"),
     "unicellular": dict(name="Unicellular", head=0, alt="Unicellular from above: glowing cells with little faces, drifting and fighting in the dark"),
@@ -33,6 +32,7 @@ GAMES = {
 # Games without a board: their name, and the film or picture that stands for them.
 OTHERS = {
     "out-of-water": ("Out of Water", "out-of-water/surf"),
+    "cyber-station": ("Cyber Station", "cyber-station/station"),
     "tank-game": ("3D Netcode Tank Game", "tank-game/driving"),
     "space-bar": ("Space Bar Simulator", "space-bar/diner"),
     "pinnable": ("Pinnable", "pinnable/play"),
@@ -201,7 +201,7 @@ def posts():
 
 
 def latest_shot():
-    i = json.loads(read(HERE, "posts.json"))[0]["images"][-1]
+    i = json.loads(read(HERE, "posts.json"))[0]["images"][0]
     return f'<img src="{i["src"]}" alt="{html.escape(i["alt"])}" width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async">'
 
 
@@ -252,7 +252,7 @@ def top(url, base, films):
     here = lambda u: ' aria-current="page"' if url == u else ""
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top">
-<p class="who"><a href="{at or '#top'}">Oliver Neal</a><span>Technical Director, Shiverbug Studios</span></p>
+<p class="who"><a href="{at or '#top'}">Oliver Neal</a><span>Technical Director<i>, Shiverbug Studios</i></span></p>
 <div class="end">{PAUSE if films else ""}<nav aria-label="Site"><a href="{at}#work">Games</a><a class="roomy" href="{base}out-of-water.html"{here("out-of-water.html")}>Out of Water</a><a class="roomy" href="{at}#about">About</a><a href="{base}cv.html"{here("cv.html")}>CV</a><a class="btn" href="#contact">Contact</a></nav></div>
 </header>'''
 
@@ -264,7 +264,8 @@ ELSEWHERE = [("GitHub", "https://github.com/OliverNealDev"), ("LinkedIn", "https
 def foot(url, base, paused):
     stop = "" if paused else '<button type="button" data-motion hidden>Pause motion</button>'   # only where the header hasn't got one
     games = "".join(f'<li><a href="{base}{slug}.html">{name}</a></li>' for slug, name in
-                    [("out-of-water", "Out of Water")] + [(k, v["name"]) for k, v in GAMES.items()] + [(k, OTHERS[k][0]) for k in ("tank-game", "space-bar", "pinnable")])
+                    [(k, OTHERS[k][0]) for k in ("out-of-water", "cyber-station")] + [(k, v["name"]) for k, v in GAMES.items()] + [(k, OTHERS[k][0]) for k in ("tank-game", "space-bar", "pinnable")])
+    games += '<li><a href="https://jurgenwithwings.itch.io/candycorporate">Candy Corporate</a></li>'   # its page is on itch.io
     away = "".join(f'<li><a href="{u}">{n}</a></li>' for n, u in ELSEWHERE)
     return f'''<footer class="foot" id="contact">
 <div class="mail"><h2>Get in touch</h2>
@@ -315,7 +316,7 @@ def build():
             body = body.replace("</figure>", f"{PAUSE_LOW}\n</figure>", 1)
         slug = f[:-5]
         cls = (f' class="{meta["class"]}"' if "class" in meta else "")
-        ground = slug if slug in GAMES or slug in OTHERS else "cyber-station" if f == "index.html" else ""
+        ground = slug if slug in GAMES or slug in OTHERS else "out-of-water" if f == "index.html" else ""
         top_of = head(meta, f).replace('<html lang="en-GB">', f'<html lang="en-GB" data-g="{ground}">') if ground else head(meta, f)
         out = f'{top_of}\n<body id="top"{cls}>\n{top(f, base, films)}\n<main id="main">\n{body.strip()}\n</main>\n{foot(f, base, films)}\n</body>\n</html>\n'
         with open(os.path.join(ROOT, f), "w", encoding="utf-8", newline="\n") as fh:
