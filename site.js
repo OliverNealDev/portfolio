@@ -28,7 +28,7 @@
     var sizes = (av1 ? el.dataset.av1 : el.dataset.mp4).split(" ").map(Number);
     var pick = sizes[sizes.length - 1];
     for (var i = 0; i < sizes.length; i++) if (sizes[i] >= need * 0.8) { pick = sizes[i]; break; }
-    return el.dataset.film + "-" + pick + (av1 ? ".av1.mp4" : ".mp4");
+    return el.dataset.film + "-" + pick + (av1 ? ".av1.mp4" : ".mp4") + "?v=" + el.dataset.v;
   }
 
   /* Opening a game keeps its film running: the page being left hands over the moment it had reached and a picture of it,

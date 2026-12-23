@@ -11,7 +11,7 @@
 <meta property="og:title" content="3D Netcode Tank Game, how it works, by Oliver Neal">
 <meta property="og:description" content="A two-player online tank game made in Unity to learn networking, where the server fires every shot and decides every hit.">
 <meta property="og:url" content="https://oliverneal.dev/tank-game.html">
-<meta property="og:image" content="https://oliverneal.dev/og/tank-game.jpg">
+<meta property="og:image" content="https://oliverneal.dev/og/tank-game.jpg?v=d947bc71">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -19,8 +19,8 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=da89ff27">
-<script src="site.js?v=55c4997d" defer blocking="render"></script>
+<link rel="stylesheet" href="site.css?v=f06c470d">
+<script src="site.js?v=863655cc" defer blocking="render"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://oliverneal.dev/tank-game.html#article","url":"https://oliverneal.dev/tank-game.html","headline":"How 3D Netcode Tank Game works","description":"A two-player online tank game made in Unity to learn networking, where the server fires every shot and decides every hit.","image":"https://oliverneal.dev/og/tank-game.jpg","datePublished":"2026-07-09","dateModified":"2026-12-23","inLanguage":"en-GB","author":{"@id":"https://oliverneal.dev/#person"},"publisher":{"@id":"https://oliverneal.dev/#person"},"isPartOf":{"@id":"https://oliverneal.dev/#website"},"about":{"@id":"https://oliverneal.dev/tank-game.html#game"},"breadcrumb":{"@id":"https://oliverneal.dev/tank-game.html#breadcrumb"},"keywords":["Unity 6","C#","Netcode for GameObjects","Multiplayer","Server-side hit detection","Unity Relay"]},{"@type":"VideoGame","@id":"https://oliverneal.dev/tank-game.html#game","name":"3D Netcode Tank Game","description":"A two-player online tank game where the server fires every shot and decides every hit.","url":"https://oliverneal.dev/tank-game.html","image":"https://oliverneal.dev/og/tank-game.jpg","author":{"@id":"https://oliverneal.dev/#person"},"creator":{"@id":"https://oliverneal.dev/#person"},"datePublished":"2025-02","genre":["Shooter","Multiplayer"],"gamePlatform":"PC","playMode":"MultiPlayer","applicationCategory":"GameApplication","inLanguage":"en","codeRepository":"https://github.com/OliverNealDev/NetcodeTankGame","sameAs":"https://github.com/OliverNealDev/NetcodeTankGame"},{"@type":"BreadcrumbList","@id":"https://oliverneal.dev/tank-game.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oliverneal.dev/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://oliverneal.dev/#work"},{"@type":"ListItem","position":3,"name":"3D Netcode Tank Game"}]}]}</script>
 </head>
 <body id="top">
@@ -36,7 +36,7 @@
 <p class="pitch">Online tank battles, made to learn networking.</p>
 </div>
 <figure>
-<div class="film" data-film="media/tank-game/driving" data-av1="960 1568" data-mp4="960 1568" style="view-transition-name:tank-game"><picture><source type="image/avif" srcset="media/tank-game/driving-640.avif 640w, media/tank-game/driving-1280.avif 1280w, media/tank-game/driving-1568.avif 1568w" sizes="(max-width: 899px) 100vw, 60vw"><img src="media/tank-game/driving-1280.jpg" alt="A green tank driving across an orange arena between grey ramps and walls, under a night sky" width="1280" height="720" fetchpriority="high"></picture></div>
+<div class="film" data-film="media/tank-game/driving" data-v="61042d95" data-av1="960 1568" data-mp4="960 1568" style="view-transition-name:tank-game"><picture><source type="image/avif" srcset="media/tank-game/driving-640.avif?v=219f579e 640w, media/tank-game/driving-1280.avif?v=3645cd65 1280w, media/tank-game/driving-1568.avif?v=99cedb1f 1568w" sizes="(max-width: 899px) 100vw, 60vw"><img src="media/tank-game/driving-1280.jpg?v=feba72c0" alt="A green tank driving across an orange arena between grey ramps and walls, under a night sky" width="1280" height="720" fetchpriority="high"></picture></div>
 </figure>
 <div class="tag facts">
 <p>Made alone in Unity 6 with Netcode for GameObjects, February 2025. Two players sign in, connect over Unity’s Relay service and shoot at each other.</p>
@@ -51,7 +51,7 @@
 <div class="body">
 <p>The message you send when you fire says only that you fired. The server already knows where your barrel points, because your tank’s movement is sent all the time. It casts 64 rays from the barrel in a narrow upright fan, keeps the closest one that touches a player, and does the damage itself. With a single ray, a shot just over or under the tank would miss. The fan lets it count, and nobody gets to report their own hits.</p>
 <figure class="two">
-<div class="film" data-film="media/tank-game/two-players" data-av1="960 1136" data-mp4="960 1136"><picture><source type="image/avif" srcset="media/tank-game/two-players-640.avif 640w, media/tank-game/two-players-1136.avif 1136w" sizes="(max-width: 899px) 100vw, 64vw"><img src="media/tank-game/two-players-1136.jpg" alt="Two players’ screens side by side: the tank on the left fires, and a flash shows on the side of the tank on the right" width="1136" height="536" loading="lazy" decoding="async"></picture></div>
+<div class="film" data-film="media/tank-game/two-players" data-v="a88398bc" data-av1="960 1136" data-mp4="960 1136"><picture><source type="image/avif" srcset="media/tank-game/two-players-640.avif?v=527e2213 640w, media/tank-game/two-players-1136.avif?v=8000d704 1136w" sizes="(max-width: 899px) 100vw, 64vw"><img src="media/tank-game/two-players-1136.jpg?v=3824cfa9" alt="Two players’ screens side by side: the tank on the left fires, and a flash shows on the side of the tank on the right" width="1136" height="536" loading="lazy" decoding="async"></picture></div>
 <figcaption>The same moment on both players’ screens. The one on the left fires, and the hit shows on the right.</figcaption>
 </figure>
 <figure class="code"><figcaption>One shot, on the server, from <a href="https://github.com/OliverNealDev/NetcodeTankGame/blob/HEAD/Assets/Scripts/Controllers/TankTurretController.cs">TankTurretController.cs</a></figcaption><pre><code><span style="--i:0">[ServerRpc(<wbr>RequireOwnership = <b>false</b>)]
@@ -84,7 +84,7 @@
 <div class="body">
 <p>The barrel turns at one speed however fast you move the mouse. The mouse turns an invisible turret that’s always where you want it, and the real one spends its time catching up.</p>
 <figure>
-<div class="film" data-film="media/tank-game/turret" data-av1="960 1120" data-mp4="960 1120"><picture><source type="image/avif" srcset="media/tank-game/turret-640.avif 640w, media/tank-game/turret-1120.avif 1120w" sizes="(max-width: 899px) 178vw, 64vw"><img src="media/tank-game/turret-1120.jpg" alt="From above, a green tank whose barrel still points to the left after the view has turned" width="1120" height="630" loading="lazy" decoding="async"></picture></div>
+<div class="film" data-film="media/tank-game/turret" data-v="2e33204a" data-av1="960 1120" data-mp4="960 1120"><picture><source type="image/avif" srcset="media/tank-game/turret-640.avif?v=4e7e48a1 640w, media/tank-game/turret-1120.avif?v=21b3ed86 1120w" sizes="(max-width: 899px) 178vw, 64vw"><img src="media/tank-game/turret-1120.jpg?v=b85b5d72" alt="From above, a green tank whose barrel still points to the left after the view has turned" width="1120" height="630" loading="lazy" decoding="async"></picture></div>
 <figcaption>The view turns at once, and the barrel comes round after it.</figcaption>
 </figure>
 </div>
@@ -100,7 +100,7 @@
 </section>
 
 <section class="next flat ground" data-g="space-bar">
-<a class="film" href="space-bar.html" tabindex="-1" aria-hidden="true" data-game="space-bar" style="view-transition-name:space-bar"><picture><source type="image/avif" srcset="media/space-bar/diner-640.avif 640w, media/space-bar/diner-1200.avif 1200w" sizes="(max-width: 899px) 100vw, 62vw"><img src="media/space-bar/diner-1200.jpg" alt="" width="1200" height="462" loading="lazy" decoding="async"></picture></a>
+<a class="film" href="space-bar.html" tabindex="-1" aria-hidden="true" data-game="space-bar" style="view-transition-name:space-bar"><picture><source type="image/avif" srcset="media/space-bar/diner-640.avif?v=ba405a23 640w, media/space-bar/diner-1200.avif?v=283c88a5 1200w" sizes="(max-width: 899px) 100vw, 62vw"><img src="media/space-bar/diner-1200.jpg?v=8aa9719a" alt="" width="1200" height="462" loading="lazy" decoding="async"></picture></a>
 <div class="tag"><p>Next</p><h2><a href="space-bar.html" data-game="space-bar">Space Bar Simulator</a></h2></div>
 </section>
 </main>

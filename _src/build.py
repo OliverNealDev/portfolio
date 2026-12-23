@@ -53,6 +53,12 @@ def stamp(name):
         return f"{name}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
 
 
+def fresh(path):
+    """A picture's address with its fingerprint on the end, so a changed or new file is never answered from an old cache."""
+    with open(os.path.join(ROOT, path), "rb") as f:
+        return f"{path}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
+
+
 def sizes_of(name):
     """Every width a picture exists in: {width: height}, and the plain file for browsers without AVIF."""
     folder, stem = os.path.split(os.path.join(ROOT, "media", name))
@@ -80,14 +86,14 @@ def films_of(name, end):
 def picture(name, alt, sizes, first=False, cls="", capped=False):
     found, plain = sizes_of(name)
     base = f"media/{name}"
-    srcset = ", ".join(f"{base}-{w}.avif {w}w" for w in found)
+    srcset = ", ".join(f"{fresh(f'{base}-{w}.avif')} {w}w" for w in found)
     with Image.open(os.path.join(ROOT, "media", os.path.dirname(name), plain)) as im:
         w, h = im.size
     load = 'fetchpriority="high"' if first else 'loading="lazy" decoding="async"'
     c = f' class="{cls}"' if cls else ""
     cap = f' style="max-width:{max(found)}px"' if name.count("/") and not name.startswith("boards/") else ""   # never drawn larger than it is
     return (f'<picture><source type="image/avif" srcset="{srcset}" sizes="{sizes}">'
-            f'<img{c} src="{os.path.dirname(base)}/{plain}" alt="{html.escape(alt)}" width="{w}" height="{h}"{cap if capped else ""} {load}></picture>')
+            f'<img{c} src="{fresh(os.path.dirname(base) + "/" + plain)}" alt="{html.escape(alt)}" width="{w}" height="{h}"{cap if capped else ""} {load}></picture>')
 
 
 def film_attrs(name):
@@ -96,7 +102,11 @@ def film_attrs(name):
         return ""
     if not small or not plain:
         raise SystemExit(f"media/{name} needs both an .av1.mp4 and an .mp4")
-    return f' data-film="media/{name}" data-av1="{" ".join(map(str, small))}" data-mp4="{" ".join(map(str, plain))}"'
+    mark = hashlib.sha256()
+    for w, end in [(w, ".av1.mp4") for w in small] + [(w, ".mp4") for w in plain]:
+        with open(os.path.join(ROOT, "media", f"{name}-{w}{end}"), "rb") as f:
+            mark.update(f.read())
+    return f' data-film="media/{name}" data-v="{mark.hexdigest()[:8]}" data-av1="{" ".join(map(str, small))}" data-mp4="{" ".join(map(str, plain))}"'
 
 
 def board(slug, link=None, first=False, name=""):
@@ -192,7 +202,7 @@ def posts():
     out = []
     for p in json.loads(read(HERE, "posts.json")):
         shots = "".join(
-            f'<img src="{i["src"]}" alt="{html.escape(i["alt"])}" width="{i["w"]}" height="{i["h"]}" style="--shape:{i["w"] / i["h"]:.3f}{";--tall:140px" if "/logos/" in i["src"] else ""}" loading="lazy" decoding="async">'
+            f'<img src="{fresh(i["src"])}" alt="{html.escape(i["alt"])}" width="{i["w"]}" height="{i["h"]}" style="--shape:{i["w"] / i["h"]:.3f}{";--tall:140px" if "/logos/" in i["src"] else ""}" loading="lazy" decoding="async">'
             for i in p["images"])
         out.append(f'<article class="post" id="{p["date"]}"><h2><time datetime="{p["date"]}">{day(p["date"])}</time></h2>'
                    f'<div><p class="text">{html.escape(p["text"], quote=False)}</p><div class="shots">{shots}</div>'
@@ -202,7 +212,7 @@ def posts():
 
 def latest_shot():
     i = json.loads(read(HERE, "posts.json"))[0]["images"][0]
-    return f'<img src="{i["src"]}" alt="{html.escape(i["alt"])}" width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async">'
+    return f'<img src="{fresh(i["src"])}" alt="{html.escape(i["alt"])}" width="{i["w"]}" height="{i["h"]}" loading="lazy" decoding="async">'
 
 
 def latest():
@@ -212,7 +222,7 @@ def latest():
 
 def head(meta, url):
     title, desc = html.escape(meta["title"]), html.escape(meta["description"])
-    og = f'{SITE}og/{meta.get("og", "home")}.jpg'
+    og = SITE + fresh(f'og/{meta.get("og", "home")}.jpg')
     full = SITE + ("" if url == "index.html" else url)
     robots = '<meta name="robots" content="noindex">\n' if meta.get("index") == "no" else f'<link rel="canonical" href="{full}">\n'
     data = read(HERE, "data", meta["data"] + ".json") if "data" in meta else ""
