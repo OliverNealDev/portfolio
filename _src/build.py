@@ -191,8 +191,11 @@ def film_attrs(name):
     for w, end in [(w, ".av1.mp4") for w in small] + [(w, ".hevc.mp4") for w in apple] + [(w, ".mp4") for w in plain]:
         with open(os.path.join(ROOT, "media", f"{name}-{w}{end}"), "rb") as f:
             mark.update(f.read())
+    with open(os.path.join(ROOT, "media", f"{name}-{small[0]}.av1.mp4"), "rb") as f:   # cut into pieces, for site.js to fetch as they're watched
+        pieces = " data-pieces" if b"sidx" in f.read(4096) else ""
     ladder = lambda widths: " ".join(f"{w}+" if w in FITTED and w != max(widths) else str(w) for w in widths)
-    return f' data-film="media/{name}" data-v="{mark.hexdigest()[:8]}" data-av1="{ladder(small)}"' + (f' data-hevc="{ladder(apple)}"' if apple else "") + f' data-mp4="{ladder(plain)}"'
+    apples = " ".join(f"{w}+" if w in apple and w in FITTED and w != max(apple) else str(w) if w in apple else f"{w}x" for w in sorted({*apple, *plain}))
+    return f' data-film="media/{name}" data-v="{mark.hexdigest()[:8]}" data-av1="{ladder(small)}"{pieces}' + (f' data-hevc="{apples}"' if apple else "") + f' data-mp4="{ladder(plain)}"'
 
 
 # How wide a board is drawn in each place it's used, so a browser fetches the picture that fits and no larger.

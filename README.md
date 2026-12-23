@@ -25,6 +25,7 @@ Each finished page carries the typeface and its own share of `site.css` and `sit
 | `site.css`, `site.js` | The look, and the films that play as you scroll |
 | `media/` | Films and pictures, each in a few sizes. The films come as AV1, HEVC and H.264, and a browser gets the smallest it can play smoothly |
 | `_src/font.py` | Cuts the typeface down to the characters the site uses |
+| `_src/pieces.py` | Cuts the longer films into one-second pieces, so a page only fetches what's being watched. Run it after adding a film, then build |
 | `llms.txt` | A plain-text summary of the site |
 
 ## The CV
