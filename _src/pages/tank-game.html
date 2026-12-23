@@ -9,7 +9,7 @@ data: tank-game
 <p class="pitch">Online tank battles, made to learn networking.</p>
 </div>
 <figure>
-{{film tank-game/driving | A green tank driving across an orange arena between grey ramps and walls, under a night sky | (max-width: 899px) 100vw, 60vw | as tank-game | first}}
+{{film tank-game/driving | A green tank driving across an orange arena between grey ramps and walls, under a night sky | (max-width: 899px) 100vw, 68vw | as tank-game | first}}
 </figure>
 <div class="tag facts">
 <p>Made alone in Unity 6 with Netcode for GameObjects, February 2025. Two players sign in, connect over Unity’s Relay service and shoot at each other.</p>
@@ -22,7 +22,7 @@ data: tank-game
 <div class="body">
 <p>The message you send when you fire says only that you fired. The server already knows where your barrel points, because your tank’s movement is sent all the time. It casts 64 rays from the barrel in a narrow upright fan, keeps the closest one that touches a player, and does the damage itself. With a single ray, a shot just over or under the tank would miss. The fan lets it count, and nobody gets to report their own hits.</p>
 <figure class="two">
-{{film tank-game/two-players | Two players’ screens side by side: the tank on the left fires, and a flash shows on the side of the tank on the right | (max-width: 899px) 100vw, 64vw}}
+{{film tank-game/two-players | Two players’ screens side by side: the tank on the left fires, and a flash shows on the side of the tank on the right | (max-width: 899px) 95vw, 70vw}}
 <figcaption>The same moment on both players’ screens. The one on the left fires, and the hit shows on the right.</figcaption>
 </figure>
 {{code NetcodeTankGame Assets/Scripts/Controllers/TankTurretController.cs | One shot, on the server, from}}
@@ -56,7 +56,7 @@ void ShootRaysServerRpc()
 <div class="body">
 <p>The barrel turns at one speed however fast you move the mouse. The mouse turns an invisible turret that’s always where you want it, and the real one spends its time catching up.</p>
 <figure>
-{{film tank-game/turret | From above, a green tank whose barrel still points to the left after the view has turned | (max-width: 899px) 178vw, 64vw}}
+{{film tank-game/turret | From above, a green tank whose barrel still points to the left after the view has turned | (max-width: 899px) 170vw, 70vw}}
 <figcaption>The view turns at once, and the barrel comes round after it.</figcaption>
 </figure>
 </div>

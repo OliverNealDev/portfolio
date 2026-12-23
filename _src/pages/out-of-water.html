@@ -8,7 +8,7 @@ data: out-of-water
 <h1 class="name">Out of Water</h1>
 <p class="pitch">A co-op platformer for two. One of you is a turtle, the only one who can dive. The other is a seagull, who gets up where the turtle can’t.</p>
 </div>
-{{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf down a waterfall and past a beach | (max-width: 899px) 100vw, 80vw | as out-of-water | first}}
+{{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf down a waterfall and past a beach | (max-width: 899px) 100vw, max(62vw, min(133vh - 180px, 80vw)) | as out-of-water | first}}
 <div class="tag facts">
 <p>In development at Shiverbug Studios, in Unity 6. I’m the studio’s Technical Director, and I write most of the code, alongside one of the founders. The art, animation and sound are the team’s.</p>
 <p class="links"><a href="https://shiverbugstudios.com/">Shiverbug Studios</a><a href="https://shiverbugstudios.com/team/oliver-neal.html">My team page</a></p>
@@ -20,7 +20,7 @@ data: out-of-water
 <div class="body">
 <p>I joined as an intern in July 2026, to write character and enemy code. Each character was one long script. I rebuilt both of them, and the enemies, as components driven by state machines, finite and hierarchical.</p>
 <figure class="wide">
-{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 178vw, 64vw}}
+{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 95vw, 70vw}}
 </figure>
 </div>
 </section>
@@ -30,8 +30,8 @@ data: out-of-water
 <div class="body">
 <p>The co-op moves sit on top of those states. The seagull can ride on the turtle’s back, each can launch the other, and they can glide as a pair.</p>
 <div class="two-up">
-<figure>{{film out-of-water/ride | The seagull riding the turtle across the sand | (max-width: 899px) 178vw, 32vw}}</figure>
-<figure>{{film out-of-water/glide | The seagull gliding with the turtle hanging below | (max-width: 899px) 178vw, 32vw}}</figure>
+<figure>{{film out-of-water/ride | The seagull riding the turtle across the sand | (max-width: 899px) 95vw, 35vw}}</figure>
+<figure>{{film out-of-water/glide | The seagull gliding with the turtle hanging below | (max-width: 899px) 95vw, 35vw}}</figure>
 </div>
 </div>
 </section>
@@ -42,7 +42,7 @@ data: out-of-water
 <p>I built the splitscreen, with a device and a camera for each player and a way to swap characters. The front end is mine too, in UI Toolkit: the HUD, character select, pause, save slots and a controls tutorial.</p>
 <p>Online co-op runs alongside it. That’s in testing, so far at a simulated 150 ms of lag.</p>
 <figure class="wide">
-{{film out-of-water/split | Splitscreen: the seagull trying on a hat at a shop in one half, and the turtle fighting crabs in the other | (max-width: 899px) 100vw, 64vw}}
+{{film out-of-water/split | Splitscreen: the seagull trying on a hat at a shop in one half, and the turtle fighting crabs in the other | (max-width: 899px) 95vw, 70vw}}
 <figcaption>A playtest build.</figcaption>
 </figure>
 </div>
@@ -53,7 +53,7 @@ data: out-of-water
 <div class="body">
 <p>The crabs run on state machines of their own. Since October I’ve put the characters’ moves and the combat under automated tests.</p>
 <figure class="wide">
-{{film out-of-water/fight | The turtle spinning into a crab while the seagull kicks another away | (max-width: 899px) 178vw, 64vw}}
+{{film out-of-water/fight | The turtle spinning into a crab while the seagull kicks another away | (max-width: 899px) 95vw, 70vw}}
 </figure>
 </div>
 </section>

@@ -12,8 +12,10 @@ A page is a few `key: value` lines, a line of three dashes, then its HTML. Insid
     {{pic cyber-station/ratings | alt text}}      a picture
     {{next wanted}}                               the next game, at the end of a page
     {{code Repo path/to/File.cs | what it is}}    an excerpt, up to {{end}}
+
+Each page carries the typeface and its own share of site.css and site.js inside it, so nothing else has to arrive before it can be drawn.
 """
-import hashlib, html, json, os, re
+import base64, hashlib, html, json, os, re
 from datetime import date
 from PIL import Image
 
@@ -49,16 +51,93 @@ def read(*p):
         return f.read()
 
 
-def stamp(name):
-    """The file's own fingerprint, so a changed file is never served from an old cache."""
-    with open(os.path.join(ROOT, name), "rb") as f:
-        return f"{name}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
-
-
 def fresh(path):
     """A picture's address with its fingerprint on the end, so a changed or new file is never answered from an old cache."""
     with open(os.path.join(ROOT, path), "rb") as f:
         return f"{path}?v={hashlib.sha256(f.read()).hexdigest()[:8]}"
+
+
+# The typeface only has these characters in it (python _src/font.py). Emoji come from the reader's own machine.
+LETTERS = {*map(chr, range(32, 127)), *"\u00a0£©°±·½×é–—‘’“”•…€−\n\t"}
+
+
+def tidy_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    return re.sub(r"\s*([{};,])\s*", r"\1", css).replace(": ", ":").replace(";}", "}").strip()
+
+
+def blocks(css):
+    """The top-level rules in some tidied CSS, as (what comes before the brace, what's inside)."""
+    at = 0
+    while at < len(css):
+        start = css.index("{", at)
+        depth, end = 1, start + 1
+        while depth:
+            depth += {"{": 1, "}": -1}.get(css[end], 0)
+            end += 1
+        yield css[at:start], css[start + 1:end - 1]
+        at = end
+
+
+def style_for(page, css):
+    """The rules a page has a use for. A rule goes only if it names a class, an id or a game that isn't on the page."""
+    has = {"." + c for names in re.findall(r'class="([^"]*)"', page) for c in names.split()} | {".on", ".held"}   # the last two come from site.js
+    has |= {"#" + i for i in re.findall(r'\bid="([^"]*)"', page)} | {f'"{g}"' for g in re.findall(r'data-g="([^"]*)"', page)}
+
+    def inside(text, word):
+        """Splits off every word(...) in a selector: what's left, and what was in the brackets."""
+        found = []
+        while (at := text.find(word + "(")) >= 0:
+            depth, end = 1, at + len(word) + 1
+            while depth:
+                depth += {"(": 1, ")": -1}.get(text[end], 0)
+                end += 1
+            found.append(text[at + len(word) + 1:end - 1])
+            text = text[:at] + text[end:]
+        return text, found
+
+    def used(selector):
+        selector, _ = inside(selector, ":not")
+        selector, choices = inside(selector, ":is")
+        return (all(n in has for n in re.findall(r'[.#][A-Za-z][\w-]*|"[\w-]+"', selector))
+                and all(any(used(c) for c in split(ch)) for ch in choices))
+
+    def split(selectors):
+        out, depth, last = [], 0, 0
+        for i, ch in enumerate(selectors):
+            depth += {"(": 1, ")": -1}.get(ch, 0)
+            if ch == "," and not depth:
+                out.append(selectors[last:i])
+                last = i + 1
+        return out + [selectors[last:]]
+
+    def keep(css):
+        out = ""
+        for head, body in blocks(css):
+            if re.match(r"@(media|supports)", head):
+                body = keep(body)
+                out += f"{head}{{{body}}}" if body else ""
+            elif head.startswith("@"):
+                out += f"{head}{{{body}}}"
+            elif good := [x for x in split(head) if used(x)]:
+                out += f"{','.join(good)}{{{body}}}"
+        return out
+    return keep(css)
+
+
+def script_for(page, js, part=None):
+    """site.js without its comments, and without the parts this page has no use for. part: only that part."""
+    films = "data-film=" in page
+    bits = {k: re.search(rf"/\*<{k}>\*/(.*?)/\*</{k}>\*/", js, re.S) for k in ("carry", "films")}
+    if part:
+        js = bits[part][1]
+    else:
+        js = js.replace(bits["carry"][0], "")
+        js = js if films else js.replace(bits["films"][0], "")
+    js = re.sub(r"^[ \t]*/\*.*?\*/[ \t]*$", "", js, flags=re.S | re.M)
+    js = re.sub(r"[ \t]*/\*[^\n]*?\*/[ \t]*$", "", js, flags=re.M)
+    return "\n".join(l.strip() for l in js.splitlines() if l.strip())
 
 
 def sizes_of(name):
@@ -80,7 +159,7 @@ def sizes_of(name):
 
 
 def films_of(name, end):
-    """Every width a film exists in, for one of the two kinds of file: .av1.mp4 (small) or .mp4 (plays anywhere)."""
+    """Every width a film exists in, for one of the three kinds of file: .av1.mp4 (small), .hevc.mp4 (for Apple's older machines) or .mp4 (plays anywhere)."""
     folder, stem = os.path.split(os.path.join(ROOT, "media", name))
     return sorted(int(m[1]) for f in os.listdir(folder) if (m := re.fullmatch(re.escape(stem) + r"-(\d+)" + re.escape(end), f)))
 
@@ -98,22 +177,32 @@ def picture(name, alt, sizes, first=False, cls="", capped=False):
             f'<img{c} src="{fresh(os.path.dirname(base) + "/" + plain)}" alt="{html.escape(alt)}" width="{w}" height="{h}"{cap if capped else ""} {load}></picture>')
 
 
+# In-between widths, only for a frame they cover completely: site.js would sooner have a sharper film than one of these stretched.
+FITTED = (400, 660, 800, 1280)
+
+
 def film_attrs(name):
-    small, plain = films_of(name, ".av1.mp4"), films_of(name, ".mp4")
+    small, apple, plain = films_of(name, ".av1.mp4"), films_of(name, ".hevc.mp4"), films_of(name, ".mp4")
     if not small and not plain:
         return ""
     if not small or not plain:
         raise SystemExit(f"media/{name} needs both an .av1.mp4 and an .mp4")
     mark = hashlib.sha256()
-    for w, end in [(w, ".av1.mp4") for w in small] + [(w, ".mp4") for w in plain]:
+    for w, end in [(w, ".av1.mp4") for w in small] + [(w, ".hevc.mp4") for w in apple] + [(w, ".mp4") for w in plain]:
         with open(os.path.join(ROOT, "media", f"{name}-{w}{end}"), "rb") as f:
             mark.update(f.read())
-    return f' data-film="media/{name}" data-v="{mark.hexdigest()[:8]}" data-av1="{" ".join(map(str, small))}" data-mp4="{" ".join(map(str, plain))}"'
+    ladder = lambda widths: " ".join(f"{w}+" if w in FITTED and w != max(widths) else str(w) for w in widths)
+    return f' data-film="media/{name}" data-v="{mark.hexdigest()[:8]}" data-av1="{ladder(small)}"' + (f' data-hevc="{ladder(apple)}"' if apple else "") + f' data-mp4="{ladder(plain)}"'
 
 
-def board(slug, link=None, first=False, name=""):
+# How wide a board is drawn in each place it's used, so a browser fetches the picture that fits and no larger.
+PLACES = {"hero": "(max-width: 899px) 118vw, min(82vw, 133vh)", "next": "(max-width: 899px) 118vw, min(86vw, 140vh)",
+          "big": "(max-width: 899px) 92vw, 65vw", "band": "(max-width: 899px) 92vw, 53vw", "half": "(max-width: 899px) 92vw, min(44vw, 72vh)"}
+
+
+def board(slug, link=None, first=False, name="", place="hero"):
     g = ALSO.get(slug) or GAMES[slug]
-    sizes = "(max-width: 899px) 118vw, 86vw"
+    sizes = PLACES[place]
     tag, extra = ("a", f' href="{link}" tabindex="-1" aria-hidden="true" data-game="{slug}"') if link else ("div", "")
     extra += f' id="{name}"' if name else ""
     return (f'<{tag} class="board"{extra}{film_attrs("boards/" + slug)} style="--head:{g["head"]}{f";--slab:{g['slab']}" if "slab" in g else ""};{f"view-transition-name:{slug}" if slug in GAMES else ""}">'
@@ -123,11 +212,11 @@ def board(slug, link=None, first=False, name=""):
 def after(slug):
     """The next game, running off the end of the page."""
     if slug in GAMES:
-        name, art, kind = GAMES[slug]["name"], board(slug, f"{slug}.html"), "next"
+        name, art, kind = GAMES[slug]["name"], board(slug, f"{slug}.html", place="next"), "next"
     else:
         name, art = OTHERS[slug]
         art = (f'<a class="film" href="{slug}.html" tabindex="-1" aria-hidden="true" data-game="{slug}"{film_attrs(art)} style="view-transition-name:{slug}">'
-               f'{picture(art, "", "(max-width: 899px) 100vw, 62vw")}</a>')
+               f'{picture(art, "", "(max-width: 899px) 100vw, min(62vw, 101vh)")}</a>')
         kind = "next flat"
     return (f'<section class="{kind} ground" data-g="{slug}">\n{art}\n'
             f'<div class="tag"><p>Next</p><h2><a href="{slug}.html" data-game="{slug}">{name}</a></h2></div>\n</section>')
@@ -168,7 +257,7 @@ def fill(text):
         if kind == "board":
             slug, *opt = rest[0].split()
             name = next((o[3:] for o in opt if o.startswith("id=")), "")
-            return board(slug, f"{slug}.html" if "link" in opt else None, "first" in opt, name)
+            return board(slug, f"{slug}.html" if "link" in opt else None, "first" in opt, name, next((o for o in opt if o in PLACES), "band" if "link" in opt else "hero"))
         if kind == "next":
             return after(rest[0])
         first = rest[-1] == "first"
@@ -178,7 +267,7 @@ def fill(text):
             size = next((r for r in rest[2:] if not r.startswith(("at ", "as ")) and r != "first"), WIDE)
             return film(rest[0], rest[1], size, first or "first" in rest, at, known)
         if kind == "pic":
-            return picture(rest[0], rest[1], rest[2] if len(rest) > 2 else "(max-width: 899px) 100vw, 66vw", first, capped=True)
+            return picture(rest[0], rest[1], rest[2] if len(rest) > 2 else "(max-width: 899px) 95vw, 70vw", first, capped=True)
         if kind == "links":
             return links(rest[0])
         raise SystemExit("unknown part: " + m[0])
@@ -237,7 +326,7 @@ def head(meta, url):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+{{{{first}}}}<meta name="description" content="{desc}">
 {robots}<meta property="og:type" content="{'profile' if url == 'index.html' else 'website'}">
 <meta property="og:site_name" content="Oliver Neal">
 <meta property="og:title" content="{title}">
@@ -250,9 +339,7 @@ def head(meta, url):
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="{base}favicon.svg" type="image/svg+xml">
-<link rel="preload" href="{base}fonts/special-gothic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{base}{stamp('site.css')}">
-<script src="{base}{stamp('site.js')}" defer blocking="render"></script>
+<style>{{{{style}}}}</style>
 {data}</head>'''
 
 
@@ -309,6 +396,10 @@ def sitemap(urls):
 
 def build():
     pages, listed = {}, []
+    js = read(ROOT, "site.js")
+    with open(os.path.join(ROOT, "fonts", "special-gothic.woff2"), "rb") as f:   # inside the page, or it would be drawn twice: once without the typeface and once with
+        face = "data:font/woff2;base64," + base64.b64encode(f.read()).decode()
+    css = tidy_css(read(ROOT, "site.css")).replace("fonts/special-gothic.woff2", face)
     for f in sorted(os.listdir(os.path.join(HERE, "pages"))):
         front, body = read(HERE, "pages", f).split("\n---\n", 1)
         meta = dict(line.split(": ", 1) for line in front.strip().splitlines())
@@ -330,7 +421,16 @@ def build():
         cls = (f' class="{meta["class"]}"' if "class" in meta else "")
         ground = slug if slug in GAMES or slug in OTHERS else "out-of-water" if f == "index.html" else ""
         top_of = head(meta, f).replace('<html lang="en-GB">', f'<html lang="en-GB" data-g="{ground}">') if ground else head(meta, f)
-        out = f'{top_of}\n<body id="top"{cls}>\n{top(f, base, films)}\n<main id="main">\n{body.strip()}\n</main>\n{foot(f, base, films)}\n</body>\n</html>\n'
+        if '<section class="hero' in body and "data-film=" in body.split("</section>", 1)[0]:   # before the opening is drawn
+            body = body.replace("</section>", f"<script>{script_for(body, js, 'carry')}</script>\n</section>", 1)
+        out = f'{top_of}\n<body id="top"{cls}>\n{top(f, base, films)}\n<main id="main">\n{body.strip()}\n</main>\n{foot(f, base, films)}\n<script>{script_for(body, js)}</script>\n</body>\n</html>\n'
+        odd = {c for c in html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]*>", "", out, flags=re.S)) if ord(c) < 0x2600} - LETTERS
+        if odd:
+            raise SystemExit(f"{f}: the typeface has no {' '.join(sorted(odd))}. Add it to LETTERS and run python _src/font.py")
+        # The opening picture is asked for in the first line or two, ahead of the typeface and the styles.
+        lead = re.search(r'<source type="image/avif" (srcset="[^"]*") (sizes="[^"]*")><img[^>]*fetchpriority="high"', body)
+        out = out.replace("{{first}}", f'<link rel="preload" as="image" type="image/avif" image{lead[1]} image{lead[2]} fetchpriority="high">\n' if lead else "", 1)
+        out = out.replace("{{style}}", style_for(out, css), 1)
         with open(os.path.join(ROOT, f), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(out)
         pages[f] = (len(out), len(re.sub(r"<[^>]+>|\s+", " ", body).split()))
