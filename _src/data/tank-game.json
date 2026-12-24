@@ -39,7 +39,7 @@
    "@type": "VideoGame",
    "@id": "https://oliverneal.dev/tank-game.html#game",
    "name": "3D Netcode Tank Game",
-   "description": "A two-player online tank game where the server fires every shot and decides every hit.",
+   "description": "Online tank battles for two.",
    "url": "https://oliverneal.dev/tank-game.html",
    "image": "https://oliverneal.dev/og/tank-game.jpg",
    "author": {

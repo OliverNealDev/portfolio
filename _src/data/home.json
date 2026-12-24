@@ -6,7 +6,7 @@
    "@id": "https://oliverneal.dev/#website",
    "url": "https://oliverneal.dev/",
    "name": "Oliver Neal",
-   "description": "The portfolio of Oliver Neal, a Unity and C# programmer.",
+   "description": "The games of Oliver Neal, game developer and Technical Director at Shiverbug Studios.",
    "inLanguage": "en-GB",
    "publisher": {
     "@id": "https://oliverneal.dev/#person"
@@ -17,7 +17,7 @@
    "@type": "ProfilePage",
    "@id": "https://oliverneal.dev/#webpage",
    "url": "https://oliverneal.dev/",
-   "name": "Oliver Neal, Unity and C# programmer",
+   "name": "Oliver Neal, game developer",
    "isPartOf": {
     "@id": "https://oliverneal.dev/#website"
    },
@@ -44,7 +44,7 @@
    "image": "https://oliverneal.dev/media/oliver-neal-1200.jpg",
    "email": "mailto:oliverjn04@gmail.com",
    "jobTitle": "Technical Director",
-   "description": "Unity and C# programmer and Technical Director at Shiverbug Studios, writing crowd simulations, enemy AI and player characters.",
+   "description": "Game developer and Technical Director at Shiverbug Studios, making Out of Water. Nine earlier games, seven of them made alone.",
    "nationality": {
     "@type": "Country",
     "name": "United Kingdom"
@@ -119,6 +119,8 @@
     "alternateName": "en"
    },
    "knowsAbout": [
+    "Game development",
+    "Game design",
     "Unity",
     "Unity 6",
     "C#",
@@ -148,7 +150,7 @@
    "@type": "ItemList",
    "@id": "https://oliverneal.dev/#projects",
    "name": "Games by Oliver Neal",
-   "description": "How each game works.",
+   "description": "What each game is, where to play it and how it works.",
    "numberOfItems": 9,
    "itemListElement": [
     {

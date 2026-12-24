@@ -1,36 +1,36 @@
 # Oliver Neal
 
-> Unity and C# programmer, and Technical Director at Shiverbug Studios, based in Middlesbrough, North East England. Writes crowd simulations, enemy AI and player characters. First Class BSc (Hons) Games Development from Teesside University (July 2026, 80% overall). Winner of Best Games Programming and Development Artefact at ExpoTees 2026. Studying an MA in Games Design at Teesside (2026 to 2028) alongside the studio.
+> Game developer, and Technical Director at Shiverbug Studios, based in Middlesbrough, North East England. Making Out of Water, a two-player co-op platformer, with nine earlier games, seven of them made alone. First Class BSc (Hons) Games Development from Teesside University (July 2026, 80% overall). Winner of Best Games Programming and Development Artefact at ExpoTees 2026. Studying an MA in Games Design at Teesside (2026 to 2028) alongside the studio.
 
-Making games in Unity since 2018, and steadily since 2023. Strongest in state machines for players and enemy AI, simulations that run at more than one speed, splitscreen co-op, and the profiling that keeps a scene inside its frame budget. Nine projects before the studio, seven of them made alone. The solo games have their source on GitHub, and all but the tank game can be played on itch.io.
+Making games since 2018, and steadily since 2023. Programmed by hand for years, and now directs AI agents, deciding what gets made and whether it's good enough. The solo games have their source on GitHub, and all but the tank game can be played in a browser on itch.io.
 
-Tools: Unity 6, C#, Shader Graph, HLSL, Unreal Engine 5 (Blueprints), Netcode for GameObjects, FMOD, UI Toolkit, Git and Git LFS, Unity Test Framework, Visual Studio, JetBrains Rider.
+Tools: Unity 6, C#, AI coding agents (Claude Code, Codex), Shader Graph, HLSL, Unreal Engine 5 (Blueprints), Netcode for GameObjects, FMOD, UI Toolkit, Git and Git LFS, Unity Test Framework, Visual Studio, JetBrains Rider.
 
 Contact: oliverjn04@gmail.com
 
 ## Pages
 
 - [Home](https://oliverneal.dev/): the studio role, the games, a short background and contact
-- [Out of Water](https://oliverneal.dev/out-of-water.html): Oliver's part of the studio's game, with footage from it
+- [Out of Water](https://oliverneal.dev/out-of-water.html): the studio's game and Oliver's part of it, with footage
 - [CV](https://oliverneal.dev/cv.html): the full CV, also as a PDF at https://oliverneal.dev/Oliver_Neal_CV.pdf
 - [Posts](https://oliverneal.dev/posts.html): studio and project news, as posted on LinkedIn
 
 ## Current role
 
-- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time and on the board. Leads the tech on Out of Water, a two-player co-op 3D platformer in Unity 6, and writes most of the studio's code, alongside one of the founders, on a team of over a dozen. Covers the character and enemy framework, splitscreen and online co-op (in testing), tools, UI and performance; the build (git workflow, pull request review, a tagged playtest build every fortnight); technical planning; and helping artists and designers work in Unity and git.
+- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time and on the board. Leads the tech on Out of Water, a two-player co-op 3D platformer in Unity 6, and is responsible for most of the studio's code, alongside one of the founders, on a team of over a dozen. The game was shown to players at GameBridge x Animex and GaMaYo in November 2026. Covers the character and enemy framework, splitscreen and online co-op (in testing), tools, UI and performance; the build (git workflow, pull request review, a tagged playtest build every fortnight); technical planning; and helping artists and designers work in Unity and git.
 - Before that, Gameplay Programmer (internship) at Shiverbug Studios, July to September 2026, ten weeks. Rebuilt both playable characters and the enemies as state machines, built the co-op moves on top, ran the performance pass, and built splitscreen and the front end.
 - Studio team page: https://shiverbugstudios.com/team/oliver-neal.html
 
 ## Games
 
-Each page explains how the game works, shows real code from it, and says what Oliver would change.
+Each page says what the game is, links to where it can be played, explains how it works with real code from it, and says what Oliver would change.
 
-- [Cyber Station](https://oliverneal.dev/cyber-station.html) (Unity, C#, solo, April 2026): design and run a neon railway station. Each passenger compares machines in seconds, adding the wait in the queue to the real walk, and one manager decides for the whole crowd ten times a second. Six ratings average into a star rating that sets how full the trains run. Final-year project, 90 out of 100, and winner of Best Games Programming and Development Artefact at ExpoTees 2026. Play: https://olivernealdev.itch.io/cyber-station Source: https://github.com/OliverNealDev/CyberStation
+- [Cyber Station](https://oliverneal.dev/cyber-station.html) (Unity, C#, solo, April 2026): build a neon railway station, then keep up with the crowd. The better it runs, the busier it gets. Each passenger compares machines in seconds, adding the wait in the queue to the real walk, and one manager decides for the whole crowd ten times a second. Six ratings average into a star rating that sets how full the trains run. Final-year project, 90 out of 100, and winner of Best Games Programming and Development Artefact at ExpoTees 2026. Play: https://olivernealdev.itch.io/cyber-station Source: https://github.com/OliverNealDev/CyberStation
 - [Minimalists](https://oliverneal.dev/minimalists.html) (Unity, C#, solo, August 2025): a strategy game about taking buildings and holding on to them. Six computer opponents written six different ways, three of which play in the released levels. Play: https://olivernealdev.itch.io/minimalists Source: https://github.com/OliverNealDev/Minimalists
 - [Wanted](https://oliverneal.dev/wanted.html) (Unity 6, C#, solo, May 2025): a top-down stealth game made in one week for the Tyne to Game jam. The police share one detection meter, which fills in one second in the open and four under cover. Play: https://olivernealdev.itch.io/wanted Source: https://github.com/OliverNealDev/Wanted
-- [Unicellular](https://oliverneal.dev/unicellular.html) (Unity, C#, solo, February 2025): an idle game about a growing colony, tested with ten thousand cells run by one manager at three different speeds. Play: https://olivernealdev.itch.io/unicellular Source: https://github.com/OliverNealDev/Unicellular
+- [Unicellular](https://oliverneal.dev/unicellular.html) (Unity, C#, solo, February 2025): grow a colony of cells and watch it feed, fight and breed. Tested with ten thousand cells run by one manager at three different speeds. Play: https://olivernealdev.itch.io/unicellular Source: https://github.com/OliverNealDev/Unicellular
 - [Tile Turfer](https://oliverneal.dev/tile-turfer.html) (Unity 6, C#, solo, January 2026): a shooter about painting the floor, where the share of the floor you hold sets how fast both sides shoot. A new cave is generated every time. Play: https://olivernealdev.itch.io/tile-turfer Source: https://github.com/OliverNealDev/TileTurfer
-- [3D Netcode Tank Game](https://oliverneal.dev/tank-game.html) (Unity 6, C#, solo, February 2025): a two-player online tank game made to learn networking. The server fires every shot and decides every hit. Source: https://github.com/OliverNealDev/NetcodeTankGame
+- [3D Netcode Tank Game](https://oliverneal.dev/tank-game.html) (Unity 6, C#, solo, February 2025): online tank battles for two, made to learn networking. The server fires every shot and decides every hit. Source: https://github.com/OliverNealDev/NetcodeTankGame
 - [Space Bar Simulator](https://oliverneal.dev/space-bar.html) (Unreal Engine 5, Blueprints, team of ten, January 2026): a diner on an asteroid. Oliver built the player, the interaction system every prop uses, and the stations that borrow the camera. The source belongs to the team and is private.
 - [Pinnable](https://oliverneal.dev/pinnable.html) (Unity, C#, solo, March 2024): an arcade game where every new hazard gets an entrance, then turns up more often the better you play. Play: https://olivernealdev.itch.io/pinnable Source: https://github.com/OliverNealDev/Pinnable
 - Candy Corporate (Unity, small team, April 2024): an extraction game. Oliver designed the levels and put the pixel art in. Play: https://jurgenwithwings.itch.io/candycorporate

@@ -11,16 +11,16 @@ import build
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CARDS = {  # file: (headline, line under it, board or picture)
-    "home": ("Oliver Neal", "Unity and C# programmer, leading the tech at Shiverbug Studios", "out-of-water/surf"),
-    "out-of-water": ("Out of Water", "My part of it", "out-of-water/surf"),
-    "cyber-station": ("Cyber Station", "How it works", "cyber-station/station"),
-    "minimalists": ("Minimalists", "How it works", "board:minimalists"),
-    "wanted": ("Wanted", "How it works", "board:wanted"),
-    "unicellular": ("Unicellular", "How it works", "board:unicellular"),
-    "tile-turfer": ("Tile Turfer", "How it works", "board:tile-turfer"),
-    "tank-game": ("3D Netcode Tank Game", "How it works", "tank-game/driving"),
-    "pinnable": ("Pinnable", "How it works", "pinnable/play"),
-    "space-bar": ("Space Bar Simulator", "My part of it", "space-bar/diner"),
+    "home": ("Oliver Neal", "I make games. Technical Director at Shiverbug Studios.", "out-of-water/surf"),
+    "out-of-water": ("Out of Water", "A co-op platformer for two", "out-of-water/surf"),
+    "cyber-station": ("Cyber Station", "Build a railway station, then keep up with the crowd", "cyber-station/station"),
+    "minimalists": ("Minimalists", "Take buildings and hold on to them", "board:minimalists"),
+    "wanted": ("Wanted", "Hide from a police force that keeps growing", "board:wanted"),
+    "unicellular": ("Unicellular", "Grow a colony of cells", "board:unicellular"),
+    "tile-turfer": ("Tile Turfer", "A shooter about painting the floor", "board:tile-turfer"),
+    "tank-game": ("3D Netcode Tank Game", "Online tank battles for two", "tank-game/driving"),
+    "pinnable": ("Pinnable", "Catch the marbles, dodge the pins", "pinnable/play"),
+    "space-bar": ("Space Bar Simulator", "Serve aliens in a diner on an asteroid", "space-bar/diner"),
 }
 
 

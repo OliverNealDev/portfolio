@@ -1,5 +1,5 @@
 title: Out of Water, my part of it, by Oliver Neal
-description: A two-player co-op 3D platformer in development at Shiverbug Studios. I rebuilt the characters and the enemies, built the co-op moves and the splitscreen, and lead the tech.
+description: A co-op platformer for two, in development at Shiverbug Studios. One of you is a turtle and the other is a seagull. I lead the tech.
 og: out-of-water
 data: out-of-water
 ---
@@ -10,25 +10,15 @@ data: out-of-water
 </div>
 {{film out-of-water/surf | The seagull riding on the turtle’s back as the pair surf down a waterfall and past a beach | (max-width: 899px) 100vw, max(62vw, min(133vh - 180px, 80vw)) | as out-of-water | first}}
 <div class="tag facts">
-<p>In development at Shiverbug Studios, in Unity 6. I’m the studio’s Technical Director, and I write most of the code, alongside one of the founders. The art, animation and sound are the team’s.</p>
+<p>In development at Shiverbug Studios, in Unity 6. I’m the studio’s Technical Director. The characters, the enemies, the co-op moves and the splitscreen are my work. One of the founders programs as well, and the art, animation and sound are the team’s.</p>
 <p class="links"><a href="https://shiverbugstudios.com/">Shiverbug Studios</a><a href="https://shiverbugstudios.com/team/oliver-neal.html">My team page</a></p>
-</div>
-</section>
-
-<section class="sec">
-<h2>Two characters, built from states</h2>
-<div class="body">
-<p>I joined as an intern in July 2026, to write character and enemy code. Each character was one long script. I rebuilt both of them, and the enemies, as components driven by state machines, finite and hierarchical.</p>
-<figure class="wide">
-{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 95vw, 70vw}}
-</figure>
 </div>
 </section>
 
 <section class="sec">
 <h2>Moves that take two</h2>
 <div class="body">
-<p>The co-op moves sit on top of those states. The seagull can ride on the turtle’s back, each can launch the other, and they can glide as a pair.</p>
+<p>The seagull can ride on the turtle’s back, each can launch the other, and they can glide as a pair.</p>
 <div class="two-up">
 <figure>{{film out-of-water/ride | The seagull riding the turtle across the sand | (max-width: 899px) 95vw, 35vw}}</figure>
 <figure>{{film out-of-water/glide | The seagull gliding with the turtle hanging below | (max-width: 899px) 95vw, 35vw}}</figure>
@@ -37,10 +27,20 @@ data: out-of-water
 </section>
 
 <section class="sec">
-<h2>One screen, two players</h2>
+<h2>A turtle and a seagull</h2>
 <div class="body">
-<p>I built the splitscreen, with a device and a camera for each player and a way to swap characters. The front end is mine too, in UI Toolkit: the HUD, character select, pause, save slots and a controls tutorial.</p>
-<p>Online co-op runs alongside it. That’s in testing, so far at a simulated 150 ms of lag.</p>
+<p>I joined as an intern in July 2026, to work on the characters and the enemies. Each character was one long script. I rebuilt them so that every move is a state of its own, and the co-op moves are built on top of that.</p>
+<figure class="wide">
+{{film out-of-water/characters | The turtle swimming over a coral reef, then the seagull running across a beach | (max-width: 899px) 95vw, 70vw}}
+</figure>
+</div>
+</section>
+
+<section class="sec">
+<h2>One sofa, one screen</h2>
+<div class="body">
+<p>Each player gets half the screen, with their own controls and camera, and you can swap characters. The HUD and the menus are my work too: character select, pause, save slots and a controls tutorial.</p>
+<p>Online play is in testing.</p>
 <figure class="wide">
 {{film out-of-water/split | Splitscreen: the seagull trying on a hat at a shop in one half, and the turtle fighting crabs in the other | (max-width: 899px) 95vw, 70vw}}
 <figcaption>A playtest build.</figcaption>
@@ -49,9 +49,9 @@ data: out-of-water
 </section>
 
 <section class="sec">
-<h2>Enemies and combat</h2>
+<h2>Crabs to fight</h2>
 <div class="body">
-<p>The crabs run on state machines of their own. Since October I’ve put the characters’ moves and the combat under automated tests.</p>
+<p>The turtle spins into them and the seagull kicks. The crabs decide for themselves what to do about it, with states of their own.</p>
 <figure class="wide">
 {{film out-of-water/fight | The turtle spinning into a crab while the seagull kicks another away | (max-width: 899px) 95vw, 70vw}}
 </figure>
@@ -59,18 +59,21 @@ data: out-of-water
 </section>
 
 <section class="sec">
-<h2>Kept inside its frame budget</h2>
+<h2>Shown to players</h2>
 <div class="body">
-<p>Splitscreen draws the scene twice. I ran the performance pass: quality tiers, level of detail and culling, measured branch against branch with a profiling tool I made for the team. Since then I’ve taken 15 to 18% of the draw calls out of splitscreen on the lowest quality tier.</p>
-<p>I also tried Unity’s GPU Resident Drawer, and turned it off again when it cost more than it saved.</p>
+<p>We showed it twice in November 2026, at GameBridge x Animex in Middlesbrough and at GaMaYo in Wakefield. The whole game only works if the two of you need each other, and the only real test of that is two people who have never played it before.</p>
+<figure>
+{{pic out-of-water/showcase | The Shiverbug Studios team around a screen showing Out of Water in splitscreen at GameBridge x Animex}}
+<figcaption>The team at GameBridge x Animex. There’s more in <a href="posts.html#2026-12-01">my post about it</a>.</figcaption>
+</figure>
 </div>
 </section>
 
 <section class="sec">
 <h2>Leading the tech</h2>
 <div class="body">
-<p>I’ve been Technical Director since October 2026, on a team of over a dozen. I split the code into core, game, online and UI, so gameplay no longer depends on the online session.</p>
-<p>I look after the build: git, pull request review and a playtest build every fortnight. I also help artists and designers work in Unity and git, so they can put their own work in.</p>
+<p>I’ve been Technical Director since October 2026, on a team of over a dozen. I look after the build and what goes into it, and there’s a new one to playtest every fortnight. I also help artists and designers work in Unity and git, so they can put their own work in.</p>
+<p>Splitscreen draws everything twice, so I ran a performance pass, measured with a profiling tool I made for the team. Since then I’ve taken 15 to 18% of the draw calls out of splitscreen on the lowest quality tier.</p>
 </div>
 </section>
 

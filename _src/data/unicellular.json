@@ -38,7 +38,7 @@
    "@type": "VideoGame",
    "@id": "https://oliverneal.dev/unicellular.html#game",
    "name": "Unicellular",
-   "description": "An idle game about a growing colony of cells, stress-tested with ten thousand of them at once.",
+   "description": "An idle game about growing a colony of cells that feed, fight and breed.",
    "url": "https://olivernealdev.itch.io/unicellular",
    "image": "https://oliverneal.dev/og/unicellular.jpg",
    "author": {

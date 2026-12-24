@@ -1,12 +1,12 @@
-title: Cyber Station, how it works, by Oliver Neal
-description: How Cyber Station works: passengers who add up the queue and the walk in seconds, a map that’s only rebuilt when the floor grows, and ratings that make a good station harder to run.
+title: Cyber Station, a station-building game by Oliver Neal
+description: Build a railway station, then keep up with the crowd. The better it runs, the busier it gets. Play it in your browser, and see how it works.
 og: cyber-station
 data: cyber-station
 ---
 <section class="hero split">
 <div class="say">
 <h1 class="name">Cyber Station</h1>
-<p class="pitch">A railway station you design and run, and the crowd that has to get through it.</p>
+<p class="pitch">Build a railway station, then keep up with the crowd. The better it runs, the busier it gets.</p>
 </div>
 {{film cyber-station/station | Cyber Station: a train arriving at the platforms of a neon railway station, with ticket machines, kiosks, lamps and a crowd of passengers | (max-width: 899px) 134vw, 78vw | as cyber-station | first}}
 <div class="tag facts">
@@ -19,6 +19,18 @@ data: cyber-station
 {{film cyber-station/hall | One passenger walks from a purple arrivals pad, past a queue at the nearest ticket machines, to a free one at the far end, and leaves with an orange visor}}
 <figcaption>Follow the passenger in the middle, from the arrivals pad. There’s a queue at the nearest machine, so they walk on to one that nobody else is heading for. Once they’ve paid, their visor turns the colour of their train.</figcaption>
 </figure>
+
+<section class="sec">
+<h2>A better station gets harder</h2>
+<div class="body">
+<p>Six things are scored once a second: cleanliness, crowding, queues, service, decoration and choice. Their average is the station’s star rating, and the star rating sets how full the trains run. So doing well brings more people into the same station.</p>
+<p>Each score moves a fifth of the way to its target every second, so the stars drift instead of flickering.</p>
+<figure>
+{{pic cyber-station/ratings | The ratings screen in Cyber Station: no stars for cleanliness, four for queue lengths, five for everything else and four overall, with a stuck crowd behind it}}
+<figcaption>Seven in eight of the machines sold, and no janitors for 14 minutes. The floor is filthy, a crowd is stuck waiting for tickets, and the station still gets four stars.</figcaption>
+</figure>
+</div>
+</section>
 
 <section class="sec">
 <h2>Passengers choose by time</h2>
@@ -49,6 +61,17 @@ for (int i = 0; i < facilities.Count; i++)
 </section>
 
 <section class="sec">
+<h2>Staff don’t fight over jobs</h2>
+<div class="body">
+<p>Janitors and security drones each have a coordinator that hands out work. It gives each one the nearest job nobody has taken, so two janitors never set off for the same piece of litter. Drones are the same kind of staff underneath, so they only needed a character and a coordinator of their own.</p>
+<figure>
+{{film cyber-station/staff | A drone’s blue beam over a passenger beside a yellow train, with two round grey janitors on the floor nearby | (max-width: 899px) 170vw, 70vw | at 8%}}
+<figcaption>The round grey ones are janitors. The drone is on its rounds, checking tickets.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="sec">
 <h2>The map is only rebuilt when the floor grows</h2>
 <div class="body">
 <p>Passengers find their way over a map of the walkable floor, and rebuilding that map stops the game while it runs. Doing it every time you put down a bin was out of the question. Buildings cut their own shape out of the existing map instead, and the full rebuild only happens when you buy more floor.</p>
@@ -69,29 +92,6 @@ finally
     RestoreColliderStates(litterColliders);
 }
 {{end}}
-</div>
-</section>
-
-<section class="sec">
-<h2>A better station gets harder</h2>
-<div class="body">
-<p>Six things are scored once a second: cleanliness, crowding, queues, service, decoration and choice. Their average is the station’s star rating, and the star rating sets how full the trains run. So doing well brings more people into the same station.</p>
-<p>Each score moves a fifth of the way to its target every second, so the stars drift instead of flickering.</p>
-<figure>
-{{pic cyber-station/ratings | The ratings screen in Cyber Station: no stars for cleanliness, four for queue lengths, five for everything else and four overall, with a stuck crowd behind it}}
-<figcaption>Seven in eight of the machines sold, and no janitors for 14 minutes. The floor is filthy, a crowd is stuck waiting for tickets, and the station still gets four stars.</figcaption>
-</figure>
-</div>
-</section>
-
-<section class="sec">
-<h2>Staff don’t fight over jobs</h2>
-<div class="body">
-<p>Janitors and security drones each have a coordinator that hands out work. It gives each one the nearest job nobody has taken, so two janitors never set off for the same piece of litter. Drones are the same kind of staff underneath, so they only needed a character and a coordinator of their own.</p>
-<figure>
-{{film cyber-station/staff | A drone’s blue beam over a passenger beside a yellow train, with two round grey janitors on the floor nearby | (max-width: 899px) 170vw, 70vw | at 8%}}
-<figcaption>The round grey ones are janitors. The drone is on its rounds, checking tickets.</figcaption>
-</figure>
 </div>
 </section>
 

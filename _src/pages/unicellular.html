@@ -1,12 +1,12 @@
-title: Unicellular, how it works, by Oliver Neal
-description: How Unicellular keeps ten thousand cells moving: one manager that decides for all of them, and a search for neighbours done 150 cells at a time.
+title: Unicellular, an idle game by Oliver Neal
+description: Grow a colony of cells and watch it feed, fight and breed. Tested with ten thousand cells at once. Play it in your browser, and see how it works.
 og: unicellular
 data: unicellular
 ---
 <section class="hero">
 <div class="say">
 <h1 class="name">Unicellular</h1>
-<p class="pitch">An idle game about a growing colony, stress-tested with ten thousand cells.</p>
+<p class="pitch">Grow a colony of cells, and watch it feed, fight and breed.</p>
 </div>
 {{board unicellular first}}
 <div class="tag facts">
@@ -19,6 +19,17 @@ data: unicellular
 {{film unicellular/colony | The whole colony in Unicellular, thousands of specks of colour each holding their own ground, and then a few of them close enough to see their faces | 100vw}}
 <figcaption>Between nine and ten thousand cells, with the game’s population limits raised for the test, and then a handful of them up close.</figcaption>
 </figure>
+
+<section class="sec">
+<h2>What each cell does</h2>
+<div class="body">
+<p>A cell is only ever doing one of a few things: resting, looking for food, fighting or breeding. If something is in range it fights. If it’s hurt it rests. Otherwise it goes looking for food. Breeding runs on a timer of its own, and only while its colour is below the number you’ve bought.</p>
+<figure>
+{{film unicellular/close | A few cells close up, meeting and fighting | (max-width: 899px) 170vw, 70vw}}
+<figcaption>Up close. A cell fights anything in reach except its parent and its own young.</figcaption>
+</figure>
+</div>
+</section>
 
 <section class="sec">
 <h2>Ten thousand cells, one loop</h2>
@@ -43,17 +54,6 @@ currentIndex = endIndex;
 
 // ... and back to the start at the end of the list
 {{end}}
-</div>
-</section>
-
-<section class="sec">
-<h2>What each cell does</h2>
-<div class="body">
-<p>A cell is only ever doing one of a few things: resting, looking for food, fighting or breeding. If something is in range it fights. If it’s hurt it rests. Otherwise it goes looking for food. Breeding runs on a timer of its own, and only while its colour is below the number you’ve bought.</p>
-<figure>
-{{film unicellular/close | A few cells close up, meeting and fighting | (max-width: 899px) 170vw, 70vw}}
-<figcaption>Up close. A cell fights anything in reach except its parent and its own young.</figcaption>
-</figure>
 </div>
 </section>
 

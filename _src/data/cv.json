@@ -6,7 +6,7 @@
       "@id": "https://oliverneal.dev/cv.html#webpage",
       "url": "https://oliverneal.dev/cv.html",
       "name": "Oliver Neal’s CV",
-      "description": "CV of Oliver Neal: games developer specialising in Unity and C#.",
+      "description": "CV of Oliver Neal, game developer and Technical Director at Shiverbug Studios.",
       "isPartOf": {
         "@id": "https://oliverneal.dev/#website"
       },

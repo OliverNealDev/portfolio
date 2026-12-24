@@ -39,7 +39,7 @@
    "@type": "VideoGame",
    "@id": "https://oliverneal.dev/cyber-station.html#game",
    "name": "Cyber Station",
-   "description": "A railway station you design and run, with hundreds of passengers who each add up the queue and the walk before they choose.",
+   "description": "A game about building a railway station and keeping up with its crowd. The better it runs, the busier it gets.",
    "url": "https://olivernealdev.itch.io/cyber-station",
    "image": "https://oliverneal.dev/og/cyber-station.jpg",
    "author": {
