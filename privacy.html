@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy, Oliver Neal</title>
-<meta name="description" content="What this site counts, which is page views and a few clicks, without cookies or anything that identifies you, and how to turn that off.">
+<meta name="description" content="What this site counts and measures, which is page views, a few clicks and how fast pages load, without cookies, and how to opt out.">
 <link rel="canonical" href="https://oliverneal.dev/privacy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oliver Neal">
 <meta property="og:title" content="Privacy, Oliver Neal">
-<meta property="og:description" content="What this site counts, which is page views and a few clicks, without cookies or anything that identifies you, and how to turn that off.">
+<meta property="og:description" content="What this site counts and measures, which is page views, a few clicks and how fast pages load, without cookies, and how to opt out.">
 <meta property="og:url" content="https://oliverneal.dev/privacy.html">
 <meta property="og:image" content="https://oliverneal.dev/og/home.jpg?v=a58c1da3">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <main id="main">
 <div class="page prose">
 <h1>Privacy</h1>
-<p>This site sets no cookies, shows no adverts and doesn’t follow you anywhere. It keeps anonymous counts of page views and of a few clicks, listed below. Last updated 22 December 2026.</p>
+<p>This site sets no cookies, shows no adverts and doesn’t follow you anywhere. It counts page views and a few clicks, and measures how fast its pages load. Both are set out below. Last updated 25 December 2026.</p>
 
 <h2>Who runs it</h2>
 <p>Me, Oliver Neal, from the United Kingdom. I’m the data controller for what’s described here, and you can reach me at <a href="mailto:oliverjn04@gmail.com">oliverjn04@gmail.com</a>.</p>
@@ -48,13 +48,23 @@
 <p>I also count a few things that happen: the CV being downloaded, a link to a game or its source being followed, a game’s page being opened, and the email address being clicked. Those counts hold the same details as a page view, and don’t identify you.</p>
 <p>Your IP address is used to work out the country and to tell repeat views apart. It isn’t stored with the page view, and the value used to recognise a returning visitor is thrown away within a day. GoatCounter explains this in <a href="https://www.goatcounter.com/help/privacy">its own policy</a>.</p>
 <div data-optout hidden>
-<p>If you’d rather not be counted, this button stores one flag in your browser, and the counter isn’t loaded for you again. A content blocker will stop it too.</p>
+<p>If you’d rather not be counted, this button stores one flag in your browser, and GoatCounter isn’t loaded for you again. It doesn’t stop Cloudflare’s script, described next, but a content blocker can stop both.</p>
 <p><button type="button">Don’t count me</button> <span class="soft" role="status"></span></p>
 </div>
 <noscript><p>Scripts are off in your browser, so you aren’t being counted.</p></noscript>
 
+<h2>Measuring speed</h2>
+<p>Cloudflare delivers the site, and adds a small script of its own that measures how fast each page loads. For each view it can record:</p>
+<ul>
+<li>the address of the page, and the page you came from</li>
+<li>how long the page took to load and respond</li>
+<li>your country, browser, operating system and kind of device</li>
+</ul>
+<p>It stores nothing in your browser. Cloudflare says it receives your IP address with each measurement, as any web server does, then discards it and doesn’t store it in its core databases or logs. It explains this in <a href="https://developers.cloudflare.com/speed/observatory/rum-beacon/">its own documentation</a>.</p>
+<p>The lawful basis for the counts and the measurements is legitimate interest: I want to know which pages get read, and that they load quickly.</p>
+
 <h2>Other companies</h2>
-<p>GitHub Pages hosts the site, and GitHub keeps server logs that include your IP address, for security and reliability. GoatCounter receives the counts described above. Nothing is loaded from any other company. Links to LinkedIn, itch.io, GitHub and the rest only reach those sites if you follow them.</p>
+<p>GitHub Pages hosts the site and Cloudflare delivers it, so both handle your IP address when you visit. GitHub keeps server logs that include it, for security and reliability. GoatCounter receives the counts described above, and Cloudflare the speed measurements. Nothing is loaded from any other company. Links to LinkedIn, itch.io, GitHub and the rest only reach those sites if you follow them.</p>
 
 <h2>What’s kept in your browser</h2>
 <p>At most two small settings: whether you paused the films, and whether you asked not to be counted. For a moment while you open a game it also holds a still from that game’s film, so the film can carry on. None of it leaves your device, and clearing your site data removes it all.</p>

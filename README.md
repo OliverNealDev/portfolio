@@ -2,7 +2,7 @@
 
 My portfolio: [oliverneal.dev](https://oliverneal.dev).
 
-Plain HTML, CSS and a little JavaScript, served from `main` by GitHub Pages. No framework, and nothing loads from anywhere else except a cookieless visit counter.
+Plain HTML, CSS and a little JavaScript, served from `main` by GitHub Pages. No framework, and nothing loads from anywhere else except a visit counter and Cloudflare’s speed measurement, both without cookies.
 
 ## Changing a page
 
