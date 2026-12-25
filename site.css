@@ -153,6 +153,7 @@ button:hover { text-decoration-thickness: 2px; }
 .tag h2 a:hover, .board:hover + .tag h2 a, .film:hover + .tag h2 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .12em; }
 .tag p { color: var(--soft); }
 .tag .links { margin-top: .55em; }
+.tag .beat { margin-top: 1em; color: var(--ink); }
 
 /* ---------- plain sections ---------- */
 

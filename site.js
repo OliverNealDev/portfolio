@@ -308,7 +308,7 @@
     var href = a && a.getAttribute("href");
     if (!href || href.charAt(0) === "#") return;
     if (/cv\.pdf$/i.test(href)) count("cv-download", "Downloaded " + href.split("/").pop());
-    else if (/itch\.io\/./i.test(href)) count("play-itch", "Play: " + href.split("/").pop());
+    else if (/itch\.io\/[^#]+$/i.test(href)) count("play-itch", "Play: " + href.split("/").pop());
     else if (/github\.com\/OliverNealDev\/./i.test(href)) count("view-source", "Source on GitHub: " + href.split("/")[4]);
     else if (a.dataset.game) count("open-breakdown", "Opened " + a.dataset.game);
     else if (a.protocol === "mailto:") count("email", "Email address clicked");

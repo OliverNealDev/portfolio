@@ -2,9 +2,9 @@
 
 > Game developer, and Technical Director at Shiverbug Studios, based in Middlesbrough, North East England. Making Out of Water, a two-player co-op platformer, with nine earlier games, seven of them made alone. First Class BSc (Hons) Games Development from Teesside University (July 2026, 80% overall). Winner of Best Games Programming and Development Artefact at ExpoTees 2026. Studying an MA in Games Design at Teesside (2026 to 2028) alongside the studio.
 
-Making games since 2018, and steadily since 2023. Programmed by hand for years, and now directs AI agents, deciding what gets made and whether it's good enough. The solo games have their source on GitHub, and all but the tank game can be played in a browser on itch.io.
+Making games since 2018, and steadily since 2023. Programmed by hand for years, and now directs AI coding agents through custom workflows: some build, fresh ones review and score the work, and Oliver decides what's good enough to keep. The solo games have their source on GitHub, and all but the tank game can be played in a browser on itch.io.
 
-Tools: Unity 6, C#, AI coding agents (Claude Code, Codex), Shader Graph, HLSL, Unreal Engine 5 (Blueprints), Netcode for GameObjects, FMOD, UI Toolkit, Git and Git LFS, Unity Test Framework, Visual Studio, JetBrains Rider.
+Tools: Unity 6, C#, AI coding agents (Claude Code, Codex) with custom skills, Shader Graph, HLSL, Unreal Engine 5 (Blueprints), Netcode for GameObjects, FMOD, UI Toolkit, Git and Git LFS, Unity Test Framework, Visual Studio, JetBrains Rider.
 
 Contact: oliverjn04@gmail.com
 
@@ -17,7 +17,7 @@ Contact: oliverjn04@gmail.com
 
 ## Current role
 
-- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time and on the board. Leads the tech on Out of Water, a two-player co-op 3D platformer in Unity 6, and is responsible for most of the studio's code, alongside one of the founders, on a team of over a dozen. The game was shown to players at GameBridge x Animex and GaMaYo in November 2026. Covers the character and enemy framework, splitscreen and online co-op (in testing), tools, UI and performance; the build (git workflow, pull request review, a tagged playtest build every fortnight); technical planning; and helping artists and designers work in Unity and git.
+- Technical Director at [Shiverbug Studios](https://shiverbugstudios.com/), October 2026 to present, full-time and on the board. Leads the tech on Out of Water, a two-player co-op 3D platformer in Unity 6, and is responsible for most of the studio's code, alongside one of the founders, on a team of over a dozen. The game was shown to players at GameBridge x Animex and GaMaYo in November 2026, and the studio won the Inclusivity Award at the Game Republic Awards the same month. Covers the character and enemy framework, splitscreen and online co-op (in testing), tools, UI and performance; the build (git workflow, pull request review, a tagged playtest build every fortnight); technical planning; and helping artists and designers work in Unity and git.
 - Before that, Gameplay Programmer (internship) at Shiverbug Studios, July to September 2026, ten weeks. Rebuilt both playable characters and the enemies as state machines, built the co-op moves on top, ran the performance pass, and built splitscreen and the front end.
 - Studio team page: https://shiverbugstudios.com/team/oliver-neal.html
 
