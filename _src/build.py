@@ -427,6 +427,8 @@ def build():
         if '<section class="hero' in body and "data-film=" in body.split("</section>", 1)[0]:   # before the opening is drawn
             body = body.replace("</section>", f"<script>{script_for(body, js, 'carry')}</script>\n</section>", 1)
         out = f'{top_of}\n<body id="top"{cls}>\n{top(f, base, films)}\n<main id="main">\n{body.strip()}\n</main>\n{foot(f, base, films)}\n<script>{script_for(body, js)}</script>\n</body>\n</html>\n'
+        # Cloudflare swaps an address for "[email protected]" until a script puts it back, unless it's told not to.
+        out = re.sub(r'<a [^>]*href="mailto:.*?</a>', r'<!--email_off-->\g<0><!--/email_off-->', out)
         odd = {c for c in html.unescape(re.sub(r"<(script|style)\b.*?</\1>|<[^>]*>", "", out, flags=re.S)) if ord(c) < 0x2600} - LETTERS
         if odd:
             raise SystemExit(f"{f}: the typeface has no {' '.join(sorted(odd))}. Add it to LETTERS and run python _src/font.py")
