@@ -203,7 +203,7 @@ figcaption { color: var(--soft); font-size: 1rem; margin-top: 12px; max-width: 4
 .code pre code { font: inherit; }
 /* A long line folds under itself, further in than it started. */
 .code pre span { display: block; padding-left: calc((var(--i) * var(--tab) + 4) * 1ch); text-indent: calc((var(--i) * var(--tab) + 4) * -1ch); }
-.code i { font-style: normal; color: #6b6b70; }
+.code i { font-style: normal; color: #636368; }
 
 /* The next board runs off the end of the page, so the page's last line sits beside it instead of under it. */
 .next { position: relative; margin-top: calc(72px + var(--u) * 7); height: calc(var(--u) * 53); overflow: hidden; }
@@ -541,7 +541,6 @@ main:has(> .next) + .foot { position: static; max-width: none; padding: calc(var
 .facts .links a:first-child { background: var(--ink); color: #fff; }
 .facts .links a:hover { background: #38383c; border-color: #38383c; color: #fff; }
 .hero + .main-film { margin-top: 0; }
-.hero.split + .main-film { margin-top: calc(var(--u) * 5.5); }
 .two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 2em; }
 .two-up figure { margin: 0; }
 .body .film, .body .film img { width: 100%; }

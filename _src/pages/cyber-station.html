@@ -15,11 +15,6 @@ data: cyber-station
 </div>
 </section>
 
-<figure class="main-film">
-{{film cyber-station/hall | One passenger walks from a purple arrivals pad, past a queue at the nearest ticket machines, to a free one at the far end, and leaves with an orange visor}}
-<figcaption>Follow the passenger in the middle, from the arrivals pad. There’s a queue at the nearest machine, so they walk on to one that nobody else is heading for. Once they’ve paid, their visor turns the colour of their train.</figcaption>
-</figure>
-
 <section class="sec">
 <h2>A better station gets harder</h2>
 <div class="body">
@@ -37,6 +32,10 @@ data: cyber-station
 <div class="body">
 <p>Everyone who walks in may want something before their train: a ticket, food, a drink, a wash, a rest. Sending them to the nearest machine looks wrong straight away, because the nearest machine is often the one with the queue.</p>
 <p>So each passenger works in seconds. The queue is everyone waiting or already on their way, times how long that machine takes. The walk becomes seconds too, by measuring the real path around the walls and dividing by walking speed. Add the two together and an empty machine further away can beat a near one with six people at it.</p>
+<figure>
+{{film cyber-station/hall | One passenger walks from a purple arrivals pad, past a queue at the nearest ticket machines, to a free one at the far end, and leaves with an orange visor | (max-width: 899px) 170vw, 70vw}}
+<figcaption>Follow the passenger in the middle, from the arrivals pad. There’s a queue at the nearest machine, so they walk on to one that nobody else is heading for. Once they’ve paid, their visor turns the colour of their train.</figcaption>
+</figure>
 {{code CyberStation Assets/Scripts/Managers/PassengerManager.cs | Picking a machine, from}}
 for (int i = 0; i < facilities.Count; i++)
 {
